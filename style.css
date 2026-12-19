@@ -138,3 +138,6 @@ svg.chart.mo { display:none; }
 .ac-more { padding:8px 12px; font-size:12px; color:var(--sub); }
 .sf .ac { display:block; }
 @media (max-width:640px) { .qs-row input { width:90px; } .qs-row .btn { margin-left:auto; } }
+.maplinks { display:flex; gap:8px; flex-wrap:wrap; margin:-4px 0 14px; }
+.maplinks a { font-size:13px; border:1px solid var(--line); border-radius:999px; padding:4px 12px; color:var(--text); background:#fff; }
+.maplinks a:hover { border-color:var(--brand); color:var(--brand); text-decoration:none; }
