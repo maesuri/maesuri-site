@@ -28,7 +28,7 @@
 
 <h1>노블캐슬 실거래가</h1>
 <p class="muted apt-sub"><a href="/region/11170/">용산구</a> · 동빙고동 310-10 · 2008년 · 16세대</p>
-<p class="lead">노블캐슬은 서울 용산구 동빙고동에 있는 2008년 준공 16세대 아파트입니다. 2026년 1월 이후 신고된 매매 실거래는 <b>1건</b>이고, 가장 많이 거래된 평형은 전용 132.42㎡(1건)입니다. 가장 최근 거래는 26.09.30 전용 132.42㎡ 6층 <b>23억 2,000</b>입니다.</p>
+<p class="lead">노블캐슬은 서울 용산구 동빙고동에 있는 2008년 준공 16세대 아파트입니다. 2021년 1월 이후 신고된 매매 실거래는 <b>1건</b>이고, 가장 많이 거래된 평형은 전용 132.42㎡(1건)입니다. 가장 최근 거래는 26.09.30 전용 132.42㎡ 6층 <b>23억 2,000</b>입니다.</p>
 <h2>평형별 실거래가</h2>
 <div class="atabs"><button type="button" class="atab on" data-a="0">132.42㎡<span>40평 · 1건</span></button></div>
 <section class="apanel" data-a="0">
@@ -36,7 +36,8 @@
 <div class="stats">
   <div><span>최근 거래</span><b>23억 2,000</b><small>26.09.30 · 6층</small></div>
   <div><span>최근 1년 최고가</span><b>23억 2,000</b><small>26.09.30</small></div>
-  <div><span>거래 건수</span><b>1건</b><small>직거래 0건 포함</small></div>
+  <div><span>2021년 이후 최고가</span><b>23억 2,000</b><small>26.09.30</small></div>
+  <div><span>거래 건수</span><b>1건</b><small>최근 1년 1건 · 직거래 0건</small></div>
 </div>
 
 <div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
@@ -44,7 +45,7 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
-<h2>동빙고동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11170-291/">리버힐에이동</a><span class="muted sm"> 2000년 · 10세대 · 1건</span></li><li><a href="/apt/11170-207/">현대플래티앙Ⅰ</a><span class="muted sm"> 2004년 · 12세대 · 1건</span></li></ul>
+<h2>동빙고동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11170-291/">리버힐에이동</a><span class="muted sm"> 2000년 · 10세대 · 2건</span></li><li><a href="/apt/11170-207/">현대플래티앙Ⅰ</a><span class="muted sm"> 2004년 · 12세대 · 2건</span></li><li><a href="/apt/11170-292/">라이온즈</a><span class="muted sm"> 1972년 · 1건</span></li><li><a href="/apt/11170-206/">현대플라티앙2</a><span class="muted sm"> 2004년 · 1건</span></li><li><a href="/apt/11170-128/">힐하우스</a><span class="muted sm"> 2001년 · 1건</span></li><li><a href="/apt/11170-290/">파인힐빌</a><span class="muted sm"> 2003년 · 1건</span></li></ul>
 <p><a href="/region/11170/">서울 용산구 실거래 전체 보기 →</a></p>
 <script>
 (function () {
@@ -53,6 +54,8 @@
     tabs.forEach((t) => t.classList.toggle("on", t.dataset.a === i));
     panels.forEach((p) => { p.hidden = p.dataset.a !== i; });
   }
+  document.querySelectorAll(".morebtn").forEach((b) => b.addEventListener("click", () => {
+    b.closest("table").querySelector("tbody.more").hidden = false; b.closest("tfoot").remove(); }));
   tabs.forEach((t) => t.addEventListener("click", () => { show(t.dataset.a); history.replaceState(null, "", "#a" + t.dataset.a); }));
   const h = location.hash.match(/^#a(\d+)$/);
   show(h && document.querySelector('.atab[data-a="' + h[1] + '"]') ? h[1] : document.querySelector(".atab.on").dataset.a);

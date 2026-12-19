@@ -28,7 +28,7 @@
 
 <h1>홍익봄마을(102동) 실거래가</h1>
 <p class="muted apt-sub"><a href="/region/11215/">광진구</a> · 군자동 346-44 · 2004년 · 14세대</p>
-<p class="lead">홍익봄마을(102동)는 서울 광진구 군자동에 있는 2004년 준공 14세대 아파트입니다. 2026년 1월 이후 신고된 매매 실거래는 <b>1건</b>이고, 가장 많이 거래된 평형은 전용 84.3㎡(1건)입니다. 가장 최근 거래는 26.07.11 전용 84.3㎡ 3층 <b>7억 7,000</b>입니다.</p>
+<p class="lead">홍익봄마을(102동)는 서울 광진구 군자동에 있는 2004년 준공 14세대 아파트입니다. 2021년 1월 이후 신고된 매매 실거래는 <b>1건</b>이고, 가장 많이 거래된 평형은 전용 84.3㎡(1건)입니다. 가장 최근 거래는 26.07.11 전용 84.3㎡ 3층 <b>7억 7,000</b>입니다.</p>
 <h2>평형별 실거래가</h2>
 <div class="atabs"><button type="button" class="atab on" data-a="0">84.3㎡<span>26평 · 1건</span></button></div>
 <section class="apanel" data-a="0">
@@ -36,7 +36,8 @@
 <div class="stats">
   <div><span>최근 거래</span><b>7억 7,000</b><small>26.07.11 · 3층</small></div>
   <div><span>최근 1년 최고가</span><b>7억 7,000</b><small>26.07.11</small></div>
-  <div><span>거래 건수</span><b>1건</b><small>직거래 0건 포함</small></div>
+  <div><span>2021년 이후 최고가</span><b>7억 7,000</b><small>26.07.11</small></div>
+  <div><span>거래 건수</span><b>1건</b><small>최근 1년 1건 · 직거래 0건</small></div>
 </div>
 
 <div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
@@ -44,7 +45,7 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
-<h2>군자동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11215-41/">일성파크</a><span class="muted sm"> 1996년 · 357세대 · 15건</span></li><li><a href="/apt/11215-2576/">광진동양파라곤1단지</a><span class="muted sm"> 2008년 · 79세대 · 6건</span></li><li><a href="/apt/11215-138/">홍익봄마을(101동)</a><span class="muted sm"> 2004년 · 14세대 · 3건</span></li><li><a href="/apt/11215-40/">서원힐탑</a><span class="muted sm"> 1994년 · 29세대 · 3건</span></li><li><a href="/apt/11215-2575/">광진동양파라곤2단지</a><span class="muted sm"> 2008년 · 43세대 · 3건</span></li><li><a href="/apt/11215-2656/">광진We’vePark</a><span class="muted sm"> 2008년 · 3건</span></li><li><a href="/apt/11215-3445/">에피소드1</a><span class="muted sm"> 2014년 · 2건</span></li><li><a href="/apt/11215-43/">호동</a><span class="muted sm"> 2002년 · 18세대 · 1건</span></li></ul>
+<h2>군자동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11215-41/">일성파크</a><span class="muted sm"> 1996년 · 357세대 · 84건</span></li><li><a href="/apt/11215-2656/">광진We’vePark</a><span class="muted sm"> 2008년 · 26건</span></li><li><a href="/apt/11215-2576/">광진동양파라곤1단지</a><span class="muted sm"> 2008년 · 79세대 · 22건</span></li><li><a href="/apt/11215-3445/">에피소드1</a><span class="muted sm"> 2014년 · 8건</span></li><li><a href="/apt/11215-40/">서원힐탑</a><span class="muted sm"> 1994년 · 29세대 · 5건</span></li><li><a href="/apt/11215-2575/">광진동양파라곤2단지</a><span class="muted sm"> 2008년 · 43세대 · 4건</span></li><li><a href="/apt/11215-43/">호동</a><span class="muted sm"> 2002년 · 18세대 · 4건</span></li><li><a href="/apt/11215-138/">홍익봄마을(101동)</a><span class="muted sm"> 2004년 · 14세대 · 3건</span></li></ul>
 <p><a href="/region/11215/">서울 광진구 실거래 전체 보기 →</a></p>
 <script>
 (function () {
@@ -53,6 +54,8 @@
     tabs.forEach((t) => t.classList.toggle("on", t.dataset.a === i));
     panels.forEach((p) => { p.hidden = p.dataset.a !== i; });
   }
+  document.querySelectorAll(".morebtn").forEach((b) => b.addEventListener("click", () => {
+    b.closest("table").querySelector("tbody.more").hidden = false; b.closest("tfoot").remove(); }));
   tabs.forEach((t) => t.addEventListener("click", () => { show(t.dataset.a); history.replaceState(null, "", "#a" + t.dataset.a); }));
   const h = location.hash.match(/^#a(\d+)$/);
   show(h && document.querySelector('.atab[data-a="' + h[1] + '"]') ? h[1] : document.querySelector(".atab.on").dataset.a);

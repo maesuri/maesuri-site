@@ -115,3 +115,8 @@ td.apt b a { color:inherit; text-decoration:none; } td.apt b a:hover { color:var
   .apanel .stats div { padding:10px; } .apanel .stats b { font-size:16px; } .apanel .stats span { font-size:12px; }
   .atab { padding:5px 8px; font-size:13px; }
 }
+.morebtn { border:1px solid #e5e7eb; background:#fff; border-radius:6px; padding:6px 12px; cursor:pointer; font:inherit; font-size:13px; }
+@media (max-width:640px) { .apanel .stats { grid-template-columns:repeat(2,1fr); } }
+svg.chart.mo { display:none; }
+.apanel tfoot td { white-space:normal; text-align:center; }
+@media (max-width:640px) { svg.chart.mo { display:block; } svg.chart.hm { display:none; } }
