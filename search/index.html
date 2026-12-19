@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>금액대별 아파트 찾기: 예산으로 실거래 단지 검색 | 매수리</title>
+<meta name="description" content="10억, 15억, 20억 등 예산을 입력하면 최근 6개월 그 금액 안팎에 실제로 거래된 서울·경기 아파트 단지와 평형을 보여줍니다. 지역·전용면적으로 좁혀 볼 수 있습니다.">
+<link rel="canonical" href="https://www.maesuri.com/search/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="매수리">
+<meta property="og:title" content="금액대별 아파트 찾기: 예산으로 실거래 단지 검색">
+<meta property="og:description" content="10억, 15억, 20억 등 예산을 입력하면 최근 6개월 그 금액 안팎에 실제로 거래된 서울·경기 아파트 단지와 평형을 보여줍니다. 지역·전용면적으로 좁혀 볼 수 있습니다.">
+<meta property="og:url" content="https://www.maesuri.com/search/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="매수리" href="/rss.xml">
+<link rel="stylesheet" href="/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.maesuri.com/"}, {"@type": "ListItem", "position": 2, "name": "금액대별 찾기", "item": "https://www.maesuri.com/search/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/">매수리</a>
+  <nav class="menu"><a href="/">홈</a><a href="/search/" class=on>금액대별 찾기</a><a href="/region/">지역별 실거래</a><a href="/drops/">하락 거래</a><a href="/guide/">부동산 가이드</a><a href="/about/">소개</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="경로"><a href="/">홈</a> › <span>금액대별 찾기</span></nav>
+
+<h1>금액대별 아파트 찾기</h1>
+<p class="lead">예산을 입력하면 최근 6개월 동안 그 금액 안팎(기본 ±1억)에 실제로 거래된 아파트를 단지·평형별로 보여줍니다.
+단지·평형마다 가장 최근 중개거래 1건을 기준으로 하며, 입력한 금액과 가까운 순서로 정렬합니다.</p>
+<form id="s_form" class="sf">
+  <label>금액(억) <input id="s_price" type="number" step="0.5" min="1" placeholder="예: 15"></label>
+  <label>범위 <select id="s_range"><option value="0.5">± 5천만</option><option value="1" selected>± 1억</option><option value="2">± 2억</option></select></label>
+  <label>지역 <select id="s_region"><option value="">전체</option></select></label>
+  <label>전용면적 <select id="s_area"><option value="">전체</option><option value="0-50">~50㎡ (~15평)</option>
+<option value="50-66">50~66㎡ (20평대 초)</option><option value="66-86">66~86㎡ (25~34평)</option>
+<option value="86-120">86~120㎡ (35~45평)</option><option value="120-999">120㎡~</option></select></label>
+  <button class="btn" type="submit">찾기</button>
+</form>
+<div class="chips"><button type="button" class="chip" data-p="5">5억</button><button type="button" class="chip" data-p="8">8억</button><button type="button" class="chip" data-p="10">10억</button><button type="button" class="chip" data-p="12">12억</button><button type="button" class="chip" data-p="15">15억</button><button type="button" class="chip" data-p="20">20억</button><button type="button" class="chip" data-p="25">25억</button><button type="button" class="chip" data-p="30">30억</button></div>
+<p id="s_count" class="muted"></p>
+<div id="s_result"><p class="muted">데이터를 불러오는 중…</p></div>
+<noscript><p>이 기능은 자바스크립트가 필요합니다. <a href="/region/">지역별 실거래</a>에서 지역별로 볼 수 있습니다.</p></noscript>
+<p class="muted sm">서울·경기 29개 시군구, 단지·평형 8,882곳 · 직거래 제외 · 매일 갱신.
+최근 거래가는 층·향에 따라 같은 단지 안에서도 차이가 큽니다. <a href="/guide/floor-direction-price/">층·향에 따른 가격 차이</a></p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const won = (v) => { const eok = Math.floor(v / 10000), man = v % 10000;
+    return eok ? eok + "억" + (man ? " " + man.toLocaleString() : "") : man.toLocaleString() + "만"; };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  let data = null;
+  const q = new URLSearchParams(location.search);
+  if (q.get("price")) $("s_price").value = q.get("price");
+  if (q.get("range")) $("s_range").value = q.get("range");
+  if (q.get("region")) $("s_region").dataset.want = q.get("region");
+  if (q.get("area")) $("s_area").value = q.get("area");
+
+  function run() {
+    if (!data) return;
+    const p = parseFloat($("s_price").value);
+    if (!p) { $("s_result").innerHTML = '<p class="muted">찾고 싶은 금액을 억 단위로 입력하세요. 예: 15</p>'; $("s_count").textContent = ""; return; }
+    const range = parseFloat($("s_range").value), lo = (p - range) * 10000, hi = (p + range) * 10000;
+    const reg = $("s_region").value, area = $("s_area").value;
+    let [amin, amax] = area ? area.split("-").map(Number) : [0, 1e9];
+    const rows = data.rows.filter((r) => r[5] >= lo && r[5] <= hi && (!reg || r[0] === reg) && r[3] >= amin && r[3] < amax);
+    rows.sort((a, b) => Math.abs(a[5] - p * 10000) - Math.abs(b[5] - p * 10000));
+    $("s_count").innerHTML = `<b>${(p - range).toFixed(1).replace(/\.0$/, "")}억 ~ ${(p + range).toFixed(1).replace(/\.0$/, "")}억</b> 최근 실거래 단지·평형 <b>${rows.length.toLocaleString()}</b>곳` + (rows.length > 300 ? " (가까운 순 300곳 표시)" : "");
+    const params = new URLSearchParams({price: p, range: range}); if (reg) params.set("region", reg); if (area) params.set("area", area);
+    history.replaceState(null, "", "?" + params);
+    if (!rows.length) { $("s_result").innerHTML = '<p class="muted">조건에 맞는 거래가 없습니다. 범위를 넓혀 보세요.</p>'; return; }
+    $("s_result").innerHTML = '<div class="tw"><table><thead><tr><th>지역</th><th>단지</th><th class=r>전용</th><th class=r>최근 거래가</th><th>거래일·층</th><th class=r>6개월 거래</th></tr></thead><tbody>' +
+      rows.slice(0, 300).map((r) => `<tr><td><a href="/region/${r[0]}/">${esc((data.regions[r[0]] || r[0]).replace(/^(서울|경기) /, ""))}</a></td>
+        <td><b>${esc(r[1])}</b><div class="muted sm">${esc(r[2])}${r[7] ? " · " + r[7] + "년" : ""}</div></td>
+        <td class=r>${r[3]}㎡<div class="muted sm">${Math.round(r[3] / 3.3058)}평</div></td>
+        <td class=r><b>${won(r[5])}</b></td><td>${r[6]}<div class="muted sm">${r[4] ?? "-"}층</div></td><td class=r>${r[8]}건</td></tr>`).join("") +
+      "</tbody></table></div>";
+  }
+  fetch("/data/latest.json").then((r) => r.json()).then((d) => {
+    data = d;
+    const sel = $("s_region");
+    Object.entries(d.regions).forEach(([c, n]) => sel.insertAdjacentHTML("beforeend", `<option value="${c}">${esc(n)}</option>`));
+    if (sel.dataset.want) sel.value = sel.dataset.want;
+    run();
+  });
+  $("s_form").addEventListener("submit", (ev) => { ev.preventDefault(); run(); });
+  ["s_range", "s_region", "s_area"].forEach((id) => $(id).addEventListener("change", run));
+  document.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => { $("s_price").value = b.dataset.p; run(); }));
+})();
+</script>
+
+
+</main>
+<footer class="foot"><div class="wrap">
+  <p><a href="/about/">소개</a> · <a href="/methodology/">데이터 출처와 계산 방법</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용안내·면책</a> · <a href="/contact/">문의</a></p>
+  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매 실거래가 공개 자료(공공데이터포털). 데이터 갱신 2026-12-19.<br>
+  이 사이트의 정보는 참고용이며 투자 권유가 아닙니다. © 2026 매수리</p>
+</div></footer>
+</body>
+</html>
