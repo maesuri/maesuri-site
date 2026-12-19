@@ -21,11 +21,8 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/">매수리</a>
-  <nav class="menu"><a href="/" class=on>홈</a><a href="/search/">금액대별 찾기</a><a href="/region/">지역별 실거래</a><a href="/drops/">하락 거래</a><a href="/guide/">부동산 가이드</a><a href="/about/">소개</a></nav>
-  <form class="hs" action="/search/" role="search"><input id="hs_q" name="q" type="search" placeholder="단지명 검색 (예: 은마)"
-    autocomplete="off" aria-label="단지명 검색" aria-controls="hs_list"><div id="hs_list" class="hs-list" role="listbox" hidden></div></form>
+  <nav class="menu"><a href="/" class=on>홈</a><a href="/#search">🔍 검색</a><a href="/search/">금액대별 찾기</a><a href="/region/">지역별 실거래</a><a href="/drops/">하락 거래</a><a href="/guide/">부동산 가이드</a><a href="/about/">소개</a></nav>
 </div></header>
-<script src="/js/hs.js" defer></script>
 <main class="wrap">
 
 
@@ -33,13 +30,15 @@
   <h1>국토교통부 공개 실거래가로 보는 아파트 시세와 하락 거래</h1>
   <p>국토교통부에 신고된 아파트 매매 실거래를 매일 모아 신고가, 상승·하락 거래, 지역별 시세를 보여줍니다.
   최근 30일 동안 29개 시군구에서 <b>2,604건</b>이 신고됐습니다.</p>
-  <form class="qs" action="/search/" method="get">
-  <label>예산이나 관심 지역으로 찾아보세요</label>
-  <div><input name="price" type="number" step="0.5" min="1" placeholder="예: 15"> <span>억 ± 1억</span>
-  <input name="q" class="kw" list="home_regions" placeholder="지역·동·단지 (예: 마포구)">
+  <form class="qs" id="search" action="/search/" method="get" role="search">
+  <label for="home_q">단지명·지역으로 찾거나, 예산으로 찾아보세요</label>
+  <div class="ac"><input id="home_q" name="q" class="big" data-ac type="search" autocomplete="off"
+    placeholder="단지명이나 지역 (예: 은마, 마포구)"><div class="ac-list" role="listbox" hidden></div></div>
+  <div class="qs-row"><span>예산</span> <input name="price" type="number" step="0.5" min="1" placeholder="예: 15"> <span>억 ± 1억</span>
   <button class="btn" type="submit">찾기</button></div>
-  <datalist id="home_regions"><option value="종로구"><option value="중구"><option value="용산구"><option value="성동구"><option value="광진구"><option value="동대문구"><option value="중랑구"><option value="성북구"><option value="강북구"><option value="도봉구"><option value="노원구"><option value="은평구"><option value="서대문구"><option value="마포구"><option value="양천구"><option value="강서구"><option value="구로구"><option value="금천구"><option value="영등포구"><option value="동작구"><option value="관악구"><option value="서초구"><option value="강남구"><option value="송파구"><option value="강동구"><option value="성남시 분당구"><option value="광명시"><option value="과천시"><option value="용인시 수지구"></datalist></form>
+  <div class="chips"><button type="button" class="chip" data-p="5">5억</button><button type="button" class="chip" data-p="8">8억</button><button type="button" class="chip" data-p="10">10억</button><button type="button" class="chip" data-p="12">12억</button><button type="button" class="chip" data-p="15">15억</button><button type="button" class="chip" data-p="20">20억</button><button type="button" class="chip" data-p="25">25억</button><button type="button" class="chip" data-p="30">30억</button></div></form>
 </section>
+<script src="/js/hs.js" defer></script>
 
 <div class="stats">
   <div><span>최근 30일 신고가</span><b>452건</b></div>

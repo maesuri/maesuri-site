@@ -21,11 +21,8 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/">매수리</a>
-  <nav class="menu"><a href="/">홈</a><a href="/search/" class=on>금액대별 찾기</a><a href="/region/">지역별 실거래</a><a href="/drops/">하락 거래</a><a href="/guide/">부동산 가이드</a><a href="/about/">소개</a></nav>
-  <form class="hs" action="/search/" role="search"><input id="hs_q" name="q" type="search" placeholder="단지명 검색 (예: 은마)"
-    autocomplete="off" aria-label="단지명 검색" aria-controls="hs_list"><div id="hs_list" class="hs-list" role="listbox" hidden></div></form>
+  <nav class="menu"><a href="/">홈</a><a href="/#search">🔍 검색</a><a href="/search/" class=on>금액대별 찾기</a><a href="/region/">지역별 실거래</a><a href="/drops/">하락 거래</a><a href="/guide/">부동산 가이드</a><a href="/about/">소개</a></nav>
 </div></header>
-<script src="/js/hs.js" defer></script>
 <main class="wrap">
 <nav class="crumbs" aria-label="경로"><a href="/">홈</a> › <span>금액대별 찾기</span></nav>
 
@@ -35,8 +32,7 @@
 단지·평형마다 가장 최근 중개거래 1건을 기준으로 하며, 금액을 넣으면 가까운 순, 지역만 넣으면 최근 거래순으로 정렬합니다.</p>
 <form id="s_form" class="sf">
   <label>금액(억) <input id="s_price" type="number" step="0.5" min="1" placeholder="예: 15"></label>
-  <label class="wide">지역·동·단지 <input id="s_q" class="kw" list="s_list" placeholder="예: 마포구, 상계동"></label>
-  <datalist id="s_list"></datalist>
+  <label class="wide">단지명·지역·동 <span class="ac"><input id="s_q" class="kw" data-ac type="search" autocomplete="off" placeholder="예: 은마, 마포구, 상계동"><span class="ac-list" role="listbox" hidden></span></span></label>
   <label>범위 <select id="s_range"><option value="0.5">± 5천만</option><option value="1" selected>± 1억</option><option value="2">± 2억</option></select></label>
   <label>지역 <select id="s_region"><option value="">전체</option></select></label>
   <label>전용면적 <select id="s_area"><option value="">전체</option><option value="0-50">~50㎡ (~15평)</option>
@@ -106,10 +102,6 @@
     const sel = $("s_region");
     Object.entries(d.regions).forEach(([c, n]) => sel.insertAdjacentHTML("beforeend", `<option value="${c}">${esc(n)}</option>`));
     if (sel.dataset.want) sel.value = sel.dataset.want;
-    const names = new Set();
-    d.rows.forEach((r) => names.add(r[2]));
-    Object.keys(d.regions).forEach((c) => names.add(rname(c)));
-    $("s_list").innerHTML = [...names].filter(Boolean).sort().map((n) => `<option value="${esc(n)}">`).join("");
     run();
   });
   $("s_form").addEventListener("submit", (ev) => { ev.preventDefault(); run(); });
@@ -118,6 +110,7 @@
 })();
 </script>
 
+<script src="/js/hs.js" defer></script>
 
 </main>
 <footer class="foot"><div class="wrap">
