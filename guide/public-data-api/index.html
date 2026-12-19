@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공공데이터포털로 아파트 실거래가 직접 받아보기 (API 신청부터 활용까지) | 실거래 노트</title>
+<meta name="description" content="국토교통부 아파트 매매 실거래가 API를 공공데이터포털에서 신청하고, 시군구 코드와 계약월로 데이터를 받아 엑셀·파이썬으로 활용하는 방법을 단계별로 설명합니다.">
+<link rel="canonical" href="https://www.maesuri.com/guide/public-data-api/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="실거래 노트">
+<meta property="og:title" content="공공데이터포털로 아파트 실거래가 직접 받아보기 (API 신청부터 활용까지)">
+<meta property="og:description" content="국토교통부 아파트 매매 실거래가 API를 공공데이터포털에서 신청하고, 시군구 코드와 계약월로 데이터를 받아 엑셀·파이썬으로 활용하는 방법을 단계별로 설명합니다.">
+<meta property="og:url" content="https://www.maesuri.com/guide/public-data-api/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="실거래 노트" href="/rss.xml">
+<link rel="stylesheet" href="/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.maesuri.com/"}, {"@type": "ListItem", "position": 2, "name": "부동산 가이드", "item": "https://www.maesuri.com/guide/"}, {"@type": "ListItem", "position": 3, "name": "공공데이터포털로 아파트 실거래가 직접 받아보기 (API 신청부터 활용까지)", "item": "https://www.maesuri.com/guide/public-data-api/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "공공데이터포털로 아파트 실거래가 직접 받아보기 (API 신청부터 활용까지)", "description": "국토교통부 아파트 매매 실거래가 API를 공공데이터포털에서 신청하고, 시군구 코드와 계약월로 데이터를 받아 엑셀·파이썬으로 활용하는 방법을 단계별로 설명합니다.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "실거래 노트"}, "mainEntityOfPage": "https://www.maesuri.com/guide/public-data-api/"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/">실거래 노트</a>
+  <nav class="menu"><a href="/">홈</a><a href="/region/">지역별 실거래</a><a href="/drops/">하락 거래</a><a href="/guide/" class=on>부동산 가이드</a><a href="/about/">소개</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="경로"><a href="/">홈</a> › <a href="/guide/">부동산 가이드</a> › <span>공공데이터포털로 아파트 실거래가 직접 받아보기 (API 신청부터 활용까지)</span></nav>
+
+<article class="post">
+<h1>공공데이터포털로 아파트 실거래가 직접 받아보기 (API 신청부터 활용까지)</h1>
+<p class="meta">작성 2026-12-19 · 최종 수정 2026-12-19 · 실거래 노트 운영자</p>
+<p>실거래가를 내 방식대로 분석하고 싶다면 원본 데이터를 직접 받아보는 방법이 있습니다. 국토교통부 자료는 <strong>공공데이터포털</strong>에서 무료 API로 제공됩니다. 이 사이트도 같은 방법으로 데이터를 모읍니다.</p>
+<h2 id="1">1단계: 활용 신청</h2>
+<ol>
+<li>공공데이터포털(data.go.kr)에 회원가입하고 로그인합니다.</li>
+<li>검색창에 <strong>"국토교통부_아파트 매매 실거래가 상세 자료"</strong>를 검색합니다.</li>
+<li>오픈 API 상세 페이지에서 <strong>활용신청</strong>을 누릅니다.</li>
+<li>활용 목적(예: 개인 연구, 웹사이트 개발)을 적고 신청합니다. 이 API는 보통 자동 승인됩니다.</li>
+<li><strong>마이페이지 → 데이터 활용 → 오픈API → 활용신청 현황</strong>에서 인증키를 확인합니다.</li>
+</ol>
+<blockquote>
+<p>승인 직후에는 키가 아직 등록되지 않아 오류가 날 수 있습니다. 보통 1~2시간 뒤에 정상 동작합니다.</p>
+</blockquote>
+<p>인증키는 <strong>Encoding</strong>과 <strong>Decoding</strong> 두 가지로 보입니다. 프로그램이 주소를 자동으로 인코딩해 준다면 Decoding 키를, 주소에 키를 그대로 붙인다면 Encoding 키를 쓰면 됩니다.</p>
+<h2 id="2">2단계: 요청 값 이해하기</h2>
+<table>
+<thead>
+<tr>
+<th>값</th>
+<th>의미</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LAWD_CD</td>
+<td>시군구 코드 5자리 (법정동코드 앞 5자리)</td>
+<td>11680 (서울 강남구)</td>
+</tr>
+<tr>
+<td>DEAL_YMD</td>
+<td>계약 연월 6자리</td>
+<td>202611</td>
+</tr>
+<tr>
+<td>pageNo, numOfRows</td>
+<td>페이지 번호, 한 번에 받을 건수</td>
+<td>1, 1000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>법정동코드</strong>는 10자리 숫자로, 앞 2자리가 시·도, 다음 3자리가 시·군·구, 그다음이 읍·면·동과 리입니다. 시군구 코드는 앞 5자리만 씁니다. 행정안전부 법정동코드 목록에서 찾을 수 있습니다.</p>
+<p>자주 쓰는 코드:</p>
+<ul>
+<li>11110 종로구, 11650 서초구, 11680 강남구, 11710 송파구, 11440 마포구</li>
+<li>41135 성남시 분당구, 41290 과천시</li>
+</ul>
+<h2 id="3">3단계: 응답 데이터</h2>
+<p>응답은 XML 형식이며, 거래 한 건마다 단지명, 법정동, 지번, 전용면적, 층, 거래금액(만원, 쉼표 포함 문자열), 계약 연·월·일, 건축년도, 해제 여부 등이 들어 있습니다.</p>
+<p><strong>주의할 점</strong>
+- 거래금액은 <code>"125,000"</code>처럼 쉼표가 들어간 문자열이니 숫자로 바꿀 때 쉼표를 빼야 합니다.
+- 해제 여부가 표시된 거래는 분석에서 빼세요. (<a href="/guide/canceled-trades/">해제 거래</a>)
+- 동·호수가 없어서 같은 날·같은 층·같은 가격 거래가 여러 건 있을 수 있습니다. 중복으로 착각해 지우지 마세요.</p>
+<h2 id="4">4단계: 꾸준히 모으기</h2>
+<ol>
+<li>처음에는 관심 지역의 최근 12개월을 한 번에 받습니다. (시군구 1곳 × 12개월 = 요청 12번)</li>
+<li>이후에는 매일 <strong>최근 1~2개월만 다시 받아 통째로 교체</strong>합니다. 신고 기한(30일)과 해제 신고 때문에 최근 자료는 계속 바뀌기 때문입니다.</li>
+<li>하루 요청 횟수 제한이 있으니, 지역이 많다면 필요한 곳만 고르세요.</li>
+</ol>
+<h2 id="_1">활용 아이디어</h2>
+<ul>
+<li>관심 단지의 평형별 가격 추이 그래프</li>
+<li>지역별 월간 거래량 비교 (<a href="/guide/trading-volume/">거래량 읽는 법</a>)</li>
+<li>직전 거래 대비 변동률 계산 (<a href="/guide/price-vs-asking/">하락률 읽는 법</a>)</li>
+</ul>
+<h2 id="_2">이용 조건</h2>
+<p>공공데이터는 대부분 출처를 밝히면 자유롭게 쓸 수 있지만, 데이터마다 이용허락 범위가 표시돼 있으니 상세 페이지에서 확인하세요. 이 사이트는 모든 페이지 하단에 출처를 표시합니다.</p>
+</article>
+<aside class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="/guide/real-price-lookup/">아파트 실거래가 조회 방법 총정리: 어디서, 무엇을, 어떻게 볼까</a></li><li><a href="/guide/area-types/">전용면적·공급면적·계약면적 차이와 평수 환산법</a></li><li><a href="/guide/price-vs-asking/">실거래가와 호가의 차이, 그리고 &#x27;하락률&#x27;을 제대로 읽는 법</a></li></ul></aside>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <p><a href="/about/">소개</a> · <a href="/methodology/">데이터 출처와 계산 방법</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용안내·면책</a> · <a href="/contact/">문의</a></p>
+  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매 실거래가 공개 자료(공공데이터포털). 데이터 갱신 2026-12-19.<br>
+  이 사이트의 정보는 참고용이며 투자 권유가 아닙니다. © 2026 실거래 노트</p>
+</div></footer>
+</body>
+</html>
