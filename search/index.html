@@ -61,6 +61,8 @@
   if (q.get("region")) $("s_region").dataset.want = q.get("region");
   if (q.get("area")) $("s_area").value = q.get("area");
   if (q.get("q")) $("s_q").value = q.get("q");
+  const meta = (r) => { const b = []; if (r[7]) b.push(r[7] + "년"); if (r[9]) b.push(r[9].toLocaleString() + "세대");
+    return b.length ? ' <span class="meta">' + b.join(" · ") + "</span>" : ""; };
   const rname = (c) => (data.regions[c] || c).replace(/^(서울|경기) /, "");
 
   function run() {
@@ -92,7 +94,7 @@
     history.replaceState(null, "", "?" + params);
     if (!rows.length) { $("s_result").innerHTML = '<p class="muted">조건에 맞는 거래가 없습니다. 범위를 넓히거나 검색어를 줄여 보세요.</p>'; return; }
     $("s_result").innerHTML = '<div class="tw"><table><thead><tr><th>단지 · 지역</th><th class=r>전용</th><th class=r>최근 거래가</th><th class="r hm">6개월 거래</th></tr></thead><tbody>' +
-      rows.slice(0, 300).map((r) => `<tr><td class=apt><b>${esc(r[1])}</b><div class="muted sm"><a href="/region/${r[0]}/">${esc(rname(r[0]))}</a> · ${esc(r[2])}${r[7] ? " · " + r[7] + "년" : ""}</div></td>
+      rows.slice(0, 300).map((r) => `<tr><td class=apt><b>${esc(r[1])}</b>${meta(r)}<div class="muted sm"><a href="/region/${r[0]}/">${esc(rname(r[0]))}</a> · ${esc(r[2])}</div></td>
         <td class=r>${r[3]}㎡<div class="muted sm">${Math.round(r[3] / 3.3058)}평</div></td>
         <td class=r><b class=price>${won(r[5])}</b><div class="muted sm">${r[6].slice(2).replace(/-/g, ".")} · ${r[4] ?? "-"}층</div></td><td class="r hm">${r[8]}건</td></tr>`).join("") +
       "</tbody></table></div>";
