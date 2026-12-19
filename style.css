@@ -90,3 +90,4 @@ tbody tr:hover { background:#fafbfc; }
   .menu a { padding:4px 8px; font-size:14px; }
 }
 .nw, span.mo { white-space:nowrap; }
+.note-check { margin:6px 2px 0; line-height:1.6; }
