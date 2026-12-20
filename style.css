@@ -172,5 +172,4 @@ svg.chart.mo { display:none; }
   .qs-row .btn { margin-left:auto; flex:none; padding-left:16px; padding-right:16px; }
 }
 .hero-title { word-break:keep-all; }
-br.mo-br { display:none; }
-@media (max-width:640px) { br.mo-br { display:inline; } }
+@media (max-width:640px) { .hero-title .hero-l2 { display:block; } }
