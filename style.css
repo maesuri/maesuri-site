@@ -271,3 +271,6 @@ a.btn { display:inline-block; text-decoration:none; }
 .wc-kcover { position:absolute; inset:0; z-index:3; border:0; padding:7px; background:transparent; cursor:pointer; display:flex; align-items:flex-start; justify-content:flex-start; }
 .wc-kcover span { background:rgba(17,24,39,.72); color:#fff; font-size:11px; padding:4px 9px; border-radius:999px; white-space:nowrap; }
 .wc-zoom { z-index:4; }
+/* 메뉴: 부동산 월드컵 강조 */
+.menu a.hot { color:#e8590c; }
+.menu a.hot.on, .menu a.hot:hover { background:#fff1e6; color:#d9480f; }
