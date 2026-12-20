@@ -160,3 +160,14 @@ svg.chart.mo { display:none; }
 .gtoc .chip { text-decoration:none; color:var(--text); } .gtoc .chip span { color:var(--sub); font-size:12px; margin-left:2px; }
 .gsec { scroll-margin-top:72px; margin-top:28px; }
 .gsec h2 { margin-bottom:4px; } .gsec > p.muted { margin:0 0 12px; }
+/* 홈 상단 */
+.hero-sub { margin:0 0 4px; }
+.hero-sub + .hero-sub { margin-bottom:0; }
+@media (max-width:640px) {
+  .hero { padding:18px 16px; }
+  .qs { padding:12px; }
+  .qs-row { flex-wrap:nowrap; gap:6px; }
+  .qs-row > span { white-space:nowrap; flex:none; }
+  .qs-row input { flex:1 1 56px; width:auto; min-width:0; max-width:120px; }
+  .qs-row .btn { margin-left:auto; flex:none; padding-left:16px; padding-right:16px; }
+}
