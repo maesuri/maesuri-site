@@ -39,6 +39,43 @@
     return '<svg class="wc-spark" viewBox="0 0 ' + W + " " + H + '" aria-hidden="true"><polyline points="' + line + '"/>' + dots +
       '<text x="' + px + '" y="' + (H - 3) + '">’' + y0 + '</text><text x="' + (W - px) + '" y="' + (H - 3) + '" text-anchor="end">’' + y1 + "</text></svg>";
   }
+  // 카카오맵: 게임을 처음 시작할 때 한 번만 SDK를 불러오고, 카드마다 작은 지도를 그린다.
+  var kakaoReady = null;
+  function loadKakao() {
+    if (!kakaoReady) kakaoReady = new Promise(function (ok, no) {
+      if (!D.kakao) return no();
+      var s = document.createElement("script");
+      s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=" + D.kakao;
+      s.onload = function () { kakao.maps.load(ok); };
+      s.onerror = no;
+      document.head.appendChild(s);
+    });
+    return kakaoReady;
+  }
+  function drawMaps() {
+    var els = game.querySelectorAll(".wc-kmap");
+    if (!els.length) return;
+    loadKakao().then(function () {
+      els.forEach(function (el) {
+        if (!el.isConnected) return;  // 그사이 다음 대결로 넘어간 경우
+        var p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+        var map = new kakao.maps.Map(el, { center: p, level: el.offsetWidth < 240 ? 7 : 6 });  // 작은 지도는 한 단계 넓게
+        map.setZoomable(false);  // 스크롤·두 손가락이 지도 확대로 바뀌지 않게
+        if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);
+        new kakao.maps.Marker({ map: map, position: p });
+        el.parentNode.querySelectorAll(".wc-zoom button").forEach(function (b) {  // 작은 확대·축소 버튼(기본 컨트롤은 작은 지도에 비해 큼)
+          b.addEventListener("click", function () { map.setLevel(map.getLevel() + (+b.dataset.z), { anchor: p }); });
+        });
+      });
+    }).catch(function () { els.forEach(function (el) { el.parentNode.hidden = true; }); });
+  }
+  function col(id, lo, hi) {
+    var g = D.apts[id].g;
+    return '<div class="wc-col">' + card(id, lo, hi) +
+      (g ? '<div class="wc-kwrap"><div class="wc-kmap" data-lat="' + g[0] + '" data-lng="' + g[1] + '" aria-label="' + esc(D.apts[id].n) + ' 위치 지도"></div>' +
+        '<span class="wc-zoom"><button type="button" data-z="-1" aria-label="확대">+</button><button type="button" data-z="1" aria-label="축소">−</button></span></div>' : "") + "</div>";
+  }
+
   function card(id, lo, hi) {
     var a = D.apts[id], first = a.t[0], chg = first ? (a.p / first - 1) * 100 : null;
     var meta = [a.y ? a.y + "년" : "", a.h ? a.h.toLocaleString() + "세대" : "", a.a + "㎡"].filter(Boolean).join(" · ");
@@ -71,16 +108,17 @@
       '<span class="wc-round">' + ROUND[S.size] + (S.size > 2 ? " " + (S.i + 1) + "/" + S.matches.length : "") + "</span></div>" +
       '<div class="wc-bar"><i style="width:' + (done / 15 * 100).toFixed(1) + '%"></i></div>' +
       '<p class="wc-q">어느 아파트를 고르시겠어요?</p>' +
-      '<div class="wc-vs">' + card(m[0], lo, hi) + '<span class="wc-x">VS</span>' + card(m[1], lo, hi) + "</div>" +
+      '<div class="wc-vs">' + col(m[0], lo, hi) + '<span class="wc-x">VS</span>' + col(m[1], lo, hi) + "</div>" +
       '<p class="muted sm wc-help">그래프는 ' + D.y0 + "년부터 해마다의 중위 거래가입니다. 두 카드는 같은 눈금으로 그렸습니다.</p>";
     game.querySelectorAll(".wc-card").forEach(function (b) {
       b.addEventListener("click", function () { pick(b.dataset.id, b); });
     });
+    drawMaps();
   }
   function pick(w, btn) {
     if (S.busy) return;
     S.busy = true;
-    game.querySelectorAll(".wc-card").forEach(function (b) { b.classList.add(b === btn ? "on" : "off"); });
+    game.querySelectorAll(".wc-col").forEach(function (c) { c.classList.add(c.contains(btn) ? "on" : "off"); });
     setTimeout(function () {
       S.busy = false;
       var m = S.matches[S.i];

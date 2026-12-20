@@ -227,7 +227,6 @@ a.btn { display:inline-block; text-decoration:none; }
 .wc-card { display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; font:inherit; color:inherit; background:#fff;
   border:2px solid var(--line); border-radius:14px; padding:18px 12px 14px; cursor:pointer; min-width:0; transition:border-color .15s, transform .15s, opacity .2s; }
 .wc-card:hover { border-color:var(--brand); transform:translateY(-2px); }
-.wc-card.on { border-color:var(--brand); background:#eef4ff; transform:scale(1.03); } .wc-card.off { opacity:.35; }
 .wc-name { font-size:19px; font-weight:800; word-break:keep-all; line-height:1.3; }
 .wc-loc { font-size:13px; color:var(--sub); }
 .wc-price { font-size:24px; font-weight:800; margin-top:8px; font-variant-numeric:tabular-nums; }
@@ -256,3 +255,15 @@ a.btn { display:inline-block; text-decoration:none; }
   .wc-chg { font-size:12px; } .wc-q { font-size:16px; margin:14px 0 10px; }
   .wc-rank li { grid-template-columns:minmax(0,1fr) 70px 36px; }
 }
+/* 월드컵: 카드 아래 카카오 지도 */
+.wc-col { display:flex; flex-direction:column; gap:8px; min-width:0; transition:opacity .2s; }
+.wc-col .wc-card { flex:1; }
+.wc-col.on .wc-card { border-color:var(--brand); background:#eef4ff; transform:scale(1.03); } .wc-col.off { opacity:.35; }
+.wc-kmap { height:200px; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--soft); }
+@media (max-width:640px) { .wc-kmap { height:150px; border-radius:10px; } }
+#wc-game { scroll-margin-top:70px; } @media (max-width:640px) { #wc-game { scroll-margin-top:122px; } }
+.wc-vs { align-items:stretch; } .wc-x { align-self:center; }
+.wc-kwrap { position:relative; }
+.wc-zoom { position:absolute; right:6px; top:6px; z-index:2; display:flex; flex-direction:column; border:1px solid #d1d5db; border-radius:6px; overflow:hidden; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.12); }
+.wc-zoom button { width:26px; height:26px; border:0; background:#fff; font-size:17px; line-height:1; cursor:pointer; color:#374151; padding:0; }
+.wc-zoom button + button { border-top:1px solid #e5e7eb; }
