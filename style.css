@@ -210,3 +210,49 @@ svg.chart.mo { display:none; }
 .kp { word-break:keep-all; line-height:1.65; }
 .note ul { margin:6px 0 8px; padding-left:18px; } .note li { margin:3px 0; }
 h1, h2 { word-break:keep-all; }
+
+/* 부동산 월드컵 */
+.btn.ghost { background:#fff; color:var(--brand); }
+a.btn { display:inline-block; text-decoration:none; }
+.wc-themes { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin:10px 0 22px; }
+.wc-theme { display:flex; flex-direction:column; gap:2px; border:1px solid var(--line); border-radius:12px; padding:14px 16px; text-decoration:none; color:inherit; background:#fff; transition:border-color .15s, transform .15s; }
+.wc-theme:hover { border-color:var(--brand); transform:translateY(-1px); }
+.wc-theme b { font-size:19px; } .wc-theme span { font-size:13px; color:var(--sub); }
+.wc-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:6px 0 8px; }
+.wc-head b { font-size:17px; } .wc-back { font-size:14px; } .wc-round { margin-left:auto; font-weight:700; color:var(--brand); }
+.wc-bar { height:6px; background:var(--soft); border-radius:3px; overflow:hidden; } .wc-bar i { display:block; height:100%; background:var(--brand); transition:width .3s; }
+.wc-q { text-align:center; font-size:18px; font-weight:700; margin:18px 0 12px; }
+.wc-vs { display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:center; max-width:760px; margin:0 auto; }
+.wc-x { font-weight:900; font-size:20px; color:#9ca3af; }
+.wc-card { display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; font:inherit; color:inherit; background:#fff;
+  border:2px solid var(--line); border-radius:14px; padding:18px 12px 14px; cursor:pointer; min-width:0; transition:border-color .15s, transform .15s, opacity .2s; }
+.wc-card:hover { border-color:var(--brand); transform:translateY(-2px); }
+.wc-card.on { border-color:var(--brand); background:#eef4ff; transform:scale(1.03); } .wc-card.off { opacity:.35; }
+.wc-name { font-size:19px; font-weight:800; word-break:keep-all; line-height:1.3; }
+.wc-loc { font-size:13px; color:var(--sub); }
+.wc-price { font-size:24px; font-weight:800; margin-top:8px; font-variant-numeric:tabular-nums; }
+.wc-sub { font-size:12px; color:var(--sub); }
+.wc-spark { width:100%; max-width:220px; height:auto; margin:6px 0 2px; }
+.wc-spark polyline { fill:none; stroke:#e8710a; stroke-width:2.2; stroke-linejoin:round; } .wc-spark circle { fill:#e8710a; }
+.wc-spark text { font-size:11px; fill:#9ca3af; }
+.wc-chg { font-size:13px; } .wc-meta { font-size:12px; color:var(--sub); margin-top:4px; }
+.wc-help { text-align:center; margin-top:14px; }
+.wc-champ { text-align:center; border:1px solid var(--line); border-radius:16px; padding:22px 16px; margin:14px auto; max-width:560px; display:flex; flex-direction:column; gap:4px; }
+.wc-trophy { font-size:40px; } .wc-champ > b { font-size:24px; word-break:keep-all; }
+.wc-stat { font-size:16px; margin:12px 0 6px; word-break:keep-all; }
+.wc-btns { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:8px 0; }
+.wc-rank { list-style:none; padding:0; margin:8px 0 20px; max-width:560px; }
+.wc-rank li { display:grid; grid-template-columns:minmax(0,1fr) 120px 40px; gap:10px; align-items:center; padding:6px 0; border-bottom:1px solid var(--line); }
+.wc-rank li.me .wc-rn { font-weight:800; } .wc-rb { height:8px; background:var(--soft); border-radius:4px; overflow:hidden; }
+.wc-rb i { display:block; height:100%; background:#e8710a; } .wc-rp { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }
+.wc-log { list-style:none; padding:0; margin:6px 0 14px; max-width:680px; }
+.wc-log li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 10px; padding:7px 0; border-bottom:1px solid var(--line); font-size:14px; }
+.wc-log li.wc-lr { font-weight:800; color:var(--brand); border-bottom:none; padding-top:12px; }
+.wc-agree { white-space:nowrap; } .wc-16 summary { cursor:pointer; color:var(--brand); margin:6px 0; }
+@media (max-width:640px) {
+  .wc-vs { gap:6px; } .wc-x { font-size:14px; }
+  .wc-card { padding:12px 6px 10px; border-radius:12px; }
+  .wc-name { font-size:15px; } .wc-loc, .wc-sub, .wc-meta { font-size:11px; } .wc-price { font-size:18px; margin-top:6px; }
+  .wc-chg { font-size:12px; } .wc-q { font-size:16px; margin:14px 0 10px; }
+  .wc-rank li { grid-template-columns:minmax(0,1fr) 70px 36px; }
+}
