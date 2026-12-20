@@ -14,7 +14,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="매수리" href="/rss.xml">
-<link rel="stylesheet" href="/style.css?v=6f483edf">
+<link rel="stylesheet" href="/style.css?v=5947413e">
 <meta name="naver-site-verification" content="29e7797ea23b178ee23c0cd890cd1719446251a4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.maesuri.com/"}, {"@type": "ListItem", "position": 2, "name": "금액대별 찾기", "item": "https://www.maesuri.com/search/"}]}</script>
 </head>
@@ -27,9 +27,11 @@
 <nav class="crumbs" aria-label="경로"><a href="/">홈</a> › <span>금액대별 찾기</span></nav>
 
 <h1>금액대별 아파트 찾기</h1>
-<p class="lead">예산을 입력하면 최근 6개월 동안 그 금액 안팎(기본 ±1억)에 실제로 거래된 아파트를 단지·평형별로 보여줍니다.
-구·동·단지명으로도 찾을 수 있고, 금액과 함께 넣으면 그 지역 안에서 예산에 맞는 곳만 보여줍니다.
-단지·평형마다 가장 최근 중개거래 1건을 기준으로 하며, 금액을 넣으면 가까운 순, 지역만 넣으면 최근 거래순으로 정렬합니다.</p>
+<div class="lead rlead">
+<p>예산을 넣으면 최근 6개월 동안 그 금액 안팎(기본 ±1억)에 실제로 거래된 아파트를 단지·평형별로 보여줍니다.</p>
+<p>구·동·단지명으로도 찾을 수 있습니다. 금액과 함께 넣으면 그 지역에서 예산에 맞는 곳만 보여줍니다.</p>
+<p class="muted sm">※ 단지·평형마다 가장 최근 중개거래 1건이 기준입니다. 금액을 넣으면 가까운 순, 지역만 넣으면 최근 거래순으로 정렬합니다.</p>
+</div>
 <form id="s_form" class="sf">
   <label>금액(억) <input id="s_price" type="number" step="0.5" min="1" placeholder="예: 15"></label>
   <label class="wide">단지명·지역·동 <span class="ac"><input id="s_q" class="kw" data-ac type="search" autocomplete="off" placeholder="예: 은마, 마포구, 상계동"><span class="ac-list" role="listbox" hidden></span></span></label>
@@ -44,8 +46,8 @@
 <p id="s_count" class="muted"></p>
 <div id="s_result"><p class="muted">데이터를 불러오는 중…</p></div>
 <noscript><p>이 기능은 자바스크립트가 필요합니다. <a href="/region/">지역별 실거래</a>에서 지역별로 볼 수 있습니다.</p></noscript>
-<p class="muted sm">서울·경기 29개 시군구, 단지·평형 8,839곳 · 직거래 제외 · 매일 갱신.
-최근 거래가는 층·향에 따라 같은 단지 안에서도 차이가 큽니다. <a href="/guide/floor-direction-price/">층·향에 따른 가격 차이</a></p>
+<p class="muted sm">서울·경기 29개 시군구, 단지·평형 8,839곳 · 직거래 제외 · 매일 갱신</p>
+<p class="muted sm">최근 거래가는 층·향에 따라 같은 단지 안에서도 차이가 큽니다. <a href="/guide/floor-direction-price/">층·향에 따른 가격 차이 →</a></p>
 
 <script>
 (function () {
@@ -68,7 +70,7 @@
     const p = parseFloat($("s_price").value);
     const kw = $("s_q").value.trim();
     const toks = kw.split(/\s+/).filter(Boolean);
-    if (!p && !toks.length) { $("s_result").innerHTML = '<p class="muted">금액(억) 또는 지역·동·단지명을 입력하세요. 예: 15, 마포구, 상계동</p>'; $("s_count").textContent = ""; return; }
+    if (!p && !toks.length) { $("s_result").innerHTML = '<p class="muted s-empty">금액(억) 또는 지역·동·단지명을 입력하세요.<br>예: 15, 마포구, 상계동</p>'; $("s_count").textContent = ""; return; }
     const range = parseFloat($("s_range").value), lo = p ? (p - range) * 10000 : 0, hi = p ? (p + range) * 10000 : 1e12;
     const reg = $("s_region").value, area = $("s_area").value;
     let [amin, amax] = area ? area.split("-").map(Number) : [0, 1e9];
