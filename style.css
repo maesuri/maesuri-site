@@ -155,3 +155,8 @@ svg.chart.mo { display:none; }
   .apt-top .amap { height:240px; }
 }
 .apt-intro .lead p { margin:0 0 10px; line-height:1.65; }
+/* 가이드 섹션 */
+.gtoc { margin:8px 0 4px; }
+.gtoc .chip { text-decoration:none; color:var(--text); } .gtoc .chip span { color:var(--sub); font-size:12px; margin-left:2px; }
+.gsec { scroll-margin-top:72px; margin-top:28px; }
+.gsec h2 { margin-bottom:4px; } .gsec > p.muted { margin:0 0 12px; }
