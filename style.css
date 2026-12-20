@@ -154,3 +154,4 @@ svg.chart.mo { display:none; }
   .apt-top.has-map { grid-template-columns:1fr; gap:12px; }
   .apt-top .amap { height:240px; }
 }
+.apt-intro .lead p { margin:0 0 10px; line-height:1.65; }
