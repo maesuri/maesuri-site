@@ -268,3 +268,6 @@ a.btn { display:inline-block; text-decoration:none; }
 .wc-zoom button { width:26px; height:26px; border:0; background:#fff; font-size:17px; line-height:1; cursor:pointer; color:#374151; padding:0; }
 .wc-zoom button + button { border-top:1px solid #e5e7eb; }
 .wc-meta { white-space:nowrap; } .wc-area { margin-top:0; }
+.wc-kcover { position:absolute; inset:0; z-index:3; border:0; padding:7px; background:transparent; cursor:pointer; display:flex; align-items:flex-start; justify-content:flex-start; }
+.wc-kcover span { background:rgba(17,24,39,.72); color:#fff; font-size:11px; padding:4px 9px; border-radius:999px; white-space:nowrap; }
+.wc-zoom { z-index:4; }

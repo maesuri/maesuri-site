@@ -61,8 +61,17 @@
         var p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
         var map = new kakao.maps.Map(el, { center: p, level: el.offsetWidth < 240 ? 7 : 6 });  // 작은 지도는 한 단계 넓게
         map.setZoomable(false);  // 스크롤·두 손가락이 지도 확대로 바뀌지 않게
-        if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);
         new kakao.maps.Marker({ map: map, position: p });
+        if (matchMedia("(pointer: coarse)").matches) {
+          // 터치 화면: 처음엔 손가락 스크롤이 지도에 갇히지 않게 고정. 한 번 누르면 끌기·두 손가락 확대가 켜진다.
+          map.setDraggable(false);
+          var cover = document.createElement("button");
+          cover.type = "button";
+          cover.className = "wc-kcover";
+          cover.innerHTML = "<span>눌러서 지도 움직이기</span>";
+          cover.addEventListener("click", function () { map.setDraggable(true); map.setZoomable(true); cover.remove(); });
+          el.parentNode.appendChild(cover);
+        }
         el.parentNode.querySelectorAll(".wc-zoom button").forEach(function (b) {  // 작은 확대·축소 버튼(기본 컨트롤은 작은 지도에 비해 큼)
           b.addEventListener("click", function () { map.setLevel(map.getLevel() + (+b.dataset.z), { anchor: p }); });
         });
