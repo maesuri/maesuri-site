@@ -47,6 +47,33 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
+<h2>위치</h2><div id="amap" class="amap" data-lat="37.390823" data-lng="127.068955" data-name="산운마을4단지(리가)" role="img" aria-label="산운마을4단지(리가) 위치 지도"></div><p class="muted sm">도로명 주소: 경기 성남시 분당구 판교원로 7</p><script>
+(function () {
+  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
+  const el = document.getElementById("amap");
+  if (!el || !("IntersectionObserver" in window)) return;
+  function draw() {
+    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+    const map = new kakao.maps.Map(el, {center: p, level: 4});
+    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
+    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    new kakao.maps.Marker({map: map, position: p});
+    const tag = document.createElement("div");
+    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
+    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
+  }
+  new IntersectionObserver((ents, obs) => {
+    if (!ents.some((x) => x.isIntersecting)) return;
+    obs.disconnect();
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
+    s.onload = () => kakao.maps.load(draw);
+    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
+    document.head.appendChild(s);
+  }, {rootMargin: "300px"}).observe(el);
+})();
+</script>
 <h2>운중동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/41135-477/">산운마을13단지(태영)</a><span class="muted sm"> 2010년 · 269건</span></li><li><a href="/apt/41135-466/">산운마을11단지(판교포레라움)</a><span class="muted sm"> 2009년 · 176건</span></li><li><a href="/apt/41135-457/">산운마을12단지판교센트럴포레와이시티</a><span class="muted sm"> 2009년 · 174건</span></li><li><a href="/apt/41135-434/">산운마을8단지(부영사랑으로)</a><span class="muted sm"> 2008년 · 119건</span></li><li><a href="/apt/41135-435/">산운마을9단지(대방노블랜드)</a><span class="muted sm"> 2008년 · 86건</span></li><li><a href="/apt/41135-456/">산운마을14단지(경남아너스빌)</a><span class="muted sm"> 2009년 · 76건</span></li><li><a href="/apt/41135-443/">산운마을10단지(대광로제비앙)</a><span class="muted sm"> 2009년 · 44건</span></li><li><a href="/apt/41135-438/">산운마을5단지(한성필하우스)</a><span class="muted sm"> 2009년 · 43건</span></li><li><a href="/apt/41135-467/">산운마을6단지(신동아파밀리에)</a><span class="muted sm"> 2009년 · 32건</span></li></ul>
 <p><a href="/region/41135/">경기 성남시 분당구 실거래 전체 보기 →</a></p>
 <script>

@@ -58,7 +58,34 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
-<h2>마곡동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11500-7596/">마곡13단지힐스테이트마스터</a><span class="muted sm"> 2017년 · 310건</span></li><li><a href="/apt/11500-8142/">마곡엠밸리9단지</a><span class="muted sm"> 2021년 · 109건</span></li><li><a href="/apt/11500-7244/">마곡힐스테이트</a><span class="muted sm"> 2017년 · 103건</span></li><li><a href="/apt/11500-6892/">마곡엠밸리7단지</a><span class="muted sm"> 2014년 · 80건</span></li><li><a href="/apt/11500-157/">벽산</a><span class="muted sm"> 1999년 · 479세대 · 77건</span></li><li><a href="/apt/11500-6893/">마곡엠밸리6단지</a><span class="muted sm"> 2014년 · 74건</span></li><li><a href="/apt/11500-5552/">마곡푸르지오</a><span class="muted sm"> 2008년 · 74건</span></li><li><a href="/apt/11500-6867/">마곡엠벨리(15단지)</a><span class="muted sm"> 2014년 · 58건</span></li><li><a href="/apt/11500-7419/">마곡엠밸리8단지</a><span class="muted sm"> 2016년 · 56건</span></li><li><a href="/apt/11500-5140/">한솔솔파크</a><span class="muted sm"> 2005년 · 55건</span></li><li><a href="/apt/11500-6868/">마곡엠벨리(14단지)</a><span class="muted sm"> 2014년 · 53건</span></li><li><a href="/apt/11500-158/">신안</a><span class="muted sm"> 1993년 · 253세대 · 50건</span></li></ul>
+<h2>위치</h2><div id="amap" class="amap" data-lat="37.572098" data-lng="126.822168" data-name="마곡삼성아파트" role="img" aria-label="마곡삼성아파트 위치 지도"></div><p class="muted sm">도로명 주소: 서울 강서구 방화대로34길 113</p><script>
+(function () {
+  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
+  const el = document.getElementById("amap");
+  if (!el || !("IntersectionObserver" in window)) return;
+  function draw() {
+    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+    const map = new kakao.maps.Map(el, {center: p, level: 4});
+    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
+    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    new kakao.maps.Marker({map: map, position: p});
+    const tag = document.createElement("div");
+    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
+    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
+  }
+  new IntersectionObserver((ents, obs) => {
+    if (!ents.some((x) => x.isIntersecting)) return;
+    obs.disconnect();
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
+    s.onload = () => kakao.maps.load(draw);
+    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
+    document.head.appendChild(s);
+  }, {rootMargin: "300px"}).observe(el);
+})();
+</script>
+<h2>마곡동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11500-7596/">마곡13단지힐스테이트마스터</a><span class="muted sm"> 2017년 · 1,194세대 · 310건</span></li><li><a href="/apt/11500-8142/">마곡엠밸리9단지</a><span class="muted sm"> 2021년 · 109건</span></li><li><a href="/apt/11500-7244/">마곡힐스테이트</a><span class="muted sm"> 2017년 · 603세대 · 103건</span></li><li><a href="/apt/11500-6892/">마곡엠밸리7단지</a><span class="muted sm"> 2014년 · 1,004세대 · 80건</span></li><li><a href="/apt/11500-157/">벽산</a><span class="muted sm"> 1999년 · 479세대 · 77건</span></li><li><a href="/apt/11500-6893/">마곡엠밸리6단지</a><span class="muted sm"> 2014년 · 1,466세대 · 74건</span></li><li><a href="/apt/11500-5552/">마곡푸르지오</a><span class="muted sm"> 2008년 · 341세대 · 74건</span></li><li><a href="/apt/11500-6867/">마곡엠벨리(15단지)</a><span class="muted sm"> 2014년 · 1,171세대 · 58건</span></li><li><a href="/apt/11500-7419/">마곡엠밸리8단지</a><span class="muted sm"> 2016년 · 531세대 · 56건</span></li><li><a href="/apt/11500-5140/">한솔솔파크</a><span class="muted sm"> 2005년 · 258세대 · 55건</span></li><li><a href="/apt/11500-6868/">마곡엠벨리(14단지)</a><span class="muted sm"> 2014년 · 1,270세대 · 53건</span></li><li><a href="/apt/11500-158/">신안</a><span class="muted sm"> 1993년 · 253세대 · 50건</span></li></ul>
 <p><a href="/region/11500/">서울 강서구 실거래 전체 보기 →</a></p>
 <script>
 (function () {

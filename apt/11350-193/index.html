@@ -47,6 +47,33 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
+<h2>위치</h2><div id="amap" class="amap" data-lat="37.618862" data-lng="127.072660" data-name="동아하이빌아파트101동" role="img" aria-label="동아하이빌아파트101동 위치 지도"></div><p class="muted sm">도로명 주소: 서울 노원구 섬밭로 22</p><script>
+(function () {
+  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
+  const el = document.getElementById("amap");
+  if (!el || !("IntersectionObserver" in window)) return;
+  function draw() {
+    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+    const map = new kakao.maps.Map(el, {center: p, level: 4});
+    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
+    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    new kakao.maps.Marker({map: map, position: p});
+    const tag = document.createElement("div");
+    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
+    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
+  }
+  new IntersectionObserver((ents, obs) => {
+    if (!ents.some((x) => x.isIntersecting)) return;
+    obs.disconnect();
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
+    s.onload = () => kakao.maps.load(draw);
+    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
+    document.head.appendChild(s);
+  }, {rootMargin: "300px"}).observe(el);
+})();
+</script>
 <h2>공릉동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11350-182/">태강아파트(아이파크)</a><span class="muted sm"> 1999년 · 1,676세대 · 526건</span></li><li><a href="/apt/11350-183/">풍림아파트A</a><span class="muted sm"> 2001년 · 1,426세대 · 260건</span></li><li><a href="/apt/11350-173/">시영3차(라이프)아파트</a><span class="muted sm"> 1994년 · 840세대 · 233건</span></li><li><a href="/apt/11350-2313/">태릉해링턴플레이스</a><span class="muted sm"> 2022년 · 1,308세대 · 225건</span></li><li><a href="/apt/11350-169/">비선아파트</a><span class="muted sm"> 1999년 · 700세대 · 167건</span></li><li><a href="/apt/11350-172/">삼익포레스트아파트</a><span class="muted sm"> 1995년 · 845세대 · 159건</span></li><li><a href="/apt/11350-160/">시영2단지(라이프)아파트</a><span class="muted sm"> 1994년 · 300세대 · 155건</span></li><li><a href="/apt/11350-184/">공릉동한보에센시티아파트</a><span class="muted sm"> 2000년 · 561세대 · 117건</span></li><li><a href="/apt/11350-177/">우방아파트</a><span class="muted sm"> 2000년 · 494세대 · 109건</span></li><li><a href="/apt/11350-171/">삼익4단지아파트</a><span class="muted sm"> 1994년 · 525세대 · 106건</span></li><li><a href="/apt/11350-168/">두산힐스빌아파트</a><span class="muted sm"> 2000년 · 579세대 · 105건</span></li><li><a href="/apt/11350-167/">동신아파트</a><span class="muted sm"> 1999년 · 452세대 · 80건</span></li></ul>
 <p><a href="/region/11350/">서울 노원구 실거래 전체 보기 →</a></p>
 <script>

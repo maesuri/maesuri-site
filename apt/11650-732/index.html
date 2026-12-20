@@ -69,6 +69,33 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
+<h2>위치</h2><div id="amap" class="amap" data-lat="37.491486" data-lng="126.983721" data-name="방배3차현대홈타운" role="img" aria-label="방배3차현대홈타운 위치 지도"></div><p class="muted sm">도로명 주소: 서울 서초구 방배중앙로21길 55</p><script>
+(function () {
+  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
+  const el = document.getElementById("amap");
+  if (!el || !("IntersectionObserver" in window)) return;
+  function draw() {
+    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+    const map = new kakao.maps.Map(el, {center: p, level: 4});
+    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
+    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    new kakao.maps.Marker({map: map, position: p});
+    const tag = document.createElement("div");
+    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
+    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
+  }
+  new IntersectionObserver((ents, obs) => {
+    if (!ents.some((x) => x.isIntersecting)) return;
+    obs.disconnect();
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
+    s.onload = () => kakao.maps.load(draw);
+    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
+    document.head.appendChild(s);
+  }, {rootMargin: "300px"}).observe(el);
+})();
+</script>
 <h2>방배동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11650-290/">방배1차현대홈타운</a><span class="muted sm"> 1999년 · 113건</span></li><li><a href="/apt/11650-3191/">방배대우디오빌</a><span class="muted sm"> 2005년 · 113건</span></li><li><a href="/apt/11650-4044/">롯데캐슬아르떼</a><span class="muted sm"> 2013년 · 107건</span></li><li><a href="/apt/11650-3573/">서리풀e편한세상</a><span class="muted sm"> 2010년 · 79건</span></li><li><a href="/apt/11650-4706/">방배아트자이</a><span class="muted sm"> 2018년 · 71건</span></li><li><a href="/apt/11650-4970/">방배그랑자이</a><span class="muted sm"> 2021년 · 70건</span></li><li><a href="/apt/11650-309/">삼호1동~3동</a><span class="muted sm"> 1975년 · 65건</span></li><li><a href="/apt/11650-342/">방배임광3차</a><span class="muted sm"> 1988년 · 62건</span></li><li><a href="/apt/11650-658/">래미안방배아트힐(1008-2)</a><span class="muted sm"> 2004년 · 57건</span></li><li><a href="/apt/11650-503/">삼성래미안1</a><span class="muted sm"> 2003년 · 55건</span></li><li><a href="/apt/11650-341/">임광</a><span class="muted sm"> 1985년 · 53건</span></li><li><a href="/apt/11650-3317/">롯데캐슬헤론</a><span class="muted sm"> 2006년 · 51건</span></li></ul>
 <p><a href="/region/11650/">서울 서초구 실거래 전체 보기 →</a></p>
 <script>

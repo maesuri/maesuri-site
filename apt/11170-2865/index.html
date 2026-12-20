@@ -69,7 +69,34 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
-<h2>한강로3가의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11170-3299/">센트럴파크</a><span class="muted sm"> 2020년 · 125건</span></li><li><a href="/apt/11170-2522/">용산시티파크(1단지)</a><span class="muted sm"> 2007년 · 48건</span></li><li><a href="/apt/11170-2521/">시티파크(2단지)</a><span class="muted sm"> 2007년 · 23건</span></li><li><a href="/apt/11170-2348/">한강자이에클라트</a><span class="muted sm"> 2006년 · 19건</span></li><li><a href="/apt/11170-174/">한강대우트럼프월드3</a><span class="muted sm"> 2004년 · 16건</span></li><li><a href="/apt/11170-169/">원효전자상가</a><span class="muted sm"> 1974년 · 13건</span></li><li><a href="/apt/11170-32/">철우</a><span class="muted sm"> 1978년 · 60세대 · 10건</span></li><li><a href="/apt/11170-149/">쌍용스윗닷홈</a><span class="muted sm"> 2003년 · 98세대 · 8건</span></li><li><a href="/apt/11170-2359/">우림필유</a><span class="muted sm"> 2006년 · 7건</span></li><li><a href="/apt/11170-31/">전자타운한신(A)</a><span class="muted sm"> 1993년 · 4건</span></li></ul>
+<h2>위치</h2><div id="amap" class="amap" data-lat="37.524397" data-lng="126.966281" data-name="시티하우스" role="img" aria-label="시티하우스 위치 지도"></div><p class="muted sm">도로명 주소: 서울 용산구 한강대로14길 37</p><script>
+(function () {
+  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
+  const el = document.getElementById("amap");
+  if (!el || !("IntersectionObserver" in window)) return;
+  function draw() {
+    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+    const map = new kakao.maps.Map(el, {center: p, level: 4});
+    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
+    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    new kakao.maps.Marker({map: map, position: p});
+    const tag = document.createElement("div");
+    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
+    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
+  }
+  new IntersectionObserver((ents, obs) => {
+    if (!ents.some((x) => x.isIntersecting)) return;
+    obs.disconnect();
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
+    s.onload = () => kakao.maps.load(draw);
+    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
+    document.head.appendChild(s);
+  }, {rootMargin: "300px"}).observe(el);
+})();
+</script>
+<h2>한강로3가의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11170-3299/">센트럴파크</a><span class="muted sm"> 2020년 · 125건</span></li><li><a href="/apt/11170-2522/">용산시티파크(1단지)</a><span class="muted sm"> 2007년 · 48건</span></li><li><a href="/apt/11170-2521/">시티파크(2단지)</a><span class="muted sm"> 2007년 · 23건</span></li><li><a href="/apt/11170-2348/">한강자이에클라트</a><span class="muted sm"> 2006년 · 19건</span></li><li><a href="/apt/11170-174/">한강대우트럼프월드3</a><span class="muted sm"> 2004년 · 16건</span></li><li><a href="/apt/11170-169/">원효전자상가</a><span class="muted sm"> 1974년 · 13건</span></li><li><a href="/apt/11170-32/">철우</a><span class="muted sm"> 1978년 · 60세대 · 10건</span></li><li><a href="/apt/11170-149/">쌍용스윗닷홈</a><span class="muted sm"> 2003년 · 98세대 · 8건</span></li><li><a href="/apt/11170-2359/">우림필유</a><span class="muted sm"> 2006년 · 144세대 · 7건</span></li><li><a href="/apt/11170-31/">전자타운한신(A)</a><span class="muted sm"> 1993년 · 4건</span></li></ul>
 <p><a href="/region/11170/">서울 용산구 실거래 전체 보기 →</a></p>
 <script>
 (function () {

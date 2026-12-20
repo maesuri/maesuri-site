@@ -69,6 +69,33 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
+<h2>위치</h2><div id="amap" class="amap" data-lat="37.631322" data-lng="127.042921" data-name="초안2" role="img" aria-label="초안2 위치 지도"></div><p class="muted sm">도로명 주소: 서울 노원구 우이천로 102</p><script>
+(function () {
+  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
+  const el = document.getElementById("amap");
+  if (!el || !("IntersectionObserver" in window)) return;
+  function draw() {
+    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+    const map = new kakao.maps.Map(el, {center: p, level: 4});
+    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
+    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    new kakao.maps.Marker({map: map, position: p});
+    const tag = document.createElement("div");
+    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
+    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
+  }
+  new IntersectionObserver((ents, obs) => {
+    if (!ents.some((x) => x.isIntersecting)) return;
+    obs.disconnect();
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
+    s.onload = () => kakao.maps.load(draw);
+    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
+    document.head.appendChild(s);
+  }, {rootMargin: "300px"}).observe(el);
+})();
+</script>
 <h2>월계동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11350-133/">한진한화그랑빌</a><span class="muted sm"> 2002년 · 3,003세대 · 502건</span></li><li><a href="/apt/11350-149/">주공2</a><span class="muted sm"> 1992년 · 4,300세대 · 329건</span></li><li><a href="/apt/11350-140/">미성</a><span class="muted sm"> 1986년 · 325건</span></li><li><a href="/apt/11350-137/">동신</a><span class="muted sm"> 1983년 · 864세대 · 269건</span></li><li><a href="/apt/11350-2280/">월계센트럴아이파크</a><span class="muted sm"> 2020년 · 859세대 · 204건</span></li><li><a href="/apt/11350-156/">현대</a><span class="muted sm"> 2000년 · 1,376세대 · 204건</span></li><li><a href="/apt/11350-197/">삼호3</a><span class="muted sm"> 1986년 · 198건</span></li><li><a href="/apt/11350-139/">미륭</a><span class="muted sm"> 1986년 · 179건</span></li><li><a href="/apt/11350-143/">삼호4</a><span class="muted sm"> 1987년 · 910세대 · 165건</span></li><li><a href="/apt/11350-141/">사슴3</a><span class="muted sm"> 1995년 · 884세대 · 157건</span></li><li><a href="/apt/11350-146/">성원(사슴4)</a><span class="muted sm"> 1995년 · 713세대 · 155건</span></li><li><a href="/apt/11350-1734/">롯데캐슬루나</a><span class="muted sm"> 2006년 · 886세대 · 110건</span></li></ul>
 <p><a href="/region/11350/">서울 노원구 실거래 전체 보기 →</a></p>
 <script>

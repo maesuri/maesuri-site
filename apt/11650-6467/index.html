@@ -47,6 +47,33 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
+<h2>위치</h2><div id="amap" class="amap" data-lat="37.493714" data-lng="127.014991" data-name="도무스서초청년주택" role="img" aria-label="도무스서초청년주택 위치 지도"></div><p class="muted sm">도로명 주소: 서울 서초구 서초대로52길 3-13</p><script>
+(function () {
+  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
+  const el = document.getElementById("amap");
+  if (!el || !("IntersectionObserver" in window)) return;
+  function draw() {
+    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+    const map = new kakao.maps.Map(el, {center: p, level: 4});
+    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
+    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    new kakao.maps.Marker({map: map, position: p});
+    const tag = document.createElement("div");
+    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
+    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
+  }
+  new IntersectionObserver((ents, obs) => {
+    if (!ents.some((x) => x.isIntersecting)) return;
+    obs.disconnect();
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
+    s.onload = () => kakao.maps.load(draw);
+    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
+    document.head.appendChild(s);
+  }, {rootMargin: "300px"}).observe(el);
+})();
+</script>
 <h2>서초동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11650-28/">삼풍아파트</a><span class="muted sm"> 1988년 · 211건</span></li><li><a href="/apt/11650-4887/">래미안 리더스원</a><span class="muted sm"> 2020년 · 171건</span></li><li><a href="/apt/11650-4969/">서초그랑자이</a><span class="muted sm"> 2021년 · 150건</span></li><li><a href="/apt/11650-523/">서초래미안</a><span class="muted sm"> 2003년 · 134건</span></li><li><a href="/apt/11650-3300/">롯데캐슬클래식</a><span class="muted sm"> 2006년 · 127건</span></li><li><a href="/apt/11650-521/">서초이오빌</a><span class="muted sm"> 2003년 · 123건</span></li><li><a href="/apt/11650-518/">래미안서초유니빌</a><span class="muted sm"> 2003년 · 121건</span></li><li><a href="/apt/11650-4550/">서초푸르지오써밋</a><span class="muted sm"> 2017년 · 114건</span></li><li><a href="/apt/11650-608/">서초동삼성쉐르빌2</a><span class="muted sm"> 2002년 · 113건</span></li><li><a href="/apt/11650-724/">아크로비스타</a><span class="muted sm"> 2004년 · 111건</span></li><li><a href="/apt/11650-53/">신동아아파트(1차)</a><span class="muted sm"> 1978년 · 105건</span></li><li><a href="/apt/11650-605/">대림서초리시온</a><span class="muted sm"> 2003년 · 96건</span></li></ul>
 <p><a href="/region/11650/">서울 서초구 실거래 전체 보기 →</a></p>
 <script>
