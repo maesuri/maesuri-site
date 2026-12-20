@@ -261,7 +261,7 @@ a.btn { display:inline-block; text-decoration:none; }
 .wc-col.on .wc-card { border-color:var(--brand); background:#eef4ff; transform:scale(1.03); } .wc-col.off { opacity:.35; }
 .wc-kmap { height:200px; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--soft); }
 @media (max-width:640px) { .wc-kmap { height:150px; border-radius:10px; } }
-#wc-game { scroll-margin-top:70px; } @media (max-width:640px) { #wc-game { scroll-margin-top:122px; } }
+#wc-game { scroll-margin-top:70px; } @media (max-width:640px) { #wc-game { scroll-margin-top:134px; } }
 .wc-vs { align-items:stretch; } .wc-x { align-self:center; }
 .wc-kwrap { position:relative; }
 .wc-zoom { position:absolute; right:6px; top:6px; z-index:2; display:flex; flex-direction:column; border:1px solid #d1d5db; border-radius:6px; overflow:hidden; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.12); }
@@ -274,3 +274,5 @@ a.btn { display:inline-block; text-decoration:none; }
 /* 메뉴: 부동산 월드컵 강조 */
 .menu a.hot { color:#e8590c; }
 .menu a.hot.on, .menu a.hot:hover { background:#fff1e6; color:#d9480f; }
+/* 모바일 헤더: 로고가 천장에 붙지 않게 위 여백, 로고와 메뉴 사이 간격은 좁게 */
+@media (max-width:640px) { .top .wrap { row-gap:6px; padding-top:14px; padding-bottom:6px; } }
