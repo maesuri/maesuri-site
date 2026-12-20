@@ -28,9 +28,38 @@
 
 <h1>강변금호타운 실거래가</h1>
 <p class="muted apt-sub"><a href="/region/11200/">성동구</a> · 성수동2가 830 · 1994년 · 119세대</p>
-<p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EB%8F%992%EA%B0%80%20830" target="_blank" rel="noopener">🗺️ 카카오맵에서 위치 보기</a>
-<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EB%8F%992%EA%B0%80%20830" target="_blank" rel="noopener">🗺️ 네이버지도에서 위치 보기</a></p>
-<p class="lead">강변금호타운은 서울 성동구 성수동2가에 있는 1994년 준공 119세대 아파트입니다. 2021년 1월 이후 신고된 매매 실거래는 <b>22건</b>이고, 가장 많이 거래된 평형은 전용 59.67㎡(15건)입니다. 가장 최근 거래는 26.07.11 전용 59.67㎡ 8층 <b>29억</b>입니다.</p>
+<div class="apt-top has-map">
+<div class="apt-intro"><p class="lead">강변금호타운은 서울 성동구 성수동2가에 있는 1994년 준공 119세대 아파트입니다. 2021년 1월 이후 신고된 매매 실거래는 <b>22건</b>이고, 가장 많이 거래된 평형은 전용 59.67㎡(15건)입니다. 가장 최근 거래는 26.07.11 전용 59.67㎡ 8층 <b>29억</b>입니다.</p><p class="muted sm road">도로명 주소: 서울 성동구 둘레19길 7</p>
+<p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EB%8F%992%EA%B0%80%20830" target="_blank" rel="noopener">🗺️ 카카오맵에서 보기</a>
+<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EB%8F%992%EA%B0%80%20830" target="_blank" rel="noopener">🗺️ 네이버지도에서 보기</a></p></div>
+<div id="amap" class="amap" data-lat="37.535340" data-lng="127.057458" data-name="강변금호타운" role="img" aria-label="강변금호타운 위치 지도"></div><script>
+(function () {
+  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
+  const el = document.getElementById("amap");
+  if (!el || !("IntersectionObserver" in window)) return;
+  function draw() {
+    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+    const map = new kakao.maps.Map(el, {center: p, level: 4});
+    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
+    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    new kakao.maps.Marker({map: map, position: p});
+    const tag = document.createElement("div");
+    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
+    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
+  }
+  new IntersectionObserver((ents, obs) => {
+    if (!ents.some((x) => x.isIntersecting)) return;
+    obs.disconnect();
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
+    s.onload = () => kakao.maps.load(draw);
+    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
+    document.head.appendChild(s);
+  }, {rootMargin: "300px"}).observe(el);
+})();
+</script>
+</div>
 <h2>평형별 실거래가</h2>
 <div class="atabs"><button type="button" class="atab on" data-a="0">59.67㎡<span>18평 · 15건</span></button><button type="button" class="atab" data-a="1">84.96㎡<span>26평 · 7건</span></button></div>
 <section class="apanel" data-a="0">
@@ -58,33 +87,6 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
-<h2>위치</h2><div id="amap" class="amap" data-lat="37.535340" data-lng="127.057458" data-name="강변금호타운" role="img" aria-label="강변금호타운 위치 지도"></div><p class="muted sm">도로명 주소: 서울 성동구 둘레19길 7</p><script>
-(function () {
-  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
-  const el = document.getElementById("amap");
-  if (!el || !("IntersectionObserver" in window)) return;
-  function draw() {
-    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
-    const map = new kakao.maps.Map(el, {center: p, level: 4});
-    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
-    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
-    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-    new kakao.maps.Marker({map: map, position: p});
-    const tag = document.createElement("div");
-    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
-    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
-  }
-  new IntersectionObserver((ents, obs) => {
-    if (!ents.some((x) => x.isIntersecting)) return;
-    obs.disconnect();
-    const s = document.createElement("script");
-    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
-    s.onload = () => kakao.maps.load(draw);
-    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
-    document.head.appendChild(s);
-  }, {rootMargin: "300px"}).observe(el);
-})();
-</script>
 <h2>성수동2가의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11200-81/">롯데캐슬파크</a><span class="muted sm"> 2003년 · 616세대 · 92건</span></li><li><a href="/apt/11200-80/">현대I-PARK</a><span class="muted sm"> 2003년 · 668세대 · 81건</span></li><li><a href="/apt/11200-2883/">서울숲힐스테이트</a><span class="muted sm"> 2009년 · 445세대 · 61건</span></li><li><a href="/apt/11200-71/">성수우방2차아파트</a><span class="muted sm"> 1999년 · 221세대 · 35건</span></li><li><a href="/apt/11200-72/">청구강변1</a><span class="muted sm"> 1994년 · 272세대 · 25건</span></li><li><a href="/apt/11200-69/">성수1차대우아파트</a><span class="muted sm"> 1999년 · 22건</span></li><li><a href="/apt/11200-70/">신성미소지움</a><span class="muted sm"> 2001년 · 146세대 · 21건</span></li><li><a href="/apt/11200-73/">한신한강</a><span class="muted sm"> 2000년 · 205세대 · 18건</span></li><li><a href="/apt/11200-65/">강변임광</a><span class="muted sm"> 2000년 · 142세대 · 16건</span></li><li><a href="/apt/11200-68/">금호타운2차아파트</a><span class="muted sm"> 1997년 · 150세대 · 16건</span></li><li><a href="/apt/11200-87/">서울숲금강아미움</a><span class="muted sm"> 2004년 · 130세대 · 15건</span></li><li><a href="/apt/11200-67/">강변현대</a><span class="muted sm"> 1994년 · 127세대 · 11건</span></li></ul>
 <p><a href="/region/11200/">서울 성동구 실거래 전체 보기 →</a></p>
 <script>

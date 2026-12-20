@@ -28,9 +28,38 @@
 
 <h1>명성 실거래가</h1>
 <p class="muted apt-sub"><a href="/region/11380/">은평구</a> · 갈현동 521-2 · 1996년 · 18세대</p>
-<p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%9D%80%ED%8F%89%EA%B5%AC%20%EA%B0%88%ED%98%84%EB%8F%99%20521-2" target="_blank" rel="noopener">🗺️ 카카오맵에서 위치 보기</a>
-<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%80%ED%8F%89%EA%B5%AC%20%EA%B0%88%ED%98%84%EB%8F%99%20521-2" target="_blank" rel="noopener">🗺️ 네이버지도에서 위치 보기</a></p>
-<p class="lead">명성은 서울 은평구 갈현동에 있는 1996년 준공 18세대 아파트입니다. 2021년 1월 이후 신고된 매매 실거래는 <b>4건</b>이고, 가장 많이 거래된 평형은 전용 111.28㎡(2건)입니다. 가장 최근 거래는 25.11.10 전용 111.28㎡ 2층 <b>5억 5,700</b>입니다.</p>
+<div class="apt-top has-map">
+<div class="apt-intro"><p class="lead">명성은 서울 은평구 갈현동에 있는 1996년 준공 18세대 아파트입니다. 2021년 1월 이후 신고된 매매 실거래는 <b>4건</b>이고, 가장 많이 거래된 평형은 전용 111.28㎡(2건)입니다. 가장 최근 거래는 25.11.10 전용 111.28㎡ 2층 <b>5억 5,700</b>입니다.</p><p class="muted sm road">도로명 주소: 서울 은평구 서오릉로18길 20</p>
+<p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%9D%80%ED%8F%89%EA%B5%AC%20%EA%B0%88%ED%98%84%EB%8F%99%20521-2" target="_blank" rel="noopener">🗺️ 카카오맵에서 보기</a>
+<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%80%ED%8F%89%EA%B5%AC%20%EA%B0%88%ED%98%84%EB%8F%99%20521-2" target="_blank" rel="noopener">🗺️ 네이버지도에서 보기</a></p></div>
+<div id="amap" class="amap" data-lat="37.616318" data-lng="126.911030" data-name="명성" role="img" aria-label="명성 위치 지도"></div><script>
+(function () {
+  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
+  const el = document.getElementById("amap");
+  if (!el || !("IntersectionObserver" in window)) return;
+  function draw() {
+    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+    const map = new kakao.maps.Map(el, {center: p, level: 4});
+    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
+    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    new kakao.maps.Marker({map: map, position: p});
+    const tag = document.createElement("div");
+    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
+    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
+  }
+  new IntersectionObserver((ents, obs) => {
+    if (!ents.some((x) => x.isIntersecting)) return;
+    obs.disconnect();
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
+    s.onload = () => kakao.maps.load(draw);
+    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
+    document.head.appendChild(s);
+  }, {rootMargin: "300px"}).observe(el);
+})();
+</script>
+</div>
 <h2>평형별 실거래가</h2>
 <div class="atabs"><button type="button" class="atab" data-a="0">81.16㎡<span>25평 · 1건</span></button><button type="button" class="atab on" data-a="1">111.28㎡<span>34평 · 2건</span></button><button type="button" class="atab" data-a="2">121.29㎡<span>37평 · 1건</span></button></div>
 <section class="apanel" data-a="0">
@@ -69,33 +98,6 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
-<h2>위치</h2><div id="amap" class="amap" data-lat="37.616318" data-lng="126.911030" data-name="명성" role="img" aria-label="명성 위치 지도"></div><p class="muted sm">도로명 주소: 서울 은평구 서오릉로18길 20</p><script>
-(function () {
-  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
-  const el = document.getElementById("amap");
-  if (!el || !("IntersectionObserver" in window)) return;
-  function draw() {
-    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
-    const map = new kakao.maps.Map(el, {center: p, level: 4});
-    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
-    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
-    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-    new kakao.maps.Marker({map: map, position: p});
-    const tag = document.createElement("div");
-    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
-    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
-  }
-  new IntersectionObserver((ents, obs) => {
-    if (!ents.some((x) => x.isIntersecting)) return;
-    obs.disconnect();
-    const s = document.createElement("script");
-    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
-    s.onload = () => kakao.maps.load(draw);
-    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
-    document.head.appendChild(s);
-  }, {rootMargin: "300px"}).observe(el);
-})();
-</script>
 <h2>갈현동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11380-185/">역촌맨션</a><span class="muted sm"> 1973년 · 89건</span></li><li><a href="/apt/11380-36/">갈현동현대</a><span class="muted sm"> 1997년 · 303세대 · 47건</span></li><li><a href="/apt/11380-35/">한솔</a><span class="muted sm"> 1997년 · 193세대 · 42건</span></li><li><a href="/apt/11380-11612/">대경아르체</a><span class="muted sm"> 2024년 · 58세대 · 35건</span></li><li><a href="/apt/11380-30/">미미</a><span class="muted sm"> 1997년 · 200세대 · 35건</span></li><li><a href="/apt/11380-11613/">효민아크로뷰</a><span class="muted sm"> 2024년 · 29건</span></li><li><a href="/apt/11380-27/">라이프시티</a><span class="muted sm"> 1991년 · 28건</span></li><li><a href="/apt/11380-273/">동광갈현베르빌</a><span class="muted sm"> 2004년 · 175세대 · 22건</span></li><li><a href="/apt/11380-123/">코오롱하늘채</a><span class="muted sm"> 2003년 · 197세대 · 21건</span></li><li><a href="/apt/11380-10765/">유호루하스</a><span class="muted sm"> 2018년 · 21건</span></li><li><a href="/apt/11380-31/">우남</a><span class="muted sm"> 1998년 · 109세대 · 13건</span></li><li><a href="/apt/11380-10502/">베로니스</a><span class="muted sm"> 2017년 · 10건</span></li></ul>
 <p><a href="/region/11380/">서울 은평구 실거래 전체 보기 →</a></p>
 <script>

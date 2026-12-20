@@ -144,3 +144,13 @@ svg.chart.mo { display:none; }
 .amap { width:100%; height:320px; border-radius:12px; border:1px solid var(--line); background:var(--soft); overflow:hidden; }
 .amap-tag { background:#111827; color:#fff; font-size:12px; font-weight:600; padding:3px 8px; border-radius:6px; white-space:nowrap; }
 @media (max-width:640px) { .amap { height:260px; } }
+/* 단지 소개 + 지도 나란히 */
+.apt-top.has-map { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start; margin-bottom:8px; }
+.apt-top .lead { margin-top:0; }
+.apt-top .road { margin:6px 0 10px; }
+.apt-top .maplinks { margin:0 0 8px; }
+.apt-top .amap { height:300px; }
+@media (max-width:640px) {
+  .apt-top.has-map { grid-template-columns:1fr; gap:12px; }
+  .apt-top .amap { height:240px; }
+}

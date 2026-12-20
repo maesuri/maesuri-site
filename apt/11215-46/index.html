@@ -28,9 +28,38 @@
 
 <h1>한강아남 실거래가</h1>
 <p class="muted apt-sub"><a href="/region/11215/">광진구</a> · 자양동 830 · 1995년 · 47세대</p>
-<p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EC%9E%90%EC%96%91%EB%8F%99%20830" target="_blank" rel="noopener">🗺️ 카카오맵에서 위치 보기</a>
-<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EC%9E%90%EC%96%91%EB%8F%99%20830" target="_blank" rel="noopener">🗺️ 네이버지도에서 위치 보기</a></p>
-<p class="lead">한강아남은 서울 광진구 자양동에 있는 1995년 준공 47세대 아파트입니다. 2021년 1월 이후 신고된 매매 실거래는 <b>5건</b>이고, 가장 많이 거래된 평형은 전용 84.24㎡(3건)입니다. 가장 최근 거래는 26.11.02 전용 59.87㎡ 3층 <b>15억</b>입니다.</p>
+<div class="apt-top has-map">
+<div class="apt-intro"><p class="lead">한강아남은 서울 광진구 자양동에 있는 1995년 준공 47세대 아파트입니다. 2021년 1월 이후 신고된 매매 실거래는 <b>5건</b>이고, 가장 많이 거래된 평형은 전용 84.24㎡(3건)입니다. 가장 최근 거래는 26.11.02 전용 59.87㎡ 3층 <b>15억</b>입니다.</p><p class="muted sm road">도로명 주소: 서울 광진구 능동로3다길 13</p>
+<p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EC%9E%90%EC%96%91%EB%8F%99%20830" target="_blank" rel="noopener">🗺️ 카카오맵에서 보기</a>
+<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EC%9E%90%EC%96%91%EB%8F%99%20830" target="_blank" rel="noopener">🗺️ 네이버지도에서 보기</a></p></div>
+<div id="amap" class="amap" data-lat="37.533381" data-lng="127.065077" data-name="한강아남" role="img" aria-label="한강아남 위치 지도"></div><script>
+(function () {
+  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
+  const el = document.getElementById("amap");
+  if (!el || !("IntersectionObserver" in window)) return;
+  function draw() {
+    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+    const map = new kakao.maps.Map(el, {center: p, level: 4});
+    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
+    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    new kakao.maps.Marker({map: map, position: p});
+    const tag = document.createElement("div");
+    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
+    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
+  }
+  new IntersectionObserver((ents, obs) => {
+    if (!ents.some((x) => x.isIntersecting)) return;
+    obs.disconnect();
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
+    s.onload = () => kakao.maps.load(draw);
+    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
+    document.head.appendChild(s);
+  }, {rootMargin: "300px"}).observe(el);
+})();
+</script>
+</div>
 <h2>평형별 실거래가</h2>
 <div class="atabs"><button type="button" class="atab" data-a="0">59.87㎡<span>18평 · 2건</span></button><button type="button" class="atab on" data-a="1">84.24㎡<span>25평 · 3건</span></button></div>
 <section class="apanel" data-a="0">
@@ -58,33 +87,6 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
-<h2>위치</h2><div id="amap" class="amap" data-lat="37.533381" data-lng="127.065077" data-name="한강아남" role="img" aria-label="한강아남 위치 지도"></div><p class="muted sm">도로명 주소: 서울 광진구 능동로3다길 13</p><script>
-(function () {
-  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
-  const el = document.getElementById("amap");
-  if (!el || !("IntersectionObserver" in window)) return;
-  function draw() {
-    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
-    const map = new kakao.maps.Map(el, {center: p, level: 4});
-    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
-    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
-    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-    new kakao.maps.Marker({map: map, position: p});
-    const tag = document.createElement("div");
-    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
-    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
-  }
-  new IntersectionObserver((ents, obs) => {
-    if (!ents.some((x) => x.isIntersecting)) return;
-    obs.disconnect();
-    const s = document.createElement("script");
-    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
-    s.onload = () => kakao.maps.load(draw);
-    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
-    document.head.appendChild(s);
-  }, {rootMargin: "300px"}).observe(el);
-})();
-</script>
 <h2>자양동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11215-2478/">더샵스타시티</a><span class="muted sm"> 2007년 · 217건</span></li><li><a href="/apt/11215-55/">우성1</a><span class="muted sm"> 1988년 · 656세대 · 138건</span></li><li><a href="/apt/11215-64/">자양우성7</a><span class="muted sm"> 1998년 · 625세대 · 104건</span></li><li><a href="/apt/11215-56/">우성2</a><span class="muted sm"> 1989년 · 405세대 · 79건</span></li><li><a href="/apt/11215-4849/">자양호반써밋</a><span class="muted sm"> 2021년 · 77건</span></li><li><a href="/apt/11215-57/">우성3</a><span class="muted sm"> 1989년 · 464세대 · 74건</span></li><li><a href="/apt/11215-73/">현대3</a><span class="muted sm"> 1996년 · 439세대 · 72건</span></li><li><a href="/apt/11215-72/">한양</a><span class="muted sm"> 1983년 · 444세대 · 64건</span></li><li><a href="/apt/11215-53/">로얄동아</a><span class="muted sm"> 1999년 · 322세대 · 57건</span></li><li><a href="/apt/11215-70/">한라아파트</a><span class="muted sm"> 1996년 · 329세대 · 57건</span></li><li><a href="/apt/11215-51/">대동</a><span class="muted sm"> 1999년 · 314세대 · 51건</span></li><li><a href="/apt/11215-74/">자양7차현대홈타운</a><span class="muted sm"> 2001년 · 252세대 · 51건</span></li></ul>
 <p><a href="/region/11215/">서울 광진구 실거래 전체 보기 →</a></p>
 <script>

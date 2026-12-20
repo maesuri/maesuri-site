@@ -28,9 +28,38 @@
 
 <h1>그랜빌캐슬 실거래가</h1>
 <p class="muted apt-sub"><a href="/region/11710/">송파구</a> · 문정동 70-16 · 2003년</p>
-<p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EB%AC%B8%EC%A0%95%EB%8F%99%2070-16" target="_blank" rel="noopener">🗺️ 카카오맵에서 위치 보기</a>
-<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EB%AC%B8%EC%A0%95%EB%8F%99%2070-16" target="_blank" rel="noopener">🗺️ 네이버지도에서 위치 보기</a></p>
-<p class="lead">그랜빌캐슬은 서울 송파구 문정동에 있는 2003년 준공 아파트입니다. 2021년 1월 이후 신고된 매매 실거래는 <b>2건</b>이고, 가장 많이 거래된 평형은 전용 87.67㎡(1건)입니다. 가장 최근 거래는 25.06.26 전용 87.67㎡ 2층 <b>7억 3,500</b>입니다.</p>
+<div class="apt-top has-map">
+<div class="apt-intro"><p class="lead">그랜빌캐슬은 서울 송파구 문정동에 있는 2003년 준공 아파트입니다. 2021년 1월 이후 신고된 매매 실거래는 <b>2건</b>이고, 가장 많이 거래된 평형은 전용 87.67㎡(1건)입니다. 가장 최근 거래는 25.06.26 전용 87.67㎡ 2층 <b>7억 3,500</b>입니다.</p><p class="muted sm road">도로명 주소: 서울 송파구 새말로 97-1</p>
+<p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EB%AC%B8%EC%A0%95%EB%8F%99%2070-16" target="_blank" rel="noopener">🗺️ 카카오맵에서 보기</a>
+<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EB%AC%B8%EC%A0%95%EB%8F%99%2070-16" target="_blank" rel="noopener">🗺️ 네이버지도에서 보기</a></p></div>
+<div id="amap" class="amap" data-lat="37.482894" data-lng="127.125129" data-name="그랜빌캐슬" role="img" aria-label="그랜빌캐슬 위치 지도"></div><script>
+(function () {
+  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
+  const el = document.getElementById("amap");
+  if (!el || !("IntersectionObserver" in window)) return;
+  function draw() {
+    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+    const map = new kakao.maps.Map(el, {center: p, level: 4});
+    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
+    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    new kakao.maps.Marker({map: map, position: p});
+    const tag = document.createElement("div");
+    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
+    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
+  }
+  new IntersectionObserver((ents, obs) => {
+    if (!ents.some((x) => x.isIntersecting)) return;
+    obs.disconnect();
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
+    s.onload = () => kakao.maps.load(draw);
+    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
+    document.head.appendChild(s);
+  }, {rootMargin: "300px"}).observe(el);
+})();
+</script>
+</div>
 <h2>평형별 실거래가</h2>
 <div class="atabs"><button type="button" class="atab on" data-a="0">87.67㎡<span>27평 · 1건</span></button><button type="button" class="atab" data-a="1">100.57㎡<span>30평 · 1건</span></button></div>
 <section class="apanel" data-a="0">
@@ -58,33 +87,6 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
-<h2>위치</h2><div id="amap" class="amap" data-lat="37.482894" data-lng="127.125129" data-name="그랜빌캐슬" role="img" aria-label="그랜빌캐슬 위치 지도"></div><p class="muted sm">도로명 주소: 서울 송파구 새말로 97-1</p><script>
-(function () {
-  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
-  const el = document.getElementById("amap");
-  if (!el || !("IntersectionObserver" in window)) return;
-  function draw() {
-    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
-    const map = new kakao.maps.Map(el, {center: p, level: 4});
-    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
-    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
-    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-    new kakao.maps.Marker({map: map, position: p});
-    const tag = document.createElement("div");
-    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
-    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
-  }
-  new IntersectionObserver((ents, obs) => {
-    if (!ents.some((x) => x.isIntersecting)) return;
-    obs.disconnect();
-    const s = document.createElement("script");
-    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
-    s.onload = () => kakao.maps.load(draw);
-    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
-    document.head.appendChild(s);
-  }, {rootMargin: "300px"}).observe(el);
-})();
-</script>
 <h2>문정동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11710-89/">올림픽훼밀리타운</a><span class="muted sm"> 1988년 · 641건</span></li><li><a href="/apt/11710-83/">문정시영</a><span class="muted sm"> 1989년 · 442건</span></li><li><a href="/apt/11710-282/">문정래미안</a><span class="muted sm"> 2004년 · 228건</span></li><li><a href="/apt/11710-8245/">파크하비오</a><span class="muted sm"> 2016년 · 191건</span></li><li><a href="/apt/11710-78/">건영1</a><span class="muted sm"> 1996년 · 83건</span></li><li><a href="/apt/11710-80/">문정대우푸르지오1차</a><span class="muted sm"> 1999년 · 47건</span></li><li><a href="/apt/11710-13134/">힐스테이트e편한세상문정</a><span class="muted sm"> 2024년 · 45건</span></li><li><a href="/apt/11710-87/">문정가락현대1차</a><span class="muted sm"> 1984년 · 41건</span></li><li><a href="/apt/11710-86/">현대(62-5)</a><span class="muted sm"> 1993년 · 33건</span></li><li><a href="/apt/11710-81/">문정대우푸르지오2차</a><span class="muted sm"> 2001년 · 33건</span></li><li><a href="/apt/11710-85/">현대</a><span class="muted sm"> 1991년 · 28건</span></li><li><a href="/apt/11710-88/">현대2</a><span class="muted sm"> 1995년 · 23건</span></li></ul>
 <p><a href="/region/11710/">서울 송파구 실거래 전체 보기 →</a></p>
 <script>

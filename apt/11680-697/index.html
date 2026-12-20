@@ -28,9 +28,38 @@
 
 <h1>스위트캐슬레지던스 실거래가</h1>
 <p class="muted apt-sub"><a href="/region/11680/">강남구</a> · 논현동 55 · 2004년 · 17세대</p>
-<p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%8F%99%2055" target="_blank" rel="noopener">🗺️ 카카오맵에서 위치 보기</a>
-<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%8F%99%2055" target="_blank" rel="noopener">🗺️ 네이버지도에서 위치 보기</a></p>
-<p class="lead">스위트캐슬레지던스는 서울 강남구 논현동에 있는 2004년 준공 17세대 아파트입니다. 2021년 1월 이후 신고된 매매 실거래는 <b>3건</b>이고, 가장 많이 거래된 평형은 전용 105.96㎡(1건)입니다. 가장 최근 거래는 21.05.27 전용 105.96㎡ 1층 <b>13억 5,000</b>입니다.</p>
+<div class="apt-top has-map">
+<div class="apt-intro"><p class="lead">스위트캐슬레지던스는 서울 강남구 논현동에 있는 2004년 준공 17세대 아파트입니다. 2021년 1월 이후 신고된 매매 실거래는 <b>3건</b>이고, 가장 많이 거래된 평형은 전용 105.96㎡(1건)입니다. 가장 최근 거래는 21.05.27 전용 105.96㎡ 1층 <b>13억 5,000</b>입니다.</p><p class="muted sm road">도로명 주소: 서울 강남구 학동로7길 6</p>
+<p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%8F%99%2055" target="_blank" rel="noopener">🗺️ 카카오맵에서 보기</a>
+<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%8F%99%2055" target="_blank" rel="noopener">🗺️ 네이버지도에서 보기</a></p></div>
+<div id="amap" class="amap" data-lat="37.512603" data-lng="127.023887" data-name="스위트캐슬레지던스" role="img" aria-label="스위트캐슬레지던스 위치 지도"></div><script>
+(function () {
+  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
+  const el = document.getElementById("amap");
+  if (!el || !("IntersectionObserver" in window)) return;
+  function draw() {
+    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
+    const map = new kakao.maps.Map(el, {center: p, level: 4});
+    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
+    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    new kakao.maps.Marker({map: map, position: p});
+    const tag = document.createElement("div");
+    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
+    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
+  }
+  new IntersectionObserver((ents, obs) => {
+    if (!ents.some((x) => x.isIntersecting)) return;
+    obs.disconnect();
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
+    s.onload = () => kakao.maps.load(draw);
+    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
+    document.head.appendChild(s);
+  }, {rootMargin: "300px"}).observe(el);
+})();
+</script>
+</div>
 <h2>평형별 실거래가</h2>
 <div class="atabs"><button type="button" class="atab on" data-a="0">105.96㎡<span>32평 · 1건</span></button><button type="button" class="atab" data-a="1">143.28㎡<span>43평 · 1건</span></button><button type="button" class="atab" data-a="2">164.04㎡<span>50평 · 1건</span></button></div>
 <section class="apanel" data-a="0">
@@ -69,33 +98,6 @@
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 <a href="/methodology/">계산 방법</a></p>
-<h2>위치</h2><div id="amap" class="amap" data-lat="37.512603" data-lng="127.023887" data-name="스위트캐슬레지던스" role="img" aria-label="스위트캐슬레지던스 위치 지도"></div><p class="muted sm">도로명 주소: 서울 강남구 학동로7길 6</p><script>
-(function () {
-  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
-  const el = document.getElementById("amap");
-  if (!el || !("IntersectionObserver" in window)) return;
-  function draw() {
-    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
-    const map = new kakao.maps.Map(el, {center: p, level: 4});
-    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
-    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
-    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-    new kakao.maps.Marker({map: map, position: p});
-    const tag = document.createElement("div");
-    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
-    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
-  }
-  new IntersectionObserver((ents, obs) => {
-    if (!ents.some((x) => x.isIntersecting)) return;
-    obs.disconnect();
-    const s = document.createElement("script");
-    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
-    s.onload = () => kakao.maps.load(draw);
-    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
-    document.head.appendChild(s);
-  }, {rootMargin: "300px"}).observe(el);
-})();
-</script>
 <h2>논현동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11680-109/">신동아(22)</a><span class="muted sm"> 1997년 · 122건</span></li><li><a href="/apt/11680-121/">동현아파트1~6</a><span class="muted sm"> 1985년 · 76건</span></li><li><a href="/apt/11680-551/">마일스디오빌</a><span class="muted sm"> 2004년 · 69건</span></li><li><a href="/apt/11680-4356/">아크로힐스논현</a><span class="muted sm"> 2014년 · 65건</span></li><li><a href="/apt/11680-4202/">한양수자인어반게이트</a><span class="muted sm"> 2013년 · 30건</span></li><li><a href="/apt/11680-392/">동부센트레빌</a><span class="muted sm"> 2003년 · 30건</span></li><li><a href="/apt/11680-473/">동양파라곤</a><span class="muted sm"> 2004년 · 24건</span></li><li><a href="/apt/11680-136/">쌍용</a><span class="muted sm"> 1996년 · 22건</span></li><li><a href="/apt/11680-104/">거평프리젠</a><span class="muted sm"> 1996년 · 22건</span></li><li><a href="/apt/11680-692/">애플타운</a><span class="muted sm"> 2002년 · 18건</span></li><li><a href="/apt/11680-4911/">논현아이파크</a><span class="muted sm"> 2020년 · 17건</span></li><li><a href="/apt/11680-4994/">펜트힐루논현</a><span class="muted sm"> 2021년 · 15건</span></li></ul>
 <p><a href="/region/11680/">서울 강남구 실거래 전체 보기 →</a></p>
 <script>
