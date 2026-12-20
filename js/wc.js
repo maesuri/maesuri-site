@@ -78,7 +78,7 @@
 
   function card(id, lo, hi) {
     var a = D.apts[id], first = a.t[0], chg = first ? (a.p / first - 1) * 100 : null;
-    var meta = [a.y ? a.y + "년" : "", a.h ? a.h.toLocaleString() + "세대" : "", a.a + "㎡"].filter(Boolean).join(" · ");
+    var meta = [a.y ? a.y + "년" : "", a.h ? a.h.toLocaleString() + "세대" : ""].filter(Boolean).join(" · ");
     return '<button type="button" class="wc-card" data-id="' + esc(id) + '">' +
       '<span class="wc-name">' + esc(a.n) + "</span>" +
       '<span class="wc-loc">' + esc(a.r) + " · " + esc(a.u) + "</span>" +
@@ -86,7 +86,8 @@
       '<span class="wc-sub">최근 1년 중위가 · ' + a.c + "건</span>" +
       spark(a.t, lo, hi) +
       (chg == null ? "" : '<span class="wc-chg ' + (chg >= 0 ? "up" : "down") + '">' + D.y0 + "년 대비 " + (chg >= 0 ? "▲ " : "▼ ") + Math.abs(chg).toFixed(1) + "%</span>") +
-      '<span class="wc-meta">' + esc(meta) + "</span></button>";
+      (meta ? '<span class="wc-meta">' + esc(meta) + "</span>" : "") +
+      '<span class="wc-meta wc-area">전용 ' + a.a + "㎡</span></button>";
   }
 
   // ---------------------------------------------------------------- 진행

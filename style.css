@@ -267,3 +267,4 @@ a.btn { display:inline-block; text-decoration:none; }
 .wc-zoom { position:absolute; right:6px; top:6px; z-index:2; display:flex; flex-direction:column; border:1px solid #d1d5db; border-radius:6px; overflow:hidden; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.12); }
 .wc-zoom button { width:26px; height:26px; border:0; background:#fff; font-size:17px; line-height:1; cursor:pointer; color:#374151; padding:0; }
 .wc-zoom button + button { border-top:1px solid #e5e7eb; }
+.wc-meta { white-space:nowrap; } .wc-area { margin-top:0; }
