@@ -205,3 +205,4 @@ svg.chart.mo { display:none; }
 @media (max-width:640px) {
   .gumap text { font-size:17px; } .gumap text .v { font-size:19px; }
 }
+.rlead { margin:12px 0 4px; } .rlead p { margin:0 0 10px; line-height:1.65; } .rlead p.sm { margin-top:4px; }
