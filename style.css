@@ -289,3 +289,9 @@ a.btn { display:inline-block; text-decoration:none; }
 .dl-apts { display:flex; flex-wrap:wrap; gap:6px 8px; padding:2px 14px 14px 30px; }
 .dl-apts a { font-size:14px; padding:3px 10px; border:1px solid var(--line); border-radius:999px; color:var(--text); word-break:keep-all; }
 .dl-apts a:hover { border-color:var(--brand); color:var(--brand); text-decoration:none; }
+/* 금액대별 찾기: 세대수 입력 */
+.sf .hhin { display:flex; align-items:center; gap:6px; }
+.sf .hhin input { width:90px; }
+.sf .hhin span { color:var(--text); font-size:14px; white-space:nowrap; }
+@media (max-width:640px) { .sf .hhin input { width:100%; min-width:0; } }
+@media (min-width:641px) { .sf #s_price { width:100px; } .sf input.kw { width:170px; } .sf .hhin input { width:76px; } }

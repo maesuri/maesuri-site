@@ -14,7 +14,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="매수리" href="/rss.xml">
-<link rel="stylesheet" href="/style.css?v=ee0addee">
+<link rel="stylesheet" href="/style.css?v=74258bc1">
 <meta name="naver-site-verification" content="29e7797ea23b178ee23c0cd890cd1719446251a4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.maesuri.com/"}, {"@type": "ListItem", "position": 2, "name": "금액대별 찾기", "item": "https://www.maesuri.com/search/"}]}</script>
 </head>
@@ -30,7 +30,9 @@
 <div class="lead rlead">
 <p>예산을 넣으면 최근 6개월 동안 그 금액 안팎(기본 ±1억)에 실제로 거래된 아파트를 단지·평형별로 보여줍니다.</p>
 <p>구·동·단지명으로도 찾을 수 있습니다. 금액과 함께 넣으면 그 지역에서 예산에 맞는 곳만 보여줍니다.</p>
-<p class="muted sm">※ 단지·평형마다 가장 최근 중개거래 1건이 기준입니다. 금액을 넣으면 가까운 순, 지역만 넣으면 최근 거래순으로 정렬합니다.</p>
+<p>기본으로 <b>200세대 이상</b> 단지만 보여줍니다. 세대수 칸에 원하는 숫자를 넣어 바꿀 수 있고, 비우면 전체가 나옵니다.</p>
+<p class="muted sm">※ 단지·평형마다 가장 최근 중개거래 1건이 기준입니다. 금액을 넣으면 가까운 순, 지역만 넣으면 최근 거래순으로 정렬합니다.<br>
+세대수를 확인할 수 없는 일부 단지(주상복합 등)는 세대수 칸을 비웠을 때만 보입니다.</p>
 </div>
 <form id="s_form" class="sf">
   <label>금액(억) <input id="s_price" type="number" step="0.5" min="1" placeholder="예: 15"></label>
@@ -40,6 +42,7 @@
   <label>전용면적 <select id="s_area"><option value="">전체</option><option value="0-50">~50㎡ (~15평)</option>
 <option value="50-66">50~66㎡ (20평대 초)</option><option value="66-86">66~86㎡ (25~34평)</option>
 <option value="86-120">86~120㎡ (35~45평)</option><option value="120-999">120㎡~</option></select></label>
+  <label>세대수 <span class="hhin"><input id="s_hh" type="number" min="0" step="50" value="200" inputmode="numeric" placeholder="전체"><span>세대 이상</span></span></label>
   <button class="btn" type="submit">찾기</button>
 </form>
 <div class="chips"><button type="button" class="chip" data-p="5">5억</button><button type="button" class="chip" data-p="8">8억</button><button type="button" class="chip" data-p="10">10억</button><button type="button" class="chip" data-p="12">12억</button><button type="button" class="chip" data-p="15">15억</button><button type="button" class="chip" data-p="20">20억</button><button type="button" class="chip" data-p="25">25억</button><button type="button" class="chip" data-p="30">30억</button></div>
@@ -62,7 +65,8 @@
   if (q.get("region")) $("s_region").dataset.want = q.get("region");
   if (q.get("area")) $("s_area").value = q.get("area");
   if (q.get("q")) $("s_q").value = q.get("q");
-  const meta = (r) => { let b = ""; if (r[7]) b += " · " + r[7] + "년"; if (r[9]) b += " · " + r[9].toLocaleString() + "세대"; return b; };
+  if (q.has("hh")) $("s_hh").value = q.get("hh") === "0" ? "" : q.get("hh");
+  const meta = (r) => { let b = ""; if (r[7]) b += ` · <span class=nw>${r[7]}년</span>`; if (r[9]) b += ` · <span class=nw>${r[9].toLocaleString()}세대</span>`; return b; };
   const rname = (c) => (data.regions[c] || c).replace(/^(서울|경기) /, "");
 
   function run() {
@@ -74,8 +78,10 @@
     const range = parseFloat($("s_range").value), lo = p ? (p - range) * 10000 : 0, hi = p ? (p + range) * 10000 : 1e12;
     const reg = $("s_region").value, area = $("s_area").value;
     let [amin, amax] = area ? area.split("-").map(Number) : [0, 1e9];
+    const hh = Math.max(0, parseInt($("s_hh").value, 10) || 0);
     const rows = data.rows.filter((r) => {
       if (r[5] < lo || r[5] > hi || (reg && r[0] !== reg) || r[3] < amin || r[3] >= amax) return false;
+      if (hh && !(r[9] >= hh)) return false;
       if (!toks.length) return true;
       const hay = (data.regions[r[0]] || "") + " " + r[2] + " " + r[1];
       return toks.every((t) => hay.includes(t));
@@ -85,12 +91,14 @@
     const lbl = [];
     if (p) lbl.push(`<b>${(p - range).toFixed(1).replace(/\.0$/, "")}억 ~ ${(p + range).toFixed(1).replace(/\.0$/, "")}억</b>`);
     if (toks.length) lbl.push(`<b>"${esc(kw)}"</b>`);
+    if (hh) lbl.push(`<b>${hh.toLocaleString()}세대 이상</b>`);
     const hit = Object.entries(data.regions).find(([c, n]) => toks.length === 1 && (rname(c) === kw || n === kw));
     $("s_count").innerHTML = lbl.join(" · ") + ` 최근 실거래 단지·평형 <b>${rows.length.toLocaleString()}</b>곳` +
       (rows.length > 300 ? (p ? " (가까운 순 300곳 표시)" : " (최근 거래순 300곳 표시)") : "") +
       (hit ? ` · <a href="/region/${hit[0]}/">${esc(hit[1])} 실거래 페이지 →</a>` : "");
     const params = new URLSearchParams(); if (p) { params.set("price", p); params.set("range", range); }
     if (kw) params.set("q", kw); if (reg) params.set("region", reg); if (area) params.set("area", area);
+    if (hh !== 200) params.set("hh", hh);
     history.replaceState(null, "", "?" + params);
     if (!rows.length) { $("s_result").innerHTML = '<p class="muted">조건에 맞는 거래가 없습니다. 범위를 넓히거나 검색어를 줄여 보세요.</p>'; return; }
     $("s_result").innerHTML = '<div class="tw"><table><thead><tr><th>단지 · 지역</th><th class=r>전용</th><th class=r>최근 거래</th><th class="r hm">6개월 거래</th></tr></thead><tbody>' +
@@ -107,7 +115,7 @@
     run();
   });
   $("s_form").addEventListener("submit", (ev) => { ev.preventDefault(); run(); });
-  ["s_range", "s_region", "s_area", "s_q"].forEach((id) => $(id).addEventListener("change", run));
+  ["s_range", "s_region", "s_area", "s_q", "s_hh"].forEach((id) => $(id).addEventListener("change", run));
   document.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => { $("s_price").value = b.dataset.p; run(); }));
 })();
 </script>
