@@ -315,3 +315,12 @@ a.btn { display:inline-block; text-decoration:none; }
 .chart .hit { fill:transparent; }
 .cmt-f { font-size:12px; color:var(--sub); border-top:1px solid var(--line); padding-top:10px; margin-top:20px; line-height:1.6; }
 @media (max-width:640px) { .cmt { scroll-margin-top:134px; } .cmt h2 { font-size:19px; } }
+
+/* 단지 페이지: 전세·월세 */
+.slab { font-size:13px; font-weight:700; color:var(--sub); margin:12px 0 -2px; }
+.apanel .slab:first-of-type { margin-top:0; }
+.chart .jl { fill:none; stroke:#0d9488; stroke-width:2.5; stroke-linejoin:round; }
+.ln.jl { background:#0d9488; }
+.tblh { font-size:15px; margin:22px 0 8px; }
+.tblh .sm { font-weight:400; margin-left:4px; }
+.slab + .stats { margin-top:6px; }

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>데이터 출처와 계산 방법 | 매수리</title>
-<meta name="description" content="이 사이트가 사용하는 국토교통부 실거래 자료의 출처, 갱신 주기, 해제 거래 처리, 같은 평형 판단 기준, 중위 가격, 직전 거래 대비 변동률, 구별 매매가격 변동률 계산 방법을 설명합니다.">
+<meta name="description" content="이 사이트가 사용하는 국토교통부 실거래 자료의 출처, 갱신 주기, 해제 거래 처리, 같은 평형 판단 기준, 중위 가격, 직전 거래 대비 변동률, 구별 매매가격 변동률, 전세 시세와 전세가율 계산 방법을 설명합니다.">
 <link rel="canonical" href="https://www.maesuri.com/methodology/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="매수리">
 <meta property="og:title" content="데이터 출처와 계산 방법">
-<meta property="og:description" content="이 사이트가 사용하는 국토교통부 실거래 자료의 출처, 갱신 주기, 해제 거래 처리, 같은 평형 판단 기준, 중위 가격, 직전 거래 대비 변동률, 구별 매매가격 변동률 계산 방법을 설명합니다.">
+<meta property="og:description" content="이 사이트가 사용하는 국토교통부 실거래 자료의 출처, 갱신 주기, 해제 거래 처리, 같은 평형 판단 기준, 중위 가격, 직전 거래 대비 변동률, 구별 매매가격 변동률, 전세 시세와 전세가율 계산 방법을 설명합니다.">
 <meta property="og:url" content="https://www.maesuri.com/methodology/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="매수리" href="/rss.xml">
-<link rel="stylesheet" href="/style.css?v=4e3b0bbd">
+<link rel="stylesheet" href="/style.css?v=9d86a904">
 <meta name="naver-site-verification" content="29e7797ea23b178ee23c0cd890cd1719446251a4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.maesuri.com/"}, {"@type": "ListItem", "position": 2, "name": "데이터 출처와 계산 방법", "item": "https://www.maesuri.com/methodology/"}]}</script>
 </head>
@@ -27,8 +27,9 @@
 <nav class="crumbs" aria-label="경로"><a href="/">홈</a> › <span>데이터 출처와 계산 방법</span></nav>
 <article class="post"><h1>데이터 출처와 계산 방법</h1><h2 id="_1">출처</h2>
 <ul>
-<li><strong>국토교통부 아파트 매매 실거래가 상세 자료</strong>를 공공데이터포털 오픈 API로 받습니다.</li>
-<li>공개 항목: 단지명, 법정동, 지번, 전용면적, 층, 거래금액, 계약일, 건축년도, 해제 여부 등</li>
+<li><strong>국토교통부 아파트 매매 실거래가 상세 자료</strong>와 <strong>아파트 전월세 실거래가 자료</strong>를 공공데이터포털 오픈 API로 받습니다.</li>
+<li>매매 공개 항목: 단지명, 법정동, 지번, 전용면적, 층, 거래금액, 계약일, 건축년도, 해제 여부 등</li>
+<li>전월세 공개 항목: 단지명, 전용면적, 층, 보증금, 월세, 계약일, 계약기간, 신규·갱신 구분, 갱신 전 보증금·월세 등</li>
 <li>동·호수와 거래 당사자 정보는 공개되지 않습니다.</li>
 </ul>
 <h2 id="_2">갱신 방법</h2>
@@ -78,7 +79,16 @@
 <li>중위 가격 계산에서도 직거래는 제외합니다.</li>
 <li>지역 요약의 '최근'은 오늘 기준 최근 30일입니다.</li>
 </ul>
-<h2 id="_8">한계</h2>
+<h2 id="_8">전세 시세와 전세가율 (단지 페이지)</h2>
+<ul>
+<li><strong>전세 시세</strong>: 같은 단지·같은 평형의 <strong>신규 전세 계약</strong> 보증금 중위값입니다.</li>
+<li>갱신 계약은 뺍니다. 갱신은 인상률 상한(5%)이 있어 시세보다 낮게 묶이는 경우가 많기 때문입니다.</li>
+<li>기간은 <strong>최근 6개월</strong>을 쓰고, 6개월 안에 신규 전세와 중개 매매가 각각 2건이 안 되면 <strong>최근 1년</strong>으로 넓힙니다.</li>
+<li><strong>전세가율</strong>: 같은 기간 전세 시세 ÷ 중개 매매 중위가입니다. <strong>갭</strong>은 매매 중위가 − 전세 시세입니다.</li>
+<li>매매와 전세 계약이 같은 집이라는 뜻은 아니며, 층·동·수리 상태 차이가 섞여 있습니다.</li>
+<li>월세 계약은 전세 시세 계산에 넣지 않고, 표에서 보증금과 월세를 그대로 보여줍니다.</li>
+</ul>
+<h2 id="_9">한계</h2>
 <ul>
 <li>원본 자료의 입력 오류, 신고 지연은 그대로 반영됩니다.</li>
 <li>중개거래 중에도 특수관계인 거래, 급매처럼 시세와 다른 거래가 섞일 수 있습니다.</li>
@@ -87,7 +97,7 @@
 </main>
 <footer class="foot"><div class="wrap">
   <p><a href="/about/">소개</a> · <a href="/methodology/">데이터 출처와 계산 방법</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용안내·면책</a> · <a href="/contact/">문의</a></p>
-  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매 실거래가 공개 자료(공공데이터포털). 데이터 갱신 2026-12-21.<br>
+  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매·전월세 실거래가 공개 자료(공공데이터포털). 데이터 갱신 2026-12-21.<br>
   이 사이트의 정보는 참고용이며 투자 권유가 아닙니다. © 2026 매수리</p>
 </div></footer>
 </body>
