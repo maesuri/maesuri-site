@@ -330,13 +330,12 @@ a.btn { display:inline-block; text-decoration:none; }
 .jwb { height:8px; border-radius:4px; background:#cbd5e1; overflow:hidden; }
 .jwb i { display:block; height:100%; background:#0d9488; }
 
-/* 지역 지도: 전세 비중 보기 */
-.cm-sep { display:inline-block; width:1px; background:#e5e7eb; margin:4px 4px; align-self:stretch; }
-.chgmap .atab.jw { color:#0d8074; border-color:#a7ddd2; }
-.chgmap .atab.jw.on { background:#0d8074; border-color:#0d8074; color:#fff; }
-.chgmap.share .cm-legend i { background:linear-gradient(90deg,#cdeae3,#9fd8cc,#4fb3a3,#0d8074,#0b4f48); }
-.gp-chg.jwc { color:#0d8074; font-weight:600; }
-.jbars { display:none; }
-.chgmap.share .jbars { display:block; } .chgmap.share .pbars { display:none; }
-.cm-bars rect.bj { fill:#4fb3a3; } .cm-bars text.bj { fill:#0d8074; font-size:12px; font-weight:700; text-anchor:middle; }
+/* 지역 지도: 매매/전월세 토글 */
+.cm-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.cm-head h2 { margin-bottom:8px; }
+.seg { display:inline-flex; border:1px solid #d1d5db; border-radius:999px; padding:3px; background:#fff; }
+.seg button { border:0; background:none; font:inherit; font-size:14px; font-weight:600; color:var(--sub); padding:5px 16px; border-radius:999px; cursor:pointer; }
+.seg button.on { background:#111827; color:#fff; }
+.rbars { display:none; }
+.chgmap.rent .rbars { display:block; } .chgmap.rent .pbars { display:none; }
 .cm-legend { flex-wrap:wrap; row-gap:2px; } .cm-legend > span { white-space:nowrap; } .cm-legend > span.muted { white-space:normal; }
