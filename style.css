@@ -333,6 +333,7 @@ a.btn { display:inline-block; text-decoration:none; }
 /* 지역 지도: 매매/전월세 토글 */
 .cm-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
 .cm-head h2 { margin-bottom:8px; }
+#cm-ren { background:#f6f7f9; border-radius:8px; padding:8px 12px; margin:6px 0 10px; }
 .seg { display:inline-flex; border:1px solid #d1d5db; border-radius:999px; padding:3px; background:#fff; }
 .seg button { border:0; background:none; font:inherit; font-size:14px; font-weight:600; color:var(--sub); padding:5px 16px; border-radius:999px; cursor:pointer; }
 .seg button.on { background:#111827; color:#fff; }
