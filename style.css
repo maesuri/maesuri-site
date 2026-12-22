@@ -353,3 +353,17 @@ a.btn { display:inline-block; text-decoration:none; }
 #cm-ren { font-size:13px; }
 p.rlead { line-height:1.65; word-break:keep-all; }
 @media (min-width:641px) { .stats.six { grid-template-columns:repeat(3,1fr); } }
+
+/* 갱신 계약 만료 예정 */
+#renew { scroll-margin-top:84px; }
+.rx { max-width:760px; }
+.rx .stats { grid-template-columns:repeat(2,1fr); margin:12px 0 16px; }
+.rx-k { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0 0 12px; font-size:13px; color:var(--sub); }
+.rx-k i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:5px; }
+.rx i.u { background:#257de0; } .rx i.n { background:#c3c8d0; }
+.rx-b { display:flex; align-items:flex-end; gap:5px; }
+.rx-b > div { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; }
+.rx-b em { font-style:normal; font-size:11px; color:var(--sub); margin-bottom:3px; }
+.rx-b i { display:block; width:100%; max-width:36px; } .rx-b i.n { border-radius:4px 4px 0 0; margin-bottom:2px; }
+.rx-b span { align-self:stretch; text-align:center; font-size:12px; color:var(--sub); border-top:1px solid #9ca3af; margin:0 -3px; padding-top:5px; }
+@media (max-width:640px) { #renew { scroll-margin-top:134px; } .rx-b { gap:4px; } }
