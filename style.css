@@ -338,7 +338,7 @@ a.btn { display:inline-block; text-decoration:none; }
 .seg button { border:0; background:none; font:inherit; font-size:14px; font-weight:600; color:var(--sub); padding:5px 16px; border-radius:999px; cursor:pointer; }
 .seg button.on { background:#111827; color:#fff; }
 .rbars, .pm-r { display:none; }
-.chgmap.rent .pm-r { display:block; } .chgmap.rent .pm-t { display:none; }
+.chgmap.rent .pm-r, .chgmap.rent ~ .pm-r { display:block; } .chgmap.rent .pm-t, .chgmap.rent ~ .pm-t { display:none; }
 .rg-head h1 { margin-bottom:8px; }
 .chgmap.rent .rbars { display:block; } .chgmap.rent .pbars { display:none; }
 .cm-legend { flex-wrap:wrap; row-gap:2px; } .cm-legend > span { white-space:nowrap; } .cm-legend > span.muted { white-space:normal; }
