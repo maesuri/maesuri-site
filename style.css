@@ -342,3 +342,14 @@ a.btn { display:inline-block; text-decoration:none; }
 .rg-head h1 { margin-bottom:8px; }
 .chgmap.rent .rbars { display:block; } .chgmap.rent .pbars { display:none; }
 .cm-legend { flex-wrap:wrap; row-gap:2px; } .cm-legend > span { white-space:nowrap; } .cm-legend > span.muted { white-space:normal; }
+
+/* 설명을 한 줄에 하나씩 */
+.notes { list-style:none; margin:10px 0 14px; padding:0; font-size:14px; line-height:1.6; color:var(--sub); word-break:keep-all; }
+.notes li { position:relative; padding-left:12px; margin:5px 0; }
+.notes li::before { content:"·"; position:absolute; left:2px; font-weight:700; }
+.stats small { display:block; font-size:13px; line-height:1.5; color:var(--sub); word-break:keep-all; }
+.stats b + small { margin-top:4px; }
+#cm-desc, #cm-ren { white-space:pre-line; line-height:1.65; word-break:keep-all; }
+#cm-ren { font-size:13px; }
+p.rlead { line-height:1.65; word-break:keep-all; }
+@media (min-width:641px) { .stats.six { grid-template-columns:repeat(3,1fr); } }
