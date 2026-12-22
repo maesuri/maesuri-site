@@ -85,9 +85,14 @@ const UPDATED = "2026-12-22";
     box.addEventListener("click", (ev) => show(ev, 28));
     box.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") hide(); });
     document.addEventListener("pointerdown", (ev) => { if (!box.contains(ev.target)) hide(); });
-    if (matchMedia("(hover: none)").matches) {
-      const c = box.querySelector("p").lastChild;
-      c.textContent = c.textContent.replace("점에 마우스를 올리면", "점을 누르면");
+    // 그래프 아래 설명을 줄로 나눈다: 매매 / 전세(초록선) / 사용 방법. (HTML을 고치면 단지 페이지 1만 개가 다시 배포돼서 여기서 한다)
+    const cap = box.querySelector("p"), jl = cap.querySelector(".jl"), last = cap.lastChild;
+    const [desc, how] = last.textContent.split(" · 점에 ");
+    cap.style.lineHeight = "1.9";
+    if (jl) { jl.before(document.createElement("br")); jl.style.marginLeft = 0; }
+    if (how) {
+      last.textContent = desc;
+      cap.append(document.createElement("br"), matchMedia("(hover: none)").matches ? how.replace("마우스를 올리면", "점을 누르면") : "점에 " + how);
     }
   });
 })();
