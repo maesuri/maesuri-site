@@ -39,41 +39,55 @@ const UPDATED = "2026-12-22";
   const upd = document.getElementById("upd");
   if (upd) upd.textContent = UPDATED;
 
-  // 그래프: 마우스에서 가장 가까운 점의 날짜·층·가격
+  // 그래프: 가장 가까운 점의 날짜·층·가격. 마우스는 올리면, 터치는 누르거나 좌우로 밀면 보인다.
+  // 설명 자료(data-v, data-s)는 넓은 그림에만 있고, 좁은(모바일) 그림의 점은 순서가 같아 그대로 쓴다.
   const won = (v) => { const eok = Math.floor(v / 10000), man = v % 10000;
     return eok ? eok + "억" + (man ? " " + man.toLocaleString() : "") : man.toLocaleString() + "만"; };
-  document.querySelectorAll("svg.pc[data-s]").forEach((svg) => {
-    const box = svg.parentElement;
-    let dots, tip, ring;
+  const xy = (svg) => [...svg.querySelectorAll(".pt")].map((p) => p.getAttribute("points").split(" ").map((a) => a.split(",").map(Number)));
+  document.querySelectorAll("svg.pc[data-s]").forEach((wide) => {
+    const box = wide.parentElement;
+    let info, tip, ring, down = null;
     function load() {
-      const [d0, span] = svg.dataset.s.split(","), t0 = Date.parse(d0), W = svg.viewBox.baseVal.width;
-      dots = [];
-      svg.querySelectorAll(".pt").forEach((p) => {
-        const pts = p.getAttribute("points").split(" ");
-        p.dataset.v.split(" ").forEach((v, i) => {
-          const [x, y] = pts[i].split(",").map(Number), [fl, price] = v.split(",");
-          const day = new Date(t0 + Math.round((x - 50) * span / (W - 60)) * 864e5).toISOString().slice(2, 10).replace(/-/g, ".");
-          const dj = p.classList.contains("dj");
-          dots.push({x, y, dj, t: day + (fl ? " · " + fl + "층" : "") + " · " + won(+price) + (dj ? " (직거래)" : "")});
-        });
-      });
-      tip = document.createElement("div"); tip.className = "ptip"; box.appendChild(tip);
-      ring = document.createElementNS("http://www.w3.org/2000/svg", "circle"); ring.setAttribute("r", 6); svg.appendChild(ring);
+      const [d0, span] = wide.dataset.s.split(","), t0 = Date.parse(d0), W = wide.viewBox.baseVal.width, pts = xy(wide);
+      info = [...wide.querySelectorAll(".pt")].map((p, g) => p.dataset.v.split(" ").map((v, i) => {
+        const [fl, price] = v.split(","), dj = p.classList.contains("dj");
+        const day = new Date(t0 + Math.round((pts[g][i][0] - 50) * span / (W - 60)) * 864e5).toISOString().slice(2, 10).replace(/-/g, ".");
+        return {dj, t: day + (fl ? " · " + fl + "층" : "") + " · " + won(+price) + (dj ? " (직거래)" : "")};
+      }));
+      tip = document.createElement("div"); tip.className = "ptip"; tip.hidden = true; box.appendChild(tip);
+      ring = document.createElementNS("http://www.w3.org/2000/svg", "circle"); ring.setAttribute("r", 6);
     }
-    function hide() { if (tip) { tip.hidden = true; ring.style.display = "none"; } }
-    svg.addEventListener("mousemove", (ev) => {
-      if (!dots) load();
+    function hide() { if (tip) { tip.hidden = true; ring.remove(); } }
+    function show(ev, reach) {  // reach: 화면에서 몇 px 안의 점까지 잡을지
+      const svg = [...box.querySelectorAll("svg.pc")].find((x) => x.getClientRects().length);
+      if (!svg) return;
+      if (!info) load();
       const r = svg.getBoundingClientRect(), k = svg.viewBox.baseVal.width / r.width;
-      const mx = (ev.clientX - r.left) * k, my = (ev.clientY - r.top) * k;
-      let best = null, bd = 64;  // 8px 안
-      dots.forEach((d) => { const q = (d.x - mx) ** 2 + (d.y - my) ** 2; if (q <= bd) { bd = q; best = d; } });
+      const mx = (ev.clientX - r.left) * k, my = (ev.clientY - r.top) * k, pts = xy(svg);
+      let best = null, bd = (reach * k) ** 2;
+      info.forEach((g, a) => g.forEach((d, i) => {
+        const [x, y] = pts[a][i], q = (x - mx) ** 2 + (y - my) ** 2;
+        if (q <= bd) { bd = q; best = {x, y, d}; }
+      }));
       if (!best) return hide();
-      ring.setAttribute("class", "dt" + (best.dj ? " dj" : "")); ring.setAttribute("cx", best.x); ring.setAttribute("cy", best.y); ring.style.display = "";
-      tip.textContent = best.t; tip.hidden = false;
-      const b = box.getBoundingClientRect(), px = r.left - b.left + best.x / k;
-      tip.style.left = Math.max(4, Math.min(b.width - tip.offsetWidth - 4, px - tip.offsetWidth / 2)) + "px";
-      tip.style.top = (r.top - b.top + best.y / k - tip.offsetHeight - 10) + "px";
+      ring.setAttribute("class", "dt" + (best.d.dj ? " dj" : "")); ring.setAttribute("cx", best.x); ring.setAttribute("cy", best.y); svg.appendChild(ring);
+      tip.textContent = best.d.t; tip.hidden = false;
+      const b = box.getBoundingClientRect();
+      tip.style.left = Math.max(4, Math.min(b.width - tip.offsetWidth - 4, r.left - b.left + best.x / k - tip.offsetWidth / 2)) + "px";
+      tip.style.top = (r.top - b.top + best.y / k - tip.offsetHeight - (reach > 10 ? 16 : 10)) + "px";
+    }
+    box.style.touchAction = "pan-y pinch-zoom";  // 위아래는 페이지 스크롤, 좌우는 점 훑어보기
+    box.addEventListener("pointerdown", (ev) => { down = [ev.clientX, ev.clientY]; });
+    box.addEventListener("pointermove", (ev) => {
+      if (ev.pointerType === "mouse") return show(ev, 8);
+      if (down && Math.abs(ev.clientX - down[0]) > Math.max(6, Math.abs(ev.clientY - down[1]))) show(ev, 40);
     });
-    svg.addEventListener("mouseleave", hide);
+    box.addEventListener("click", (ev) => show(ev, 28));
+    box.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") hide(); });
+    document.addEventListener("pointerdown", (ev) => { if (!box.contains(ev.target)) hide(); });
+    if (matchMedia("(hover: none)").matches) {
+      const c = box.querySelector("p").lastChild;
+      c.textContent = c.textContent.replace("점에 마우스를 올리면", "점을 누르면");
+    }
   });
 })();
