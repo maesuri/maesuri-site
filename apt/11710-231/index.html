@@ -14,9 +14,9 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="매수리" href="/rss.xml">
-<link rel="stylesheet" href="/style.css?v=bf3bb337">
+<link rel="stylesheet" href="/style.css?v=84589c39">
 <meta name="naver-site-verification" content="29e7797ea23b178ee23c0cd890cd1719446251a4"><meta name="robots" content="noindex">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.maesuri.com/"}, {"@type": "ListItem", "position": 2, "name": "지역별 실거래", "item": "https://www.maesuri.com/region/"}, {"@type": "ListItem", "position": 3, "name": "송파구", "item": "https://www.maesuri.com/region/11710/"}, {"@type": "ListItem", "position": 4, "name": "석촌", "item": "https://www.maesuri.com/apt/11710-231/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ApartmentComplex", "name": "석촌", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "서울", "addressLocality": "송파구 석촌동", "streetAddress": "석촌동 216-4"}, "numberOfAccommodationUnits": 16}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://www.maesuri.com/"},{"@type":"ListItem","position":2,"name":"지역별 실거래","item":"https://www.maesuri.com/region/"},{"@type":"ListItem","position":3,"name":"송파구","item":"https://www.maesuri.com/region/11710/"},{"@type":"ListItem","position":4,"name":"석촌","item":"https://www.maesuri.com/apt/11710-231/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"ApartmentComplex","name":"석촌","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"서울","addressLocality":"송파구 석촌동","streetAddress":"석촌동 216-4"},"numberOfAccommodationUnits":16}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -32,36 +32,11 @@
 <div class="apt-intro"><div class="lead"><p>석촌은 서울 송파구 석촌동에 있는 2002년 준공 16세대 아파트입니다.</p><p>2021년 1월 이후 신고된 매매 실거래는 <b>2건</b>이고, 가장 많이 거래된 평형은 전용 96.35㎡(2건)입니다.</p><p>가장 최근 거래는 2026년 11월 25일, 전용 96.35㎡ 2층 <b>9억 8,900</b>입니다.</p></div><p class="muted sm road">도로명 주소: 서울 송파구 삼학사로8길 13</p>
 <p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%84%9D%EC%B4%8C%EB%8F%99%20216-4" target="_blank" rel="noopener">🗺️ 카카오맵에서 보기</a>
 <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%84%9D%EC%B4%8C%EB%8F%99%20216-4" target="_blank" rel="noopener">🗺️ 네이버지도에서 보기</a></p></div>
-<div id="amap" class="amap" data-lat="37.500172" data-lng="127.098073" data-name="석촌" role="img" aria-label="석촌 위치 지도"></div><script>
-(function () {
-  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
-  const el = document.getElementById("amap");
-  if (!el || !("IntersectionObserver" in window)) return;
-  function draw() {
-    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
-    const map = new kakao.maps.Map(el, {center: p, level: 4});
-    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
-    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
-    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-    new kakao.maps.Marker({map: map, position: p});
-    const tag = document.createElement("div");
-    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
-    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
-  }
-  new IntersectionObserver((ents, obs) => {
-    if (!ents.some((x) => x.isIntersecting)) return;
-    obs.disconnect();
-    const s = document.createElement("script");
-    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
-    s.onload = () => kakao.maps.load(draw);
-    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
-    document.head.appendChild(s);
-  }, {rootMargin: "300px"}).observe(el);
-})();
-</script>
+<div id="amap" class="amap" data-lat="37.500172" data-lng="127.098073" data-name="석촌" role="img" aria-label="석촌 위치 지도"></div>
 </div>
 <h2>평형별 실거래가</h2>
 <div class="atabs"><button type="button" class="atab on" data-a="0">96.35㎡<span>29평 · 2건</span></button></div>
+<svg class="defs" width="0" height="0" aria-hidden="true"><style>.pt{marker:url(#d)}.pt.dj{marker:url(#j)}</style><marker id="d" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"><circle class="dt" cx="5" cy="5" r="4"/></marker><marker id="j" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"><circle class="dt dj" cx="5" cy="5" r="4"/></marker></svg>
 <section class="apanel" data-a="0">
 <h3>전용 96.35㎡ (29평)</h3>
 <div class="slab">매매</div><div class="stats">
@@ -71,35 +46,22 @@
   <div><span>거래 건수</span><b>2건</b><small>최근 1년 1건 · 직거래 0건</small></div>
 </div>
 <div class="slab">전세·월세</div><div class="stats"><div><span>전세 시세</span><b>-</b><small>최근 1년 신규 전세 2건 미만</small></div><div><span>전세가율</span><b>-</b><small>전세 시세가 없어 계산 안 함</small></div><div><span>최근 전세</span><b>6억</b><small>26.08.20 · 2층 · 갱신</small></div><div><span>최근 월세</span><b>-</b><small>기록 없음</small></div></div>
-<div class="chartbox"><svg class="chart pc hm" viewBox="0 0 720 240" role="img" aria-label="실거래가 추이"><line x1="50" x2="710" y1="183.5" y2="183.5" class="grid"/><text x="44" y="187.5" class="ax" text-anchor="end">6억</text><line x1="50" x2="710" y1="105.4" y2="105.4" class="grid"/><text x="44" y="109.4" class="ax" text-anchor="end">8억</text><line x1="50" x2="710" y1="27.3" y2="27.3" class="grid"/><text x="44" y="31.3" class="ax" text-anchor="end">10억</text><line x1="50.0" x2="50.0" y1="12" y2="214" class="grid"/><text x="53.0" y="232" class="ax">2021</text><line x1="160.5" x2="160.5" y1="12" y2="214" class="grid"/><text x="163.5" y="232" class="ax">2022</text><line x1="270.9" x2="270.9" y1="12" y2="214" class="grid"/><text x="273.9" y="232" class="ax">2023</text><line x1="381.4" x2="381.4" y1="12" y2="214" class="grid"/><text x="384.4" y="232" class="ax">2024</text><line x1="492.1" x2="492.1" y1="12" y2="214" class="grid"/><text x="495.1" y="232" class="ax">2025</text><line x1="602.6" x2="602.6" y1="12" y2="214" class="grid"/><text x="605.6" y="232" class="ax">2026</text><polyline points="569.9,85.8 698.8,31.5" class="pl"><title>월별 중위가</title></polyline><polyline points="228.8,194.5 440.7,194.5" class="jl"><title>전세 월별 중위가(신규 계약)</title></polyline><circle cx="568.4" cy="85.8" r="4" class="pt"><title>25.09.10 · 2층 · 8억 5,000</title></circle><circle cx="701.8" cy="31.5" r="4" class="pt"><title>26.11.25 · 2층 · 9억 8,900</title></circle></svg><svg class="chart pc mo" viewBox="0 0 360 240" role="img" aria-label="실거래가 추이"><line x1="42" x2="350" y1="183.5" y2="183.5" class="grid"/><text x="36" y="187.5" class="ax" text-anchor="end">6억</text><line x1="42" x2="350" y1="105.4" y2="105.4" class="grid"/><text x="36" y="109.4" class="ax" text-anchor="end">8억</text><line x1="42" x2="350" y1="27.3" y2="27.3" class="grid"/><text x="36" y="31.3" class="ax" text-anchor="end">10억</text><line x1="42.0" x2="42.0" y1="12" y2="214" class="grid"/><text x="45.0" y="232" class="ax">2021</text><line x1="93.5" x2="93.5" y1="12" y2="214" class="grid"/><text x="96.5" y="232" class="ax">2022</text><line x1="145.1" x2="145.1" y1="12" y2="214" class="grid"/><text x="148.1" y="232" class="ax">2023</text><line x1="196.6" x2="196.6" y1="12" y2="214" class="grid"/><text x="199.6" y="232" class="ax">2024</text><line x1="248.3" x2="248.3" y1="12" y2="214" class="grid"/><text x="251.3" y="232" class="ax">2025</text><line x1="299.9" x2="299.9" y1="12" y2="214" class="grid"/><text x="302.9" y="232" class="ax">2026</text><polyline points="284.6,85.8 344.8,31.5" class="pl"><title>월별 중위가</title></polyline><polyline points="125.5,194.5 224.3,194.5" class="jl"><title>전세 월별 중위가(신규 계약)</title></polyline><circle cx="283.9" cy="85.8" r="3.5" class="pt"></circle><circle cx="346.2" cy="31.5" r="3.5" class="pt"></circle></svg><p class="muted sm"><span class="dot"></span> 중개거래 <span class="dot dj"></span> 직거래 <span class="ln"></span> 매매 월별 중위가 <span class="ln jl"></span> 전세 월별 중위가(신규) · 점에 마우스를 올리면 날짜·층·가격이 보입니다.</p></div>
-<h4 class="tblh">매매 거래</h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>26.11.25</td><td class=r>2층</td><td class=r><b class=price>9억 8,900</b></td><td class=r><span class="muted">-</span></td></tr><tr><td>25.09.10</td><td class=r>2층</td><td class=r><b class=price>8억 5,000</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
-<h4 class="tblh">전월세 계약 <span class="muted sm">4건 · 최근 1년 2건 · 전세 4건</span></h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th>구분</th><th class=r>보증금 / 월세</th><th class=r>계약</th></tr></thead><tbody><tr><td>26.08.20</td><td class=r>2층</td><td>전세</td><td class=r><b class=price>6억</b></td><td class=r>갱신 <span class="muted sm">+5%</span></td></tr><tr><td>26.08.03</td><td class=r>2층</td><td>전세</td><td class=r><b class=price>6억</b></td><td class=r>갱신 <span class="muted sm">+5%</span></td></tr><tr><td>24.07.29</td><td class=r>2층</td><td>전세</td><td class=r><b class=price>5억 7,200</b></td><td class=r>신규</td></tr><tr><td>22.08.11</td><td class=r>2층</td><td>전세</td><td class=r><b class=price>5억 7,200</b></td><td class=r>신규</td></tr></tbody></table></div>
+<div class="chartbox"><svg class="chart pc hm" viewBox="0 0 720 240" role="img" aria-label="실거래가 추이" data-s="2021-01-01,2190"><path class="grid" d="M50 183.5H710M50 105.4H710M50 27.3H710M50 12V214M160 12V214M270 12V214M380 12V214M490.3 12V214M600.3 12V214"/><g class="ax ay"><text x=44 y=187.5>6억</text><text x=44 y=109.4>8억</text><text x=44 y=31.3>10억</text></g><g class="ax"><text x=53 y=232>2021</text><text x=163 y=232>2022</text><text x=273 y=232>2023</text><text x=383 y=232>2024</text><text x=493.3 y=232>2025</text><text x=603.3 y=232>2026</text></g><polyline points="567.8,85.8 696.1,31.5" class="pl"><title>월별 중위가</title></polyline><polyline points="228.1,194.5 439.1,194.5" class="jl"><title>전세 월별 중위가(신규 계약)</title></polyline><polyline class="pt" points="566.2,85.8 699.2,31.5" data-v="2,85000 2,98900"/></svg><svg class="chart pc mo" viewBox="0 0 360 240" role="img" aria-label="실거래가 추이"><path class="grid" d="M42 183.5H350M42 105.4H350M42 27.3H350M42 12V214M93.3 12V214M144.7 12V214M196 12V214M247.5 12V214M298.8 12V214"/><g class="ax ay"><text x=36 y=187.5>6억</text><text x=36 y=109.4>8억</text><text x=36 y=31.3>10억</text></g><g class="ax"><text x=45 y=232>2021</text><text x=96.3 y=232>2022</text><text x=147.7 y=232>2023</text><text x=199 y=232>2024</text><text x=250.5 y=232>2025</text><text x=301.8 y=232>2026</text></g><polyline points="283.6,85.8 343.5,31.5" class="pl"><title>월별 중위가</title></polyline><polyline points="125.1,194.5 223.6,194.5" class="jl"><title>전세 월별 중위가(신규 계약)</title></polyline><polyline class="pt" points="282.9,85.8 344.9,31.5"/></svg><p class="muted sm"><span class="dot"></span> 중개거래 <span class="dot dj"></span> 직거래 <span class="ln"></span> 매매 월별 중위가 <span class="ln jl"></span> 전세 월별 중위가(신규) · 점에 마우스를 올리면 날짜·층·가격이 보입니다.</p></div>
+<h4 class="tblh">매매 거래</h4><div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>26.11.25<td>2층<td><b>9억 8,900</b><td><span class="muted">-</span><tr><td>25.09.10<td>2층<td><b>8억 5,000</b><td><span class="muted">-</span></tbody></table></div>
+<h4 class="tblh">전월세 계약 <span class="muted sm">4건 · 최근 1년 2건 · 전세 4건</span></h4><div class="tw"><table class="tt rt"><thead><tr><th>계약일<th>층<th>구분<th>보증금 / 월세<th>계약</thead><tbody><tr><td>26.08.20<td>2층<td>전세<td><b>6억</b><td>갱신 <small>+5%</small><tr><td>26.08.03<td>2층<td>전세<td><b>6억</b><td>갱신 <small>+5%</small><tr><td>24.07.29<td>2층<td>전세<td><b>5억 7,200</b><td>신규<tr><td>22.08.11<td>2층<td>전세<td><b>5억 7,200</b><td>신규</tbody></table></div>
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
 전세 시세는 갱신 계약을 뺀 신규 전세 계약의 중위가, 전세가율은 같은 기간 중개 매매 중위가 대비 비율입니다.
 <a href="/methodology/">계산 방법</a></p>
 <h2>석촌동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11710-7855/">석촌호수효성해링턴타워</a><span class="muted sm"> 2015년 · 257세대 · 82건</span></li><li><a href="/apt/11710-40/">잠실한솔</a><span class="muted sm"> 2000년 · 393세대 · 62건</span></li><li><a href="/apt/11710-5968/">미켈란호수가</a><span class="muted sm"> 2007년 · 15건</span></li><li><a href="/apt/11710-5607/">로쟌뷰</a><span class="muted sm"> 2005년 · 62세대 · 12건</span></li><li><a href="/apt/11710-246/">현대(201)</a><span class="muted sm"> 2004년 · 18세대 · 9건</span></li><li><a href="/apt/11710-39/">예명</a><span class="muted sm"> 2001년 · 32세대 · 7건</span></li><li><a href="/apt/11710-229/">배명씨앤디</a><span class="muted sm"> 2004년 · 18세대 · 3건</span></li><li><a href="/apt/11710-293/">월드</a><span class="muted sm"> 2002년 · 17세대 · 2건</span></li><li><a href="/apt/11710-6011/">석촌동효신아파트</a><span class="muted sm"> 2011년 · 18세대 · 2건</span></li><li><a href="/apt/11710-9645/">루컴스힐더테라스</a><span class="muted sm"> 2024년 · 2건</span></li><li><a href="/apt/11710-215/">서원파인뷰(102동)</a><span class="muted sm"> 2003년 · 12세대 · 2건</span></li><li><a href="/apt/11710-217/">신부파스카빌</a><span class="muted sm"> 2003년 · 19세대 · 2건</span></li></ul>
 <p><a href="/region/11710/">서울 송파구 실거래 전체 보기 →</a></p>
-<script>
-(function () {
-  const tabs = document.querySelectorAll(".atab"), panels = document.querySelectorAll(".apanel");
-  function show(i) {
-    tabs.forEach((t) => t.classList.toggle("on", t.dataset.a === i));
-    panels.forEach((p) => { p.hidden = p.dataset.a !== i; });
-  }
-  document.querySelectorAll(".morebtn").forEach((b) => b.addEventListener("click", () => {
-    b.closest("table").querySelector("tbody.more").hidden = false; b.closest("tfoot").remove(); }));
-  tabs.forEach((t) => t.addEventListener("click", () => { show(t.dataset.a); history.replaceState(null, "", "#a" + t.dataset.a); }));
-  const h = location.hash.match(/^#a(\d+)$/);
-  show(h && document.querySelector('.atab[data-a="' + h[1] + '"]') ? h[1] : document.querySelector(".atab.on").dataset.a);
-})();
-</script>
+<script src="/js/apt.js?v=dbefca54" defer></script>
 
 </main>
 <footer class="foot"><div class="wrap">
   <p><a href="/about/">소개</a> · <a href="/methodology/">데이터 출처와 계산 방법</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용안내·면책</a> · <a href="/contact/">문의</a></p>
-  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매·전월세 실거래가 공개 자료(공공데이터포털). 데이터 갱신 2026-12-22.<br>
+  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매·전월세 실거래가 공개 자료(공공데이터포털). 데이터 갱신 <span id="upd">매일 아침</span>.<br>
   이 사이트의 정보는 참고용이며 투자 권유가 아닙니다. © 2026 매수리</p>
 </div></footer>
 </body>

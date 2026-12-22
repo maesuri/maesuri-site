@@ -14,9 +14,9 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="매수리" href="/rss.xml">
-<link rel="stylesheet" href="/style.css?v=bf3bb337">
+<link rel="stylesheet" href="/style.css?v=84589c39">
 <meta name="naver-site-verification" content="29e7797ea23b178ee23c0cd890cd1719446251a4">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.maesuri.com/"}, {"@type": "ListItem", "position": 2, "name": "지역별 실거래", "item": "https://www.maesuri.com/region/"}, {"@type": "ListItem", "position": 3, "name": "중랑구", "item": "https://www.maesuri.com/region/11260/"}, {"@type": "ListItem", "position": 4, "name": "동성네스트빌1동", "item": "https://www.maesuri.com/apt/11260-39/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ApartmentComplex", "name": "동성네스트빌1동", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "서울", "addressLocality": "중랑구 상봉동", "streetAddress": "상봉동 32-1"}, "numberOfAccommodationUnits": 19}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://www.maesuri.com/"},{"@type":"ListItem","position":2,"name":"지역별 실거래","item":"https://www.maesuri.com/region/"},{"@type":"ListItem","position":3,"name":"중랑구","item":"https://www.maesuri.com/region/11260/"},{"@type":"ListItem","position":4,"name":"동성네스트빌1동","item":"https://www.maesuri.com/apt/11260-39/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"ApartmentComplex","name":"동성네스트빌1동","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"서울","addressLocality":"중랑구 상봉동","streetAddress":"상봉동 32-1"},"numberOfAccommodationUnits":19}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -32,36 +32,11 @@
 <div class="apt-intro"><div class="lead"><p>동성네스트빌1동은 서울 중랑구 상봉동에 있는 2003년 준공 19세대 아파트입니다.</p><p>2021년 1월 이후 신고된 매매 실거래는 <b>7건</b>이고, 가장 많이 거래된 평형은 전용 71.1㎡(5건)입니다.</p><p>가장 최근 거래는 2026년 1월 10일, 전용 71.24㎡ 2층 <b>4억 3,000</b>입니다.</p></div><p class="muted sm road">도로명 주소: 서울 중랑구 신내로7다길 60-16</p>
 <p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EB%9E%91%EA%B5%AC%20%EC%83%81%EB%B4%89%EB%8F%99%2032-1" target="_blank" rel="noopener">🗺️ 카카오맵에서 보기</a>
 <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EB%9E%91%EA%B5%AC%20%EC%83%81%EB%B4%89%EB%8F%99%2032-1" target="_blank" rel="noopener">🗺️ 네이버지도에서 보기</a></p></div>
-<div id="amap" class="amap" data-lat="37.601855" data-lng="127.092537" data-name="동성네스트빌1동" role="img" aria-label="동성네스트빌1동 위치 지도"></div><script>
-(function () {
-  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
-  const el = document.getElementById("amap");
-  if (!el || !("IntersectionObserver" in window)) return;
-  function draw() {
-    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
-    const map = new kakao.maps.Map(el, {center: p, level: 4});
-    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
-    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
-    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-    new kakao.maps.Marker({map: map, position: p});
-    const tag = document.createElement("div");
-    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
-    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
-  }
-  new IntersectionObserver((ents, obs) => {
-    if (!ents.some((x) => x.isIntersecting)) return;
-    obs.disconnect();
-    const s = document.createElement("script");
-    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
-    s.onload = () => kakao.maps.load(draw);
-    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
-    document.head.appendChild(s);
-  }, {rootMargin: "300px"}).observe(el);
-})();
-</script>
+<div id="amap" class="amap" data-lat="37.601855" data-lng="127.092537" data-name="동성네스트빌1동" role="img" aria-label="동성네스트빌1동 위치 지도"></div>
 </div>
 <h2>평형별 실거래가</h2>
 <div class="atabs"><button type="button" class="atab on" data-a="0">71.1㎡<span>22평 · 5건</span></button><button type="button" class="atab" data-a="1">72.08㎡<span>22평 · 2건</span></button></div>
+<svg class="defs" width="0" height="0" aria-hidden="true"><style>.pt{marker:url(#d)}.pt.dj{marker:url(#j)}</style><marker id="d" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"><circle class="dt" cx="5" cy="5" r="4"/></marker><marker id="j" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"><circle class="dt dj" cx="5" cy="5" r="4"/></marker></svg><noscript><style>.apanel[hidden]{display:block}</style></noscript>
 <section class="apanel" data-a="0">
 <h3>전용 71.1㎡ (22평)</h3>
 <div class="stats">
@@ -71,11 +46,11 @@
   <div><span>거래 건수</span><b>5건</b><small>최근 1년 1건 · 직거래 0건</small></div>
 </div>
 
-<div class="chartbox"><svg class="chart pc hm" viewBox="0 0 720 240" role="img" aria-label="실거래가 추이"><line x1="50" x2="710" y1="183.0" y2="183.0" class="grid"/><text x="44" y="187.0" class="ax" text-anchor="end">3.8억</text><line x1="50" x2="710" y1="132.1" y2="132.1" class="grid"/><text x="44" y="136.1" class="ax" text-anchor="end">4억</text><line x1="50" x2="710" y1="81.2" y2="81.2" class="grid"/><text x="44" y="85.2" class="ax" text-anchor="end">4.2억</text><line x1="50" x2="710" y1="30.3" y2="30.3" class="grid"/><text x="44" y="34.3" class="ax" text-anchor="end">4.4억</text><line x1="50.0" x2="50.0" y1="12" y2="214" class="grid"/><text x="53.0" y="232" class="ax">2021</text><line x1="160.5" x2="160.5" y1="12" y2="214" class="grid"/><text x="163.5" y="232" class="ax">2022</text><line x1="270.9" x2="270.9" y1="12" y2="214" class="grid"/><text x="273.9" y="232" class="ax">2023</text><line x1="381.4" x2="381.4" y1="12" y2="214" class="grid"/><text x="384.4" y="232" class="ax">2024</text><line x1="492.1" x2="492.1" y1="12" y2="214" class="grid"/><text x="495.1" y="232" class="ax">2025</text><line x1="602.6" x2="602.6" y1="12" y2="214" class="grid"/><text x="605.6" y="232" class="ax">2026</text><polyline points="155.3,106.6 523.6,170.2 560.5,132.1 597.4,124.4 606.8,55.8" class="pl"><title>월별 중위가</title></polyline><circle cx="158.9" cy="106.6" r="4" class="pt"><title>21.12.27 · 3층 · 4억 1,000</title></circle><circle cx="527.5" cy="170.2" r="4" class="pt"><title>25.04.28 · 1층 · 3억 8,500</title></circle><circle cx="565.0" cy="132.1" r="4" class="pt"><title>25.08.30 · 3층 · 4억</title></circle><circle cx="598.6" cy="124.4" r="4" class="pt"><title>25.12.19 · 5층 · 4억 300</title></circle><circle cx="605.3" cy="55.8" r="4" class="pt"><title>26.01.10 · 2층 · 4억 3,000</title></circle></svg><svg class="chart pc mo" viewBox="0 0 360 240" role="img" aria-label="실거래가 추이"><line x1="42" x2="350" y1="183.0" y2="183.0" class="grid"/><text x="36" y="187.0" class="ax" text-anchor="end">3.8억</text><line x1="42" x2="350" y1="132.1" y2="132.1" class="grid"/><text x="36" y="136.1" class="ax" text-anchor="end">4억</text><line x1="42" x2="350" y1="81.2" y2="81.2" class="grid"/><text x="36" y="85.2" class="ax" text-anchor="end">4.2억</text><line x1="42" x2="350" y1="30.3" y2="30.3" class="grid"/><text x="36" y="34.3" class="ax" text-anchor="end">4.4억</text><line x1="42.0" x2="42.0" y1="12" y2="214" class="grid"/><text x="45.0" y="232" class="ax">2021</text><line x1="93.5" x2="93.5" y1="12" y2="214" class="grid"/><text x="96.5" y="232" class="ax">2022</text><line x1="145.1" x2="145.1" y1="12" y2="214" class="grid"/><text x="148.1" y="232" class="ax">2023</text><line x1="196.6" x2="196.6" y1="12" y2="214" class="grid"/><text x="199.6" y="232" class="ax">2024</text><line x1="248.3" x2="248.3" y1="12" y2="214" class="grid"/><text x="251.3" y="232" class="ax">2025</text><line x1="299.9" x2="299.9" y1="12" y2="214" class="grid"/><text x="302.9" y="232" class="ax">2026</text><polyline points="91.1,106.6 263.0,170.2 280.2,132.1 297.5,124.4 301.8,55.8" class="pl"><title>월별 중위가</title></polyline><circle cx="92.8" cy="106.6" r="3.5" class="pt"></circle><circle cx="264.8" cy="170.2" r="3.5" class="pt"></circle><circle cx="282.4" cy="132.1" r="3.5" class="pt"></circle><circle cx="298.0" cy="124.4" r="3.5" class="pt"></circle><circle cx="301.1" cy="55.8" r="3.5" class="pt"></circle></svg><p class="muted sm"><span class="dot"></span> 중개거래 <span class="dot dj"></span> 직거래 <span class="ln"></span> 매매 월별 중위가 · 점에 마우스를 올리면 날짜·층·가격이 보입니다.</p></div>
-<div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>26.01.10</td><td class=r>2층</td><td class=r><b class=price>4억 3,000</b></td><td class=r><span class="chg up">▲ 6.70%</span></td></tr><tr><td>25.12.19</td><td class=r>5층</td><td class=r><b class=price>4억 300</b></td><td class=r><span class="chg up">▲ 0.75%</span></td></tr><tr><td>25.08.30</td><td class=r>3층</td><td class=r><b class=price>4억</b></td><td class=r><span class="chg up">▲ 3.90%</span></td></tr><tr><td>25.04.28</td><td class=r>1층</td><td class=r><b class=price>3억 8,500</b></td><td class=r><span class="muted">-</span></td></tr><tr><td>21.12.27</td><td class=r>3층</td><td class=r><b class=price>4억 1,000</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
+<div class="chartbox"><svg class="chart pc hm" viewBox="0 0 720 240" role="img" aria-label="실거래가 추이" data-s="2021-01-01,2190"><path class="grid" d="M50 183H710M50 132.1H710M50 81.2H710M50 30.3H710M50 12V214M160 12V214M270 12V214M380 12V214M490.3 12V214M600.3 12V214"/><g class="ax ay"><text x=44 y=187>3.8억</text><text x=44 y=136.1>4억</text><text x=44 y=85.2>4.2억</text><text x=44 y=34.3>4.4억</text></g><g class="ax"><text x=53 y=232>2021</text><text x=163 y=232>2022</text><text x=273 y=232>2023</text><text x=383 y=232>2024</text><text x=493.3 y=232>2025</text><text x=603.3 y=232>2026</text></g><polyline points="154.9,106.6 521.6,170.2 558.4,132.1 595.2,124.4 604.5,55.8" class="pl"><title>월별 중위가</title></polyline><polyline class="pt" points="158.5,106.6 525.6,170.2 562.9,132.1 596.4,124.4 603,55.8" data-v="3,41000 1,38500 3,40000 5,40300 2,43000"/></svg><svg class="chart pc mo" viewBox="0 0 360 240" role="img" aria-label="실거래가 추이"><path class="grid" d="M42 183H350M42 132.1H350M42 81.2H350M42 30.3H350M42 12V214M93.3 12V214M144.7 12V214M196 12V214M247.5 12V214M298.8 12V214"/><g class="ax ay"><text x=36 y=187>3.8억</text><text x=36 y=136.1>4억</text><text x=36 y=85.2>4.2억</text><text x=36 y=34.3>4.4억</text></g><g class="ax"><text x=45 y=232>2021</text><text x=96.3 y=232>2022</text><text x=147.7 y=232>2023</text><text x=199 y=232>2024</text><text x=250.5 y=232>2025</text><text x=301.8 y=232>2026</text></g><polyline points="90.9,106.6 262.1,170.2 279.3,132.1 296.4,124.4 300.8,55.8" class="pl"><title>월별 중위가</title></polyline><polyline class="pt" points="92.6,106.6 263.9,170.2 281.4,132.1 297,124.4 300.1,55.8"/></svg><p class="muted sm"><span class="dot"></span> 중개거래 <span class="dot dj"></span> 직거래 <span class="ln"></span> 매매 월별 중위가 · 점에 마우스를 올리면 날짜·층·가격이 보입니다.</p></div>
+<div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>26.01.10<td>2층<td><b>4억 3,000</b><td><i class=u>▲ 6.70%</i><tr><td>25.12.19<td>5층<td><b>4억 300</b><td><i class=u>▲ 0.75%</i><tr><td>25.08.30<td>3층<td><b>4억</b><td><i class=u>▲ 3.90%</i><tr><td>25.04.28<td>1층<td><b>3억 8,500</b><td><span class="muted">-</span><tr><td>21.12.27<td>3층<td><b>4억 1,000</b><td><span class="muted">-</span></tbody></table></div>
 
-</section><section class="apanel" data-a="1">
+</section><section class="apanel" data-a="1" hidden>
 <h3>전용 72.08㎡ (22평)</h3>
 <div class="stats">
   <div><span>최근 거래</span><b>4억</b><small>25.03.06 · 1층</small></div>
@@ -84,9 +59,9 @@
   <div><span>거래 건수</span><b>2건</b><small>최근 1년 0건 · 직거래 0건</small></div>
 </div>
 
-<div class="chartbox"><svg class="chart pc hm" viewBox="0 0 720 240" role="img" aria-label="실거래가 추이"><line x1="50" x2="710" y1="185.1" y2="185.1" class="grid"/><text x="44" y="189.1" class="ax" text-anchor="end">3.8억</text><line x1="50" x2="710" y1="137.0" y2="137.0" class="grid"/><text x="44" y="141.0" class="ax" text-anchor="end">3.9억</text><line x1="50" x2="710" y1="89.0" y2="89.0" class="grid"/><text x="44" y="93.0" class="ax" text-anchor="end">4억</text><line x1="50" x2="710" y1="40.9" y2="40.9" class="grid"/><text x="44" y="44.9" class="ax" text-anchor="end">4.1억</text><line x1="50.0" x2="50.0" y1="12" y2="214" class="grid"/><text x="53.0" y="232" class="ax">2021</text><line x1="160.5" x2="160.5" y1="12" y2="214" class="grid"/><text x="163.5" y="232" class="ax">2022</text><line x1="270.9" x2="270.9" y1="12" y2="214" class="grid"/><text x="273.9" y="232" class="ax">2023</text><line x1="381.4" x2="381.4" y1="12" y2="214" class="grid"/><text x="384.4" y="232" class="ax">2024</text><line x1="492.1" x2="492.1" y1="12" y2="214" class="grid"/><text x="495.1" y="232" class="ax">2025</text><line x1="602.6" x2="602.6" y1="12" y2="214" class="grid"/><text x="605.6" y="232" class="ax">2026</text><polyline points="127.8,137.0 514.2,89.0" class="pl"><title>월별 중위가</title></polyline><circle cx="124.4" cy="137.0" r="4" class="pt"><title>21.09.04 · 1층 · 3억 9,000</title></circle><circle cx="511.5" cy="89.0" r="4" class="pt"><title>25.03.06 · 1층 · 4억</title></circle></svg><svg class="chart pc mo" viewBox="0 0 360 240" role="img" aria-label="실거래가 추이"><line x1="42" x2="350" y1="185.1" y2="185.1" class="grid"/><text x="36" y="189.1" class="ax" text-anchor="end">3.8억</text><line x1="42" x2="350" y1="137.0" y2="137.0" class="grid"/><text x="36" y="141.0" class="ax" text-anchor="end">3.9억</text><line x1="42" x2="350" y1="89.0" y2="89.0" class="grid"/><text x="36" y="93.0" class="ax" text-anchor="end">4억</text><line x1="42" x2="350" y1="40.9" y2="40.9" class="grid"/><text x="36" y="44.9" class="ax" text-anchor="end">4.1억</text><line x1="42.0" x2="42.0" y1="12" y2="214" class="grid"/><text x="45.0" y="232" class="ax">2021</text><line x1="93.5" x2="93.5" y1="12" y2="214" class="grid"/><text x="96.5" y="232" class="ax">2022</text><line x1="145.1" x2="145.1" y1="12" y2="214" class="grid"/><text x="148.1" y="232" class="ax">2023</text><line x1="196.6" x2="196.6" y1="12" y2="214" class="grid"/><text x="199.6" y="232" class="ax">2024</text><line x1="248.3" x2="248.3" y1="12" y2="214" class="grid"/><text x="251.3" y="232" class="ax">2025</text><line x1="299.9" x2="299.9" y1="12" y2="214" class="grid"/><text x="302.9" y="232" class="ax">2026</text><polyline points="78.3,137.0 258.6,89.0" class="pl"><title>월별 중위가</title></polyline><circle cx="76.7" cy="137.0" r="3.5" class="pt"></circle><circle cx="257.4" cy="89.0" r="3.5" class="pt"></circle></svg><p class="muted sm"><span class="dot"></span> 중개거래 <span class="dot dj"></span> 직거래 <span class="ln"></span> 매매 월별 중위가 · 점에 마우스를 올리면 날짜·층·가격이 보입니다.</p></div>
-<div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>25.03.06</td><td class=r>1층</td><td class=r><b class=price>4억</b></td><td class=r><span class="muted">-</span></td></tr><tr><td>21.09.04</td><td class=r>1층</td><td class=r><b class=price>3억 9,000</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
+<div class="chartbox"><svg class="chart pc hm" viewBox="0 0 720 240" role="img" aria-label="실거래가 추이" data-s="2021-01-01,2190"><path class="grid" d="M50 185.1H710M50 137H710M50 89H710M50 40.9H710M50 12V214M160 12V214M270 12V214M380 12V214M490.3 12V214M600.3 12V214"/><g class="ax ay"><text x=44 y=189.1>3.8억</text><text x=44 y=141>3.9억</text><text x=44 y=93>4억</text><text x=44 y=44.9>4.1억</text></g><g class="ax"><text x=53 y=232>2021</text><text x=163 y=232>2022</text><text x=273 y=232>2023</text><text x=383 y=232>2024</text><text x=493.3 y=232>2025</text><text x=603.3 y=232>2026</text></g><polyline points="127.5,137 512.3,89" class="pl"><title>월별 중위가</title></polyline><polyline class="pt" points="124.1,137 509.6,89" data-v="1,39000 1,40000"/></svg><svg class="chart pc mo" viewBox="0 0 360 240" role="img" aria-label="실거래가 추이"><path class="grid" d="M42 185.1H350M42 137H350M42 89H350M42 40.9H350M42 12V214M93.3 12V214M144.7 12V214M196 12V214M247.5 12V214M298.8 12V214"/><g class="ax ay"><text x=36 y=189.1>3.8억</text><text x=36 y=141>3.9억</text><text x=36 y=93>4억</text><text x=36 y=44.9>4.1억</text></g><g class="ax"><text x=45 y=232>2021</text><text x=96.3 y=232>2022</text><text x=147.7 y=232>2023</text><text x=199 y=232>2024</text><text x=250.5 y=232>2025</text><text x=301.8 y=232>2026</text></g><polyline points="78.1,137 257.7,89" class="pl"><title>월별 중위가</title></polyline><polyline class="pt" points="76.6,137 256.5,89"/></svg><p class="muted sm"><span class="dot"></span> 중개거래 <span class="dot dj"></span> 직거래 <span class="ln"></span> 매매 월별 중위가 · 점에 마우스를 올리면 날짜·층·가격이 보입니다.</p></div>
+<div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>25.03.06<td>1층<td><b>4억</b><td><span class="muted">-</span><tr><td>21.09.04<td>1층<td><b>3억 9,000</b><td><span class="muted">-</span></tbody></table></div>
 
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
@@ -94,25 +69,12 @@
 <a href="/methodology/">계산 방법</a></p>
 <h2>상봉동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11260-36/">엘지,쌍용아파트</a><span class="muted sm"> 1996년 · 858세대 · 157건</span></li><li><a href="/apt/11260-33/">건영2차아파트</a><span class="muted sm"> 1996년 · 716세대 · 134건</span></li><li><a href="/apt/11260-4319/">스마트트라움</a><span class="muted sm"> 2022년 · 127건</span></li><li><a href="/apt/11260-5573/">와이센트럴시티상봉</a><span class="muted sm"> 2025년 · 351세대 · 103건</span></li><li><a href="/apt/11260-35/">동부아파트</a><span class="muted sm"> 1999년 · 368세대 · 86건</span></li><li><a href="/apt/11260-2002/">건영캐스빌</a><span class="muted sm"> 2006년 · 467세대 · 73건</span></li><li><a href="/apt/11260-107/">태영데시앙1</a><span class="muted sm"> 2003년 · 494세대 · 73건</span></li><li><a href="/apt/11260-2804/">프레미어스엠코</a><span class="muted sm"> 2013년 · 69건</span></li><li><a href="/apt/11260-105/">한일써너스빌</a><span class="muted sm"> 2003년 · 62건</span></li><li><a href="/apt/11260-32/">건영1</a><span class="muted sm"> 1997년 · 408세대 · 60건</span></li><li><a href="/apt/11260-2879/">포시티</a><span class="muted sm"> 2014년 · 120세대 · 50건</span></li><li><a href="/apt/11260-5602/">상봉생활</a><span class="muted sm"> 2026년 · 299세대 · 50건</span></li></ul>
 <p><a href="/region/11260/">서울 중랑구 실거래 전체 보기 →</a></p>
-<script>
-(function () {
-  const tabs = document.querySelectorAll(".atab"), panels = document.querySelectorAll(".apanel");
-  function show(i) {
-    tabs.forEach((t) => t.classList.toggle("on", t.dataset.a === i));
-    panels.forEach((p) => { p.hidden = p.dataset.a !== i; });
-  }
-  document.querySelectorAll(".morebtn").forEach((b) => b.addEventListener("click", () => {
-    b.closest("table").querySelector("tbody.more").hidden = false; b.closest("tfoot").remove(); }));
-  tabs.forEach((t) => t.addEventListener("click", () => { show(t.dataset.a); history.replaceState(null, "", "#a" + t.dataset.a); }));
-  const h = location.hash.match(/^#a(\d+)$/);
-  show(h && document.querySelector('.atab[data-a="' + h[1] + '"]') ? h[1] : document.querySelector(".atab.on").dataset.a);
-})();
-</script>
+<script src="/js/apt.js?v=dbefca54" defer></script>
 
 </main>
 <footer class="foot"><div class="wrap">
   <p><a href="/about/">소개</a> · <a href="/methodology/">데이터 출처와 계산 방법</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용안내·면책</a> · <a href="/contact/">문의</a></p>
-  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매·전월세 실거래가 공개 자료(공공데이터포털). 데이터 갱신 2026-12-22.<br>
+  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매·전월세 실거래가 공개 자료(공공데이터포털). 데이터 갱신 <span id="upd">매일 아침</span>.<br>
   이 사이트의 정보는 참고용이며 투자 권유가 아닙니다. © 2026 매수리</p>
 </div></footer>
 </body>

@@ -69,7 +69,7 @@ tbody tr:hover { background:#fafbfc; }
 .qs input.kw, .sf input.kw { width:200px; }
 .mo { display:none; }
 /* 차트 */
-.chartbox { border:1px solid var(--line); border-radius:10px; padding:14px 16px 6px; }
+.chartbox { position:relative; border:1px solid var(--line); border-radius:10px; padding:14px 16px 6px; }
 .chart { width:100%; height:auto; display:block; }
 .chart .grid { stroke:#eef0f3; } .chart .ax { font-size:11px; fill:#9ca3af; }
 .chart .bh { fill:var(--up); } .chart .bd { fill:var(--down); }
@@ -102,8 +102,11 @@ td.apt b a { color:inherit; text-decoration:none; } td.apt b a:hover { color:var
 .apanel h3 { margin:6px 0 10px; }
 .apanel .stats small { display:block; font-size:12px; color:#6b7280; margin-top:2px; }
 .chart .pl { fill:none; stroke:#f59e0b; stroke-width:2.5; stroke-linejoin:round; }
-.chart .pt { fill:#2563eb; stroke:#fff; stroke-width:1; } .chart .pt.dj { fill:#fff; stroke:#9ca3af; stroke-width:1.5; }
-.chart .pt:hover { r:6; }
+.chart .pt, .chart path.grid { fill:none; } .chart .ay { text-anchor:end; }
+.dt { fill:#2563eb; stroke:#fff; stroke-width:1; } .dt.dj { fill:#fff; stroke:#9ca3af; stroke-width:1.5; }
+.defs { position:absolute; } .chart > .dt { pointer-events:none; }
+@media (max-width:640px) { marker .dt { r:3.5px; } }
+.ptip { position:absolute; z-index:2; background:#111827; color:#fff; font-size:12px; line-height:1.4; padding:4px 8px; border-radius:6px; white-space:nowrap; pointer-events:none; }
 .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#2563eb; vertical-align:middle; }
 .dot.dj { background:#fff; border:1.5px solid #9ca3af; margin-left:8px; }
 .sibs li { margin:4px 0; }
@@ -367,3 +370,12 @@ p.rlead { line-height:1.65; word-break:keep-all; }
 .rx-b i { display:block; width:100%; max-width:36px; } .rx-b i.n { border-radius:4px 4px 0 0; margin-bottom:2px; }
 .rx-b span { align-self:stretch; text-align:center; font-size:12px; color:var(--sub); border-top:1px solid #9ca3af; margin:0 -3px; padding-top:5px; }
 @media (max-width:640px) { #renew { scroll-margin-top:134px; } .rx-b { gap:4px; } }
+
+/* 단지 페이지 거래 표: 줄마다 클래스를 붙이지 않고 칸 순서로 꾸밈(페이지 용량을 줄이려고) */
+.tt th, .tt td { text-align:right; } .tt td { font-variant-numeric:tabular-nums; }
+.tt th:first-child, .tt td:first-child, .rt th:nth-child(3), .rt td:nth-child(3) { text-align:left; font-variant-numeric:normal; }
+.tt tfoot td:first-child { text-align:center; }
+.tt b { font-size:15px; } .tt small { font-size:12px; color:var(--sub); }
+.tt i { display:inline-block; padding:1px 7px; border-radius:6px; font-size:13px; font-style:normal; font-variant-numeric:tabular-nums; }
+.tt i.u { background:#fdecea; color:var(--up); font-weight:600; } .tt i.d { background:#e8f0fe; color:var(--down); font-weight:600; }
+.tt s { display:inline-block; font-size:11px; padding:0 6px; border-radius:4px; background:#eef0f3; color:#6b7280; text-decoration:none; }

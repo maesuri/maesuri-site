@@ -14,9 +14,9 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="매수리" href="/rss.xml">
-<link rel="stylesheet" href="/style.css?v=bf3bb337">
+<link rel="stylesheet" href="/style.css?v=84589c39">
 <meta name="naver-site-verification" content="29e7797ea23b178ee23c0cd890cd1719446251a4">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.maesuri.com/"}, {"@type": "ListItem", "position": 2, "name": "지역별 실거래", "item": "https://www.maesuri.com/region/"}, {"@type": "ListItem", "position": 3, "name": "용산구", "item": "https://www.maesuri.com/region/11170/"}, {"@type": "ListItem", "position": 4, "name": "한강수", "item": "https://www.maesuri.com/apt/11170-260/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ApartmentComplex", "name": "한강수", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "서울", "addressLocality": "용산구 원효로4가", "streetAddress": "원효로4가 128-1"}, "numberOfAccommodationUnits": 40}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://www.maesuri.com/"},{"@type":"ListItem","position":2,"name":"지역별 실거래","item":"https://www.maesuri.com/region/"},{"@type":"ListItem","position":3,"name":"용산구","item":"https://www.maesuri.com/region/11170/"},{"@type":"ListItem","position":4,"name":"한강수","item":"https://www.maesuri.com/apt/11170-260/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"ApartmentComplex","name":"한강수","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"서울","addressLocality":"용산구 원효로4가","streetAddress":"원효로4가 128-1"},"numberOfAccommodationUnits":40}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -32,36 +32,11 @@
 <div class="apt-intro"><div class="lead"><p>한강수는 서울 용산구 원효로4가에 있는 2005년 준공 40세대 아파트입니다.</p><p>2021년 1월 이후 신고된 매매 실거래는 <b>6건</b>이고, 가장 많이 거래된 평형은 전용 121.68㎡(1건)입니다.</p><p>가장 최근 거래는 2026년 11월 14일, 전용 139.41㎡ 2층 <b>18억</b>입니다.</p></div><p class="muted sm road">도로명 주소: 서울 용산구 효창원로8길 16</p>
 <p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9B%90%ED%9A%A8%EB%A1%9C4%EA%B0%80%20128-1" target="_blank" rel="noopener">🗺️ 카카오맵에서 보기</a>
 <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9B%90%ED%9A%A8%EB%A1%9C4%EA%B0%80%20128-1" target="_blank" rel="noopener">🗺️ 네이버지도에서 보기</a></p></div>
-<div id="amap" class="amap" data-lat="37.533714" data-lng="126.951492" data-name="한강수" role="img" aria-label="한강수 위치 지도"></div><script>
-(function () {
-  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
-  const el = document.getElementById("amap");
-  if (!el || !("IntersectionObserver" in window)) return;
-  function draw() {
-    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
-    const map = new kakao.maps.Map(el, {center: p, level: 4});
-    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
-    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
-    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-    new kakao.maps.Marker({map: map, position: p});
-    const tag = document.createElement("div");
-    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
-    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
-  }
-  new IntersectionObserver((ents, obs) => {
-    if (!ents.some((x) => x.isIntersecting)) return;
-    obs.disconnect();
-    const s = document.createElement("script");
-    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
-    s.onload = () => kakao.maps.load(draw);
-    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
-    document.head.appendChild(s);
-  }, {rootMargin: "300px"}).observe(el);
-})();
-</script>
+<div id="amap" class="amap" data-lat="37.533714" data-lng="126.951492" data-name="한강수" role="img" aria-label="한강수 위치 지도"></div>
 </div>
 <h2>평형별 실거래가</h2>
 <div class="atabs"><button type="button" class="atab on" data-a="0">121.68㎡<span>37평 · 1건</span></button><button type="button" class="atab" data-a="1">136.62㎡<span>41평 · 1건</span></button><button type="button" class="atab" data-a="2">139.41㎡<span>42평 · 1건</span></button><button type="button" class="atab" data-a="3">140.88㎡<span>43평 · 1건</span></button><button type="button" class="atab" data-a="4">148.19㎡<span>45평 · 1건</span></button><button type="button" class="atab" data-a="5">217.49㎡<span>66평 · 1건</span></button></div>
+<noscript><style>.apanel[hidden]{display:block}</style></noscript>
 <section class="apanel" data-a="0">
 <h3>전용 121.68㎡ (37평)</h3>
 <div class="stats">
@@ -72,10 +47,10 @@
 </div>
 
 
-<div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>25.09.22</td><td class=r>5층</td><td class=r><b class=price>13억 5,000</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
+<div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>25.09.22<td>5층<td><b>13억 5,000</b><td><span class="muted">-</span></tbody></table></div>
 
-</section><section class="apanel" data-a="1">
+</section><section class="apanel" data-a="1" hidden>
 <h3>전용 136.62㎡ (41평)</h3>
 <div class="slab">매매</div><div class="stats">
   <div><span>최근 거래</span><b>14억</b><small>21.04.01 · 6층</small></div>
@@ -85,10 +60,10 @@
 </div>
 <div class="slab">전세·월세</div><div class="stats"><div><span>전세 시세</span><b>-</b><small>최근 1년 신규 전세 2건 미만</small></div><div><span>전세가율</span><b>-</b><small>전세 시세가 없어 계산 안 함</small></div><div><span>최근 전세</span><b>7억 4,000</b><small>26.04.27 · 8층</small></div><div><span>최근 월세</span><b>3억 6,000 / 153만</b><small>26.04.20 · 7층 · 갱신</small></div></div><div class="jwbar"><div class="jwl"><span>2021년 이후 전월세 계약 14건</span><span><b class="jc">전세 50%</b> · <b class="wc">월세 50%</b></span></div><div class="jwb" role="img" aria-label="전세 50%, 월세 50%"><i style="width:50%"></i></div></div>
 
-<h4 class="tblh">매매 거래</h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>21.04.01</td><td class=r>6층</td><td class=r><b class=price>14억</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
-<h4 class="tblh">전월세 계약 <span class="muted sm">14건 · 최근 1년 2건 · 전세 7건</span></h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th>구분</th><th class=r>보증금 / 월세</th><th class=r>계약</th></tr></thead><tbody><tr><td>26.04.27</td><td class=r>8층</td><td>전세</td><td class=r><b class=price>7억 4,000</b></td><td class=r>신규</td></tr><tr><td>26.04.20</td><td class=r>7층</td><td>월세</td><td class=r><b class=price>3억 6,000 / 153만</b></td><td class=r>갱신</td></tr><tr><td>25.11.10</td><td class=r>6층</td><td>전세</td><td class=r><b class=price>11억 5,000</b></td><td class=r>신규</td></tr><tr><td>25.11.10</td><td class=r>6층</td><td>전세</td><td class=r><b class=price>11억 5,000</b></td><td class=r>신규</td></tr><tr><td>25.10.31</td><td class=r>2층</td><td>전세</td><td class=r><b class=price>7억 9,000</b></td><td class=r>갱신 <span class="muted sm">+8%</span></td></tr><tr><td>25.03.07</td><td class=r>5층</td><td>월세</td><td class=r><b class=price>4억 / 112만</b></td><td class=r>갱신</td></tr><tr><td>24.06.10</td><td class=r>8층</td><td>전세</td><td class=r><b class=price>6억 4,000</b></td><td class=r>갱신 <span class="muted sm">+8%</span></td></tr><tr><td>24.04.02</td><td class=r>7층</td><td>월세</td><td class=r><b class=price>3억 6,000 / 140만</b></td><td class=r>신규</td></tr><tr><td>24.01.19</td><td class=r>2층</td><td>전세</td><td class=r><b class=price>7억 3,000</b></td><td class=r>갱신 <span class="muted sm">-12%</span></td></tr><tr><td>23.02.03</td><td class=r>5층</td><td>월세</td><td class=r><b class=price>4억 / 100만</b></td><td class=r>신규</td></tr></tbody><tbody class="more" hidden><tr><td>23.02.03</td><td class=r>5층</td><td>월세</td><td class=r><b class=price>4억 / 100만</b></td><td class=r>신규</td></tr><tr><td>22.02.16</td><td class=r>7층</td><td>월세</td><td class=r><b class=price>3억 6,000 / 70만</b></td><td class=r>갱신</td></tr><tr><td>22.02.16</td><td class=r>7층</td><td>월세</td><td class=r><b class=price>3억 6,000 / 70만</b></td><td class=r><span class="muted">-</span></td></tr><tr><td>21.11.27</td><td class=r>2층</td><td>전세</td><td class=r><b class=price>8억 3,000</b></td><td class=r>갱신 <span class="muted sm">+38%</span></td></tr></tbody><tfoot><tr><td colspan=5><button type="button" class="morebtn">이전 계약 4건 더 보기</button></td></tr></tfoot></table></div>
-</section><section class="apanel" data-a="2">
+<h4 class="tblh">매매 거래</h4><div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>21.04.01<td>6층<td><b>14억</b><td><span class="muted">-</span></tbody></table></div>
+<h4 class="tblh">전월세 계약 <span class="muted sm">14건 · 최근 1년 2건 · 전세 7건</span></h4><div class="tw"><table class="tt rt"><thead><tr><th>계약일<th>층<th>구분<th>보증금 / 월세<th>계약</thead><tbody><tr><td>26.04.27<td>8층<td>전세<td><b>7억 4,000</b><td>신규<tr><td>26.04.20<td>7층<td>월세<td><b>3억 6,000 / 153만</b><td>갱신<tr><td>25.11.10<td>6층<td>전세<td><b>11억 5,000</b><td>신규<tr><td>25.11.10<td>6층<td>전세<td><b>11억 5,000</b><td>신규<tr><td>25.10.31<td>2층<td>전세<td><b>7억 9,000</b><td>갱신 <small>+8%</small><tr><td>25.03.07<td>5층<td>월세<td><b>4억 / 112만</b><td>갱신<tr><td>24.06.10<td>8층<td>전세<td><b>6억 4,000</b><td>갱신 <small>+8%</small><tr><td>24.04.02<td>7층<td>월세<td><b>3억 6,000 / 140만</b><td>신규<tr><td>24.01.19<td>2층<td>전세<td><b>7억 3,000</b><td>갱신 <small>-12%</small><tr><td>23.02.03<td>5층<td>월세<td><b>4억 / 100만</b><td>신규</tbody><tbody class="more" hidden><tr><td>23.02.03<td>5층<td>월세<td><b>4억 / 100만</b><td>신규<tr><td>22.02.16<td>7층<td>월세<td><b>3억 6,000 / 70만</b><td>갱신<tr><td>22.02.16<td>7층<td>월세<td><b>3억 6,000 / 70만</b><td><span class="muted">-</span><tr><td>21.11.27<td>2층<td>전세<td><b>8억 3,000</b><td>갱신 <small>+38%</small></tbody><tfoot><tr><td colspan=5><button type="button" class="morebtn">이전 계약 4건 더 보기</button></td></tr></tfoot></table></div>
+</section><section class="apanel" data-a="2" hidden>
 <h3>전용 139.41㎡ (42평)</h3>
 <div class="slab">매매</div><div class="stats">
   <div><span>최근 거래</span><b>18억</b><small>26.11.14 · 2층</small></div>
@@ -98,10 +73,10 @@
 </div>
 <div class="slab">전세·월세</div><div class="stats"><div><span>전세 시세</span><b>-</b><small>최근 1년 신규 전세 2건 미만</small></div><div><span>전세가율</span><b>-</b><small>전세 시세가 없어 계산 안 함</small></div><div><span>최근 전세</span><b>-</b><small>기록 없음</small></div><div><span>최근 월세</span><b>500만 / 60만</b><small>24.10.10 · 2층</small></div></div>
 
-<h4 class="tblh">매매 거래</h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>26.11.14</td><td class=r>2층</td><td class=r><b class=price>18억</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
-<h4 class="tblh">전월세 계약 <span class="muted sm">1건 · 최근 1년 0건 · 전세 0건</span></h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th>구분</th><th class=r>보증금 / 월세</th><th class=r>계약</th></tr></thead><tbody><tr><td>24.10.10</td><td class=r>2층</td><td>월세</td><td class=r><b class=price>500만 / 60만</b></td><td class=r>신규</td></tr></tbody></table></div>
-</section><section class="apanel" data-a="3">
+<h4 class="tblh">매매 거래</h4><div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>26.11.14<td>2층<td><b>18억</b><td><span class="muted">-</span></tbody></table></div>
+<h4 class="tblh">전월세 계약 <span class="muted sm">1건 · 최근 1년 0건 · 전세 0건</span></h4><div class="tw"><table class="tt rt"><thead><tr><th>계약일<th>층<th>구분<th>보증금 / 월세<th>계약</thead><tbody><tr><td>24.10.10<td>2층<td>월세<td><b>500만 / 60만</b><td>신규</tbody></table></div>
+</section><section class="apanel" data-a="3" hidden>
 <h3>전용 140.88㎡ (43평)</h3>
 <div class="slab">매매</div><div class="stats">
   <div><span>최근 거래</span><b>14억 4,000</b><small>24.07.11 · 3층</small></div>
@@ -111,10 +86,10 @@
 </div>
 <div class="slab">전세·월세</div><div class="stats"><div><span>전세 시세</span><b>7억 1,500</b><small>최근 1년 신규 2건 중위</small></div><div><span>전세가율</span><b>-</b><small>최근 1년 매매 거래가 적어 계산 안 함</small></div><div><span>최근 전세</span><b>6억 9,000</b><small>26.06.05 · 8층</small></div><div><span>최근 월세</span><b>3억 / 350만</b><small>26.11.09 · 6층</small></div></div><div class="jwbar"><div class="jwl"><span>최근 1년 전월세 계약 5건</span><span><b class="jc">전세 80%</b> · <b class="wc">월세 20%</b></span></div><div class="jwb" role="img" aria-label="전세 80%, 월세 20%"><i style="width:80%"></i></div></div>
 
-<h4 class="tblh">매매 거래</h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>24.07.11</td><td class=r>3층</td><td class=r><b class=price>14억 4,000</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
-<h4 class="tblh">전월세 계약 <span class="muted sm">12건 · 최근 1년 5건 · 전세 10건</span></h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th>구분</th><th class=r>보증금 / 월세</th><th class=r>계약</th></tr></thead><tbody><tr><td>26.11.09</td><td class=r>6층</td><td>월세</td><td class=r><b class=price>3억 / 350만</b></td><td class=r>신규</td></tr><tr><td>26.06.05</td><td class=r>8층</td><td>전세</td><td class=r><b class=price>6억 9,000</b></td><td class=r><span class="muted">-</span></td></tr><tr><td>26.06.05</td><td class=r>8층</td><td>전세</td><td class=r><b class=price>6억 9,000</b></td><td class=r>갱신 <span class="muted sm">+5%</span></td></tr><tr><td>26.02.26</td><td class=r>5층</td><td>전세</td><td class=r><b class=price>7억 4,000</b></td><td class=r>신규</td></tr><tr><td>26.01.13</td><td class=r>1층</td><td>전세</td><td class=r><b class=price>7억</b></td><td class=r>갱신 <span class="muted sm">+8%</span></td></tr><tr><td>25.10.30</td><td class=r>2층</td><td>전세</td><td class=r><b class=price>8억 2,000</b></td><td class=r>갱신 <span class="muted sm">+2%</span></td></tr><tr><td>24.05.29</td><td class=r>8층</td><td>전세</td><td class=r><b class=price>6억 6,000</b></td><td class=r>갱신 <span class="muted sm">+2%</span></td></tr><tr><td>23.10.30</td><td class=r>1층</td><td>전세</td><td class=r><b class=price>6억 5,000</b></td><td class=r>갱신 <span class="muted sm">+8%</span></td></tr><tr><td>23.10.20</td><td class=r>2층</td><td>전세</td><td class=r><b class=price>8억</b></td><td class=r>신규</td></tr><tr><td>22.04.30</td><td class=r>8층</td><td>전세</td><td class=r><b class=price>6억 4,400</b></td><td class=r>신규</td></tr></tbody><tbody class="more" hidden><tr><td>22.03.11</td><td class=r>1층</td><td>전세</td><td class=r><b class=price>6억</b></td><td class=r>갱신 <span class="muted sm">+50%</span></td></tr><tr><td>22.03.10</td><td class=r>7층</td><td>월세</td><td class=r><b class=price>4억 5,000 / 42만</b></td><td class=r>갱신</td></tr></tbody><tfoot><tr><td colspan=5><button type="button" class="morebtn">이전 계약 2건 더 보기</button></td></tr></tfoot></table></div>
-</section><section class="apanel" data-a="4">
+<h4 class="tblh">매매 거래</h4><div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>24.07.11<td>3층<td><b>14억 4,000</b><td><span class="muted">-</span></tbody></table></div>
+<h4 class="tblh">전월세 계약 <span class="muted sm">12건 · 최근 1년 5건 · 전세 10건</span></h4><div class="tw"><table class="tt rt"><thead><tr><th>계약일<th>층<th>구분<th>보증금 / 월세<th>계약</thead><tbody><tr><td>26.11.09<td>6층<td>월세<td><b>3억 / 350만</b><td>신규<tr><td>26.06.05<td>8층<td>전세<td><b>6억 9,000</b><td><span class="muted">-</span><tr><td>26.06.05<td>8층<td>전세<td><b>6억 9,000</b><td>갱신 <small>+5%</small><tr><td>26.02.26<td>5층<td>전세<td><b>7억 4,000</b><td>신규<tr><td>26.01.13<td>1층<td>전세<td><b>7억</b><td>갱신 <small>+8%</small><tr><td>25.10.30<td>2층<td>전세<td><b>8억 2,000</b><td>갱신 <small>+2%</small><tr><td>24.05.29<td>8층<td>전세<td><b>6억 6,000</b><td>갱신 <small>+2%</small><tr><td>23.10.30<td>1층<td>전세<td><b>6억 5,000</b><td>갱신 <small>+8%</small><tr><td>23.10.20<td>2층<td>전세<td><b>8억</b><td>신규<tr><td>22.04.30<td>8층<td>전세<td><b>6억 4,400</b><td>신규</tbody><tbody class="more" hidden><tr><td>22.03.11<td>1층<td>전세<td><b>6억</b><td>갱신 <small>+50%</small><tr><td>22.03.10<td>7층<td>월세<td><b>4억 5,000 / 42만</b><td>갱신</tbody><tfoot><tr><td colspan=5><button type="button" class="morebtn">이전 계약 2건 더 보기</button></td></tr></tfoot></table></div>
+</section><section class="apanel" data-a="4" hidden>
 <h3>전용 148.19㎡ (45평)</h3>
 <div class="slab">매매</div><div class="stats">
   <div><span>최근 거래</span><b>15억 8,000</b><small>26.05.22 · 2층</small></div>
@@ -124,10 +99,10 @@
 </div>
 <div class="slab">전세·월세</div><div class="stats"><div><span>전세 시세</span><b>-</b><small>최근 1년 신규 전세 2건 미만</small></div><div><span>전세가율</span><b>-</b><small>전세 시세가 없어 계산 안 함</small></div><div><span>최근 전세</span><b>8억</b><small>26.07.07 · 7층 · 갱신</small></div><div><span>최근 월세</span><b>6억 / 100만</b><small>26.01.29 · 5층</small></div></div><div class="jwbar"><div class="jwl"><span>2021년 이후 전월세 계약 11건</span><span><b class="jc">전세 91%</b> · <b class="wc">월세 9%</b></span></div><div class="jwb" role="img" aria-label="전세 91%, 월세 9%"><i style="width:91%"></i></div></div>
 
-<h4 class="tblh">매매 거래</h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>26.05.22</td><td class=r>2층</td><td class=r><b class=price>15억 8,000</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
-<h4 class="tblh">전월세 계약 <span class="muted sm">11건 · 최근 1년 2건 · 전세 10건</span></h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th>구분</th><th class=r>보증금 / 월세</th><th class=r>계약</th></tr></thead><tbody><tr><td>26.07.07</td><td class=r>7층</td><td>전세</td><td class=r><b class=price>8억</b></td><td class=r>갱신 <span class="muted sm">+18%</span></td></tr><tr><td>26.01.29</td><td class=r>5층</td><td>월세</td><td class=r><b class=price>6억 / 100만</b></td><td class=r>신규</td></tr><tr><td>25.12.13</td><td class=r>3층</td><td>전세</td><td class=r><b class=price>7억 2,920</b></td><td class=r>갱신 <span class="muted sm">+5%</span></td></tr><tr><td>24.04.09</td><td class=r>5층</td><td>전세</td><td class=r><b class=price>7억</b></td><td class=r>갱신 <span class="muted sm">+13%</span></td></tr><tr><td>23.12.29</td><td class=r>3층</td><td>전세</td><td class=r><b class=price>6억 9,450</b></td><td class=r>갱신 <span class="muted sm">+5%</span></td></tr><tr><td>23.07.25</td><td class=r>7층</td><td>전세</td><td class=r><b class=price>6억 8,000</b></td><td class=r>신규</td></tr><tr><td>23.05.27</td><td class=r>2층</td><td>전세</td><td class=r><b class=price>7억</b></td><td class=r>신규</td></tr><tr><td>22.04.12</td><td class=r>5층</td><td>전세</td><td class=r><b class=price>6억 1,950</b></td><td class=r>갱신 <span class="muted sm">+5%</span></td></tr><tr><td>22.03.11</td><td class=r>2층</td><td>전세</td><td class=r><b class=price>6억 4,000</b></td><td class=r>갱신 <span class="muted sm">+5%</span></td></tr><tr><td>21.12.06</td><td class=r>3층</td><td>전세</td><td class=r><b class=price>6억 6,150</b></td><td class=r>갱신 <span class="muted sm">+5%</span></td></tr></tbody><tbody class="more" hidden><tr><td>21.09.03</td><td class=r>7층</td><td>전세</td><td class=r><b class=price>6억 4,000</b></td><td class=r>갱신 <span class="muted sm">+5%</span></td></tr></tbody><tfoot><tr><td colspan=5><button type="button" class="morebtn">이전 계약 1건 더 보기</button></td></tr></tfoot></table></div>
-</section><section class="apanel" data-a="5">
+<h4 class="tblh">매매 거래</h4><div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>26.05.22<td>2층<td><b>15억 8,000</b><td><span class="muted">-</span></tbody></table></div>
+<h4 class="tblh">전월세 계약 <span class="muted sm">11건 · 최근 1년 2건 · 전세 10건</span></h4><div class="tw"><table class="tt rt"><thead><tr><th>계약일<th>층<th>구분<th>보증금 / 월세<th>계약</thead><tbody><tr><td>26.07.07<td>7층<td>전세<td><b>8억</b><td>갱신 <small>+18%</small><tr><td>26.01.29<td>5층<td>월세<td><b>6억 / 100만</b><td>신규<tr><td>25.12.13<td>3층<td>전세<td><b>7억 2,920</b><td>갱신 <small>+5%</small><tr><td>24.04.09<td>5층<td>전세<td><b>7억</b><td>갱신 <small>+13%</small><tr><td>23.12.29<td>3층<td>전세<td><b>6억 9,450</b><td>갱신 <small>+5%</small><tr><td>23.07.25<td>7층<td>전세<td><b>6억 8,000</b><td>신규<tr><td>23.05.27<td>2층<td>전세<td><b>7억</b><td>신규<tr><td>22.04.12<td>5층<td>전세<td><b>6억 1,950</b><td>갱신 <small>+5%</small><tr><td>22.03.11<td>2층<td>전세<td><b>6억 4,000</b><td>갱신 <small>+5%</small><tr><td>21.12.06<td>3층<td>전세<td><b>6억 6,150</b><td>갱신 <small>+5%</small></tbody><tbody class="more" hidden><tr><td>21.09.03<td>7층<td>전세<td><b>6억 4,000</b><td>갱신 <small>+5%</small></tbody><tfoot><tr><td colspan=5><button type="button" class="morebtn">이전 계약 1건 더 보기</button></td></tr></tfoot></table></div>
+</section><section class="apanel" data-a="5" hidden>
 <h3>전용 217.49㎡ (66평)</h3>
 <div class="stats">
   <div><span>최근 거래</span><b>18억 9,000</b><small>24.03.18 · 6층</small></div>
@@ -137,8 +112,8 @@
 </div>
 
 
-<div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>24.03.18</td><td class=r>6층</td><td class=r><b class=price>18억 9,000</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
+<div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>24.03.18<td>6층<td><b>18억 9,000</b><td><span class="muted">-</span></tbody></table></div>
 
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
@@ -146,25 +121,12 @@
 <a href="/methodology/">계산 방법</a></p>
 <h2>원효로4가의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11170-14/">산호</a><span class="muted sm"> 1977년 · 580세대 · 78건</span></li><li><a href="/apt/11170-13/">강변삼성스위트</a><span class="muted sm"> 1999년 · 300세대 · 54건</span></li><li><a href="/apt/11170-15/">풍전</a><span class="muted sm"> 1971년 · 78세대 · 29건</span></li></ul>
 <p><a href="/region/11170/">서울 용산구 실거래 전체 보기 →</a></p>
-<script>
-(function () {
-  const tabs = document.querySelectorAll(".atab"), panels = document.querySelectorAll(".apanel");
-  function show(i) {
-    tabs.forEach((t) => t.classList.toggle("on", t.dataset.a === i));
-    panels.forEach((p) => { p.hidden = p.dataset.a !== i; });
-  }
-  document.querySelectorAll(".morebtn").forEach((b) => b.addEventListener("click", () => {
-    b.closest("table").querySelector("tbody.more").hidden = false; b.closest("tfoot").remove(); }));
-  tabs.forEach((t) => t.addEventListener("click", () => { show(t.dataset.a); history.replaceState(null, "", "#a" + t.dataset.a); }));
-  const h = location.hash.match(/^#a(\d+)$/);
-  show(h && document.querySelector('.atab[data-a="' + h[1] + '"]') ? h[1] : document.querySelector(".atab.on").dataset.a);
-})();
-</script>
+<script src="/js/apt.js?v=dbefca54" defer></script>
 
 </main>
 <footer class="foot"><div class="wrap">
   <p><a href="/about/">소개</a> · <a href="/methodology/">데이터 출처와 계산 방법</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용안내·면책</a> · <a href="/contact/">문의</a></p>
-  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매·전월세 실거래가 공개 자료(공공데이터포털). 데이터 갱신 2026-12-22.<br>
+  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매·전월세 실거래가 공개 자료(공공데이터포털). 데이터 갱신 <span id="upd">매일 아침</span>.<br>
   이 사이트의 정보는 참고용이며 투자 권유가 아닙니다. © 2026 매수리</p>
 </div></footer>
 </body>

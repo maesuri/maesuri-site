@@ -14,9 +14,9 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="매수리" href="/rss.xml">
-<link rel="stylesheet" href="/style.css?v=bf3bb337">
+<link rel="stylesheet" href="/style.css?v=84589c39">
 <meta name="naver-site-verification" content="29e7797ea23b178ee23c0cd890cd1719446251a4"><meta name="robots" content="noindex">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.maesuri.com/"}, {"@type": "ListItem", "position": 2, "name": "지역별 실거래", "item": "https://www.maesuri.com/region/"}, {"@type": "ListItem", "position": 3, "name": "중랑구", "item": "https://www.maesuri.com/region/11260/"}, {"@type": "ListItem", "position": 4, "name": "조호그레이스", "item": "https://www.maesuri.com/apt/11260-159/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ApartmentComplex", "name": "조호그레이스", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "서울", "addressLocality": "중랑구 신내동", "streetAddress": "신내동 492-5"}, "numberOfAccommodationUnits": 12}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://www.maesuri.com/"},{"@type":"ListItem","position":2,"name":"지역별 실거래","item":"https://www.maesuri.com/region/"},{"@type":"ListItem","position":3,"name":"중랑구","item":"https://www.maesuri.com/region/11260/"},{"@type":"ListItem","position":4,"name":"조호그레이스","item":"https://www.maesuri.com/apt/11260-159/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"ApartmentComplex","name":"조호그레이스","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"서울","addressLocality":"중랑구 신내동","streetAddress":"신내동 492-5"},"numberOfAccommodationUnits":12}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -32,36 +32,11 @@
 <div class="apt-intro"><div class="lead"><p>조호그레이스는 서울 중랑구 신내동에 있는 2004년 준공 12세대 아파트입니다.</p><p>2021년 1월 이후 신고된 매매 실거래는 <b>2건</b>이고, 가장 많이 거래된 평형은 전용 61.65㎡(1건)입니다.</p><p>가장 최근 거래는 2026년 1월 3일, 전용 84.13㎡ 3층 <b>3억 4,600</b>입니다.</p></div><p class="muted sm road">도로명 주소: 서울 중랑구 용마산로 561</p>
 <p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EB%9E%91%EA%B5%AC%20%EC%8B%A0%EB%82%B4%EB%8F%99%20492-5" target="_blank" rel="noopener">🗺️ 카카오맵에서 보기</a>
 <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EB%9E%91%EA%B5%AC%20%EC%8B%A0%EB%82%B4%EB%8F%99%20492-5" target="_blank" rel="noopener">🗺️ 네이버지도에서 보기</a></p></div>
-<div id="amap" class="amap" data-lat="37.601087" data-lng="127.100215" data-name="조호그레이스" role="img" aria-label="조호그레이스 위치 지도"></div><script>
-(function () {
-  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
-  const el = document.getElementById("amap");
-  if (!el || !("IntersectionObserver" in window)) return;
-  function draw() {
-    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
-    const map = new kakao.maps.Map(el, {center: p, level: 4});
-    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
-    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
-    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-    new kakao.maps.Marker({map: map, position: p});
-    const tag = document.createElement("div");
-    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
-    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
-  }
-  new IntersectionObserver((ents, obs) => {
-    if (!ents.some((x) => x.isIntersecting)) return;
-    obs.disconnect();
-    const s = document.createElement("script");
-    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
-    s.onload = () => kakao.maps.load(draw);
-    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
-    document.head.appendChild(s);
-  }, {rootMargin: "300px"}).observe(el);
-})();
-</script>
+<div id="amap" class="amap" data-lat="37.601087" data-lng="127.100215" data-name="조호그레이스" role="img" aria-label="조호그레이스 위치 지도"></div>
 </div>
 <h2>평형별 실거래가</h2>
 <div class="atabs"><button type="button" class="atab on" data-a="0">61.65㎡<span>19평 · 1건</span></button><button type="button" class="atab" data-a="1">84.13㎡<span>25평 · 1건</span></button></div>
+<noscript><style>.apanel[hidden]{display:block}</style></noscript>
 <section class="apanel" data-a="0">
 <h3>전용 61.65㎡ (19평)</h3>
 <div class="stats">
@@ -72,10 +47,10 @@
 </div>
 
 
-<div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>22.03.16</td><td class=r>7층</td><td class=r><b class=price>3억 7,000</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
+<div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>22.03.16<td>7층<td><b>3억 7,000</b><td><span class="muted">-</span></tbody></table></div>
 
-</section><section class="apanel" data-a="1">
+</section><section class="apanel" data-a="1" hidden>
 <h3>전용 84.13㎡ (25평)</h3>
 <div class="stats">
   <div><span>최근 거래</span><b>3억 4,600</b><small>26.01.03 · 3층</small></div>
@@ -85,8 +60,8 @@
 </div>
 
 
-<div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>26.01.03</td><td class=r>3층</td><td class=r><b class=price>3억 4,600</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
+<div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>26.01.03<td>3층<td><b>3억 4,600</b><td><span class="muted">-</span></tbody></table></div>
 
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
@@ -94,25 +69,12 @@
 <a href="/methodology/">계산 방법</a></p>
 <h2>신내동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11260-92/">신내6대주</a><span class="muted sm"> 1996년 · 1,609세대 · 376건</span></li><li><a href="/apt/11260-98/">신내9진흥</a><span class="muted sm"> 1996년 · 1,650세대 · 303건</span></li><li><a href="/apt/11260-83/">동성1</a><span class="muted sm"> 1993년 · 1,081세대 · 172건</span></li><li><a href="/apt/11260-91/">성원</a><span class="muted sm"> 1994년 · 876세대 · 158건</span></li><li><a href="/apt/11260-99/">신내11대명</a><span class="muted sm"> 1996년 · 805세대 · 142건</span></li><li><a href="/apt/11260-100/">동성3</a><span class="muted sm"> 1997년 · 831세대 · 140건</span></li><li><a href="/apt/11260-94/">중앙하이츠</a><span class="muted sm"> 1996년 · 800세대 · 133건</span></li><li><a href="/apt/11260-85/">화성.두산아파트</a><span class="muted sm"> 1995년 · 763세대 · 125건</span></li><li><a href="/apt/11260-2893/">신내우디안1단지</a><span class="muted sm"> 2014년 · 1,402세대 · 116건</span></li><li><a href="/apt/11260-2821/">신내 데시앙포레</a><span class="muted sm"> 2013년 · 1,896세대 · 115건</span></li><li><a href="/apt/11260-1971/">건영2차</a><span class="muted sm"> 1996년 · 397세대 · 107건</span></li><li><a href="/apt/11260-95/">진로아파트</a><span class="muted sm"> 1995년 · 841세대 · 94건</span></li></ul>
 <p><a href="/region/11260/">서울 중랑구 실거래 전체 보기 →</a></p>
-<script>
-(function () {
-  const tabs = document.querySelectorAll(".atab"), panels = document.querySelectorAll(".apanel");
-  function show(i) {
-    tabs.forEach((t) => t.classList.toggle("on", t.dataset.a === i));
-    panels.forEach((p) => { p.hidden = p.dataset.a !== i; });
-  }
-  document.querySelectorAll(".morebtn").forEach((b) => b.addEventListener("click", () => {
-    b.closest("table").querySelector("tbody.more").hidden = false; b.closest("tfoot").remove(); }));
-  tabs.forEach((t) => t.addEventListener("click", () => { show(t.dataset.a); history.replaceState(null, "", "#a" + t.dataset.a); }));
-  const h = location.hash.match(/^#a(\d+)$/);
-  show(h && document.querySelector('.atab[data-a="' + h[1] + '"]') ? h[1] : document.querySelector(".atab.on").dataset.a);
-})();
-</script>
+<script src="/js/apt.js?v=dbefca54" defer></script>
 
 </main>
 <footer class="foot"><div class="wrap">
   <p><a href="/about/">소개</a> · <a href="/methodology/">데이터 출처와 계산 방법</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용안내·면책</a> · <a href="/contact/">문의</a></p>
-  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매·전월세 실거래가 공개 자료(공공데이터포털). 데이터 갱신 2026-12-22.<br>
+  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매·전월세 실거래가 공개 자료(공공데이터포털). 데이터 갱신 <span id="upd">매일 아침</span>.<br>
   이 사이트의 정보는 참고용이며 투자 권유가 아닙니다. © 2026 매수리</p>
 </div></footer>
 </body>

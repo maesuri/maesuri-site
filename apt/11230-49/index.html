@@ -14,9 +14,9 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="매수리" href="/rss.xml">
-<link rel="stylesheet" href="/style.css?v=bf3bb337">
+<link rel="stylesheet" href="/style.css?v=84589c39">
 <meta name="naver-site-verification" content="29e7797ea23b178ee23c0cd890cd1719446251a4">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.maesuri.com/"}, {"@type": "ListItem", "position": 2, "name": "지역별 실거래", "item": "https://www.maesuri.com/region/"}, {"@type": "ListItem", "position": 3, "name": "동대문구", "item": "https://www.maesuri.com/region/11230/"}, {"@type": "ListItem", "position": 4, "name": "동성", "item": "https://www.maesuri.com/apt/11230-49/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ApartmentComplex", "name": "동성", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "서울", "addressLocality": "동대문구 휘경동", "streetAddress": "휘경동 308-110"}, "numberOfAccommodationUnits": 19}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://www.maesuri.com/"},{"@type":"ListItem","position":2,"name":"지역별 실거래","item":"https://www.maesuri.com/region/"},{"@type":"ListItem","position":3,"name":"동대문구","item":"https://www.maesuri.com/region/11230/"},{"@type":"ListItem","position":4,"name":"동성","item":"https://www.maesuri.com/apt/11230-49/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"ApartmentComplex","name":"동성","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"서울","addressLocality":"동대문구 휘경동","streetAddress":"휘경동 308-110"},"numberOfAccommodationUnits":19}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -32,36 +32,11 @@
 <div class="apt-intro"><div class="lead"><p>동성은 서울 동대문구 휘경동에 있는 2001년 준공 19세대 아파트입니다.</p><p>2021년 1월 이후 신고된 매매 실거래는 <b>5건</b>이고, 가장 많이 거래된 평형은 전용 25.34㎡(2건)입니다.</p><p>가장 최근 거래는 2022년 12월 21일, 전용 25.34㎡ 6층 <b>3억 2,800</b>입니다.</p></div><p class="muted sm road">도로명 주소: 서울 동대문구 망우로12길 61</p>
 <p class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%ED%9C%98%EA%B2%BD%EB%8F%99%20308-110" target="_blank" rel="noopener">🗺️ 카카오맵에서 보기</a>
 <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%ED%9C%98%EA%B2%BD%EB%8F%99%20308-110" target="_blank" rel="noopener">🗺️ 네이버지도에서 보기</a></p></div>
-<div id="amap" class="amap" data-lat="37.587124" data-lng="127.057405" data-name="동성" role="img" aria-label="동성 위치 지도"></div><script>
-(function () {
-  // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
-  const el = document.getElementById("amap");
-  if (!el || !("IntersectionObserver" in window)) return;
-  function draw() {
-    const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
-    const map = new kakao.maps.Map(el, {center: p, level: 4});
-    map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
-    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
-    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-    new kakao.maps.Marker({map: map, position: p});
-    const tag = document.createElement("div");
-    tag.className = "amap-tag"; tag.textContent = el.dataset.name;
-    new kakao.maps.CustomOverlay({map: map, position: p, content: tag, yAnchor: 2.6});
-  }
-  new IntersectionObserver((ents, obs) => {
-    if (!ents.some((x) => x.isIntersecting)) return;
-    obs.disconnect();
-    const s = document.createElement("script");
-    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=4b72f88464c8106efa1fba52716f2858";
-    s.onload = () => kakao.maps.load(draw);
-    s.onerror = () => { el.innerHTML = '<p class="muted sm">지도를 불러오지 못했습니다. 위의 지도 링크를 이용해 주세요.</p>'; };
-    document.head.appendChild(s);
-  }, {rootMargin: "300px"}).observe(el);
-})();
-</script>
+<div id="amap" class="amap" data-lat="37.587124" data-lng="127.057405" data-name="동성" role="img" aria-label="동성 위치 지도"></div>
 </div>
 <h2>평형별 실거래가</h2>
 <div class="atabs"><button type="button" class="atab on" data-a="0">25.34㎡<span>8평 · 2건</span></button><button type="button" class="atab" data-a="1">54.04㎡<span>16평 · 1건</span></button><button type="button" class="atab" data-a="2">68.24㎡<span>21평 · 1건</span></button><button type="button" class="atab" data-a="3">79.39㎡<span>24평 · 1건</span></button></div>
+<svg class="defs" width="0" height="0" aria-hidden="true"><style>.pt{marker:url(#d)}.pt.dj{marker:url(#j)}</style><marker id="d" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"><circle class="dt" cx="5" cy="5" r="4"/></marker><marker id="j" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"><circle class="dt dj" cx="5" cy="5" r="4"/></marker></svg><noscript><style>.apanel[hidden]{display:block}</style></noscript>
 <section class="apanel" data-a="0">
 <h3>전용 25.34㎡ (8평)</h3>
 <div class="slab">매매</div><div class="stats">
@@ -71,11 +46,11 @@
   <div><span>거래 건수</span><b>2건</b><small>최근 1년 0건 · 직거래 1건</small></div>
 </div>
 <div class="slab">전세·월세</div><div class="stats"><div><span>전세 시세</span><b>-</b><small>최근 1년 신규 전세 2건 미만</small></div><div><span>전세가율</span><b>-</b><small>전세 시세가 없어 계산 안 함</small></div><div><span>최근 전세</span><b>1억 500</b><small>22.11.25 · 6층</small></div><div><span>최근 월세</span><b>8,300만 / 10만</b><small>25.02.06 · 6층</small></div></div>
-<div class="chartbox"><svg class="chart pc hm" viewBox="0 0 720 240" role="img" aria-label="실거래가 추이"><line x1="50" x2="710" y1="198.1" y2="198.1" class="grid"/><text x="44" y="202.1" class="ax" text-anchor="end">1억</text><line x1="50" x2="710" y1="125.1" y2="125.1" class="grid"/><text x="44" y="129.1" class="ax" text-anchor="end">2억</text><line x1="50" x2="710" y1="52.0" y2="52.0" class="grid"/><text x="44" y="56.0" class="ax" text-anchor="end">3억</text><line x1="50.0" x2="50.0" y1="12" y2="214" class="grid"/><text x="53.0" y="232" class="ax">2021</text><line x1="160.5" x2="160.5" y1="12" y2="214" class="grid"/><text x="163.5" y="232" class="ax">2022</text><line x1="270.9" x2="270.9" y1="12" y2="214" class="grid"/><text x="273.9" y="232" class="ax">2023</text><line x1="381.4" x2="381.4" y1="12" y2="214" class="grid"/><text x="384.4" y="232" class="ax">2024</text><line x1="492.1" x2="492.1" y1="12" y2="214" class="grid"/><text x="495.1" y="232" class="ax">2025</text><line x1="602.6" x2="602.6" y1="12" y2="214" class="grid"/><text x="605.6" y="232" class="ax">2026</text><circle cx="260.6" cy="104.6" r="4" class="pt"><title>22.11.28 · 6층 · 2억 2,800</title></circle><circle cx="267.6" cy="31.5" r="4" class="pt dj"><title>22.12.21 · 6층 · 3억 2,800 (직거래)</title></circle></svg><svg class="chart pc mo" viewBox="0 0 360 240" role="img" aria-label="실거래가 추이"><line x1="42" x2="350" y1="198.1" y2="198.1" class="grid"/><text x="36" y="202.1" class="ax" text-anchor="end">1억</text><line x1="42" x2="350" y1="125.1" y2="125.1" class="grid"/><text x="36" y="129.1" class="ax" text-anchor="end">2억</text><line x1="42" x2="350" y1="52.0" y2="52.0" class="grid"/><text x="36" y="56.0" class="ax" text-anchor="end">3억</text><line x1="42.0" x2="42.0" y1="12" y2="214" class="grid"/><text x="45.0" y="232" class="ax">2021</text><line x1="93.5" x2="93.5" y1="12" y2="214" class="grid"/><text x="96.5" y="232" class="ax">2022</text><line x1="145.1" x2="145.1" y1="12" y2="214" class="grid"/><text x="148.1" y="232" class="ax">2023</text><line x1="196.6" x2="196.6" y1="12" y2="214" class="grid"/><text x="199.6" y="232" class="ax">2024</text><line x1="248.3" x2="248.3" y1="12" y2="214" class="grid"/><text x="251.3" y="232" class="ax">2025</text><line x1="299.9" x2="299.9" y1="12" y2="214" class="grid"/><text x="302.9" y="232" class="ax">2026</text><circle cx="140.3" cy="104.6" r="3.5" class="pt"></circle><circle cx="143.5" cy="31.5" r="3.5" class="pt dj"></circle></svg><p class="muted sm"><span class="dot"></span> 중개거래 <span class="dot dj"></span> 직거래 <span class="ln"></span> 매매 월별 중위가 · 점에 마우스를 올리면 날짜·층·가격이 보입니다.</p></div>
-<h4 class="tblh">매매 거래</h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>22.12.21</td><td class=r>6층</td><td class=r><b class=price>3억 2,800</b> <span class=tag>직거래</span></td><td class=r><span class="chg up">▲ 43.86%</span></td></tr><tr><td>22.11.28</td><td class=r>6층</td><td class=r><b class=price>2억 2,800</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
-<h4 class="tblh">전월세 계약 <span class="muted sm">2건 · 최근 1년 0건 · 전세 1건</span></h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th>구분</th><th class=r>보증금 / 월세</th><th class=r>계약</th></tr></thead><tbody><tr><td>25.02.06</td><td class=r>6층</td><td>월세</td><td class=r><b class=price>8,300만 / 10만</b></td><td class=r>신규</td></tr><tr><td>22.11.25</td><td class=r>6층</td><td>전세</td><td class=r><b class=price>1억 500</b></td><td class=r>신규</td></tr></tbody></table></div>
-</section><section class="apanel" data-a="1">
+<div class="chartbox"><svg class="chart pc hm" viewBox="0 0 720 240" role="img" aria-label="실거래가 추이" data-s="2021-01-01,2190"><path class="grid" d="M50 198.1H710M50 125.1H710M50 52H710M50 12V214M160 12V214M270 12V214M380 12V214M490.3 12V214M600.3 12V214"/><g class="ax ay"><text x=44 y=202.1>1억</text><text x=44 y=129.1>2억</text><text x=44 y=56>3억</text></g><g class="ax"><text x=53 y=232>2021</text><text x=163 y=232>2022</text><text x=273 y=232>2023</text><text x=383 y=232>2024</text><text x=493.3 y=232>2025</text><text x=603.3 y=232>2026</text></g><polyline class="pt" points="259.8,104.6 259.8,104.6" data-v="6,22800"/><polyline class="pt dj" points="266.7,31.5 266.7,31.5" data-v="6,32800"/></svg><svg class="chart pc mo" viewBox="0 0 360 240" role="img" aria-label="실거래가 추이"><path class="grid" d="M42 198.1H350M42 125.1H350M42 52H350M42 12V214M93.3 12V214M144.7 12V214M196 12V214M247.5 12V214M298.8 12V214"/><g class="ax ay"><text x=36 y=202.1>1억</text><text x=36 y=129.1>2억</text><text x=36 y=56>3억</text></g><g class="ax"><text x=45 y=232>2021</text><text x=96.3 y=232>2022</text><text x=147.7 y=232>2023</text><text x=199 y=232>2024</text><text x=250.5 y=232>2025</text><text x=301.8 y=232>2026</text></g><polyline class="pt" points="139.9,104.6 139.9,104.6"/><polyline class="pt dj" points="143.1,31.5 143.1,31.5"/></svg><p class="muted sm"><span class="dot"></span> 중개거래 <span class="dot dj"></span> 직거래 <span class="ln"></span> 매매 월별 중위가 · 점에 마우스를 올리면 날짜·층·가격이 보입니다.</p></div>
+<h4 class="tblh">매매 거래</h4><div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>22.12.21<td>6층<td><b>3억 2,800</b> <s>직거래</s><td><i class=u>▲ 43.86%</i><tr><td>22.11.28<td>6층<td><b>2억 2,800</b><td><span class="muted">-</span></tbody></table></div>
+<h4 class="tblh">전월세 계약 <span class="muted sm">2건 · 최근 1년 0건 · 전세 1건</span></h4><div class="tw"><table class="tt rt"><thead><tr><th>계약일<th>층<th>구분<th>보증금 / 월세<th>계약</thead><tbody><tr><td>25.02.06<td>6층<td>월세<td><b>8,300만 / 10만</b><td>신규<tr><td>22.11.25<td>6층<td>전세<td><b>1억 500</b><td>신규</tbody></table></div>
+</section><section class="apanel" data-a="1" hidden>
 <h3>전용 54.04㎡ (16평)</h3>
 <div class="slab">매매</div><div class="stats">
   <div><span>최근 거래</span><b>3억</b><small>21.07.03 · 6층</small></div>
@@ -85,10 +60,10 @@
 </div>
 <div class="slab">전세·월세</div><div class="stats"><div><span>전세 시세</span><b>-</b><small>최근 1년 신규 전세 2건 미만</small></div><div><span>전세가율</span><b>-</b><small>전세 시세가 없어 계산 안 함</small></div><div><span>최근 전세</span><b>1억 8,000</b><small>23.06.01 · 6층</small></div><div><span>최근 월세</span><b>1억 3,000 / 50만</b><small>26.12.12 · 6층</small></div></div><div class="jwbar"><div class="jwl"><span>2021년 이후 전월세 계약 7건</span><span><b class="jc">전세 57%</b> · <b class="wc">월세 43%</b></span></div><div class="jwb" role="img" aria-label="전세 57%, 월세 43%"><i style="width:57%"></i></div></div>
 
-<h4 class="tblh">매매 거래</h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>21.07.03</td><td class=r>6층</td><td class=r><b class=price>3억</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
-<h4 class="tblh">전월세 계약 <span class="muted sm">7건 · 최근 1년 1건 · 전세 4건</span></h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th>구분</th><th class=r>보증금 / 월세</th><th class=r>계약</th></tr></thead><tbody><tr><td>26.12.12</td><td class=r>6층</td><td>월세</td><td class=r><b class=price>1억 3,000 / 50만</b></td><td class=r>신규</td></tr><tr><td>25.10.29</td><td class=r>5층</td><td>월세</td><td class=r><b class=price>1억 8,000 / 25만</b></td><td class=r>신규</td></tr><tr><td>25.10.29</td><td class=r>5층</td><td>월세</td><td class=r><b class=price>1억 8,000 / 25만</b></td><td class=r>신규</td></tr><tr><td>23.06.01</td><td class=r>6층</td><td>전세</td><td class=r><b class=price>1억 8,000</b></td><td class=r><span class="muted">-</span></td></tr><tr><td>23.06.01</td><td class=r>6층</td><td>전세</td><td class=r><b class=price>1억 8,000</b></td><td class=r>신규</td></tr><tr><td>23.03.25</td><td class=r>6층</td><td>전세</td><td class=r><b class=price>2억</b></td><td class=r>신규</td></tr><tr><td>22.12.11</td><td class=r>5층</td><td>전세</td><td class=r><b class=price>2억 2,000</b></td><td class=r>신규</td></tr></tbody></table></div>
-</section><section class="apanel" data-a="2">
+<h4 class="tblh">매매 거래</h4><div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>21.07.03<td>6층<td><b>3억</b><td><span class="muted">-</span></tbody></table></div>
+<h4 class="tblh">전월세 계약 <span class="muted sm">7건 · 최근 1년 1건 · 전세 4건</span></h4><div class="tw"><table class="tt rt"><thead><tr><th>계약일<th>층<th>구분<th>보증금 / 월세<th>계약</thead><tbody><tr><td>26.12.12<td>6층<td>월세<td><b>1억 3,000 / 50만</b><td>신규<tr><td>25.10.29<td>5층<td>월세<td><b>1억 8,000 / 25만</b><td>신규<tr><td>25.10.29<td>5층<td>월세<td><b>1억 8,000 / 25만</b><td>신규<tr><td>23.06.01<td>6층<td>전세<td><b>1억 8,000</b><td><span class="muted">-</span><tr><td>23.06.01<td>6층<td>전세<td><b>1억 8,000</b><td>신규<tr><td>23.03.25<td>6층<td>전세<td><b>2억</b><td>신규<tr><td>22.12.11<td>5층<td>전세<td><b>2억 2,000</b><td>신규</tbody></table></div>
+</section><section class="apanel" data-a="2" hidden>
 <h3>전용 68.24㎡ (21평)</h3>
 <div class="slab">매매</div><div class="stats">
   <div><span>최근 거래</span><b>3억 1,000</b><small>21.02.02 · 3층</small></div>
@@ -98,10 +73,10 @@
 </div>
 <div class="slab">전세·월세</div><div class="stats"><div><span>전세 시세</span><b>-</b><small>최근 1년 신규 전세 2건 미만</small></div><div><span>전세가율</span><b>-</b><small>전세 시세가 없어 계산 안 함</small></div><div><span>최근 전세</span><b>2억 9,000</b><small>25.06.12 · 3층</small></div><div><span>최근 월세</span><b>2억 6,000 / 35만</b><small>26.04.11 · 4층 · 갱신</small></div></div><div class="jwbar"><div class="jwl"><span>2021년 이후 전월세 계약 9건</span><span><b class="jc">전세 22%</b> · <b class="wc">월세 78%</b></span></div><div class="jwb" role="img" aria-label="전세 22%, 월세 78%"><i style="width:22%"></i></div></div>
 
-<h4 class="tblh">매매 거래</h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>21.02.02</td><td class=r>3층</td><td class=r><b class=price>3억 1,000</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
-<h4 class="tblh">전월세 계약 <span class="muted sm">9건 · 최근 1년 1건 · 전세 2건</span></h4><div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th>구분</th><th class=r>보증금 / 월세</th><th class=r>계약</th></tr></thead><tbody><tr><td>26.04.11</td><td class=r>4층</td><td>월세</td><td class=r><b class=price>2억 6,000 / 35만</b></td><td class=r>갱신</td></tr><tr><td>25.06.12</td><td class=r>3층</td><td>전세</td><td class=r><b class=price>2억 9,000</b></td><td class=r>신규</td></tr><tr><td>25.04.28</td><td class=r>3층</td><td>월세</td><td class=r><b class=price>1억 9,000 / 45만</b></td><td class=r>갱신</td></tr><tr><td>24.04.14</td><td class=r>4층</td><td>월세</td><td class=r><b class=price>2억 6,000 / 25만</b></td><td class=r>갱신</td></tr><tr><td>23.03.28</td><td class=r>2층</td><td>월세</td><td class=r><b class=price>1억 / 30만</b></td><td class=r>신규</td></tr><tr><td>23.03.28</td><td class=r>2층</td><td>월세</td><td class=r><b class=price>1억 / 30만</b></td><td class=r>신규</td></tr><tr><td>23.02.21</td><td class=r>3층</td><td>월세</td><td class=r><b class=price>1억 8,000 / 43만</b></td><td class=r>신규</td></tr><tr><td>22.03.17</td><td class=r>4층</td><td>월세</td><td class=r><b class=price>2억 6,000 / 20만</b></td><td class=r>신규</td></tr><tr><td>21.04.23</td><td class=r>3층</td><td>전세</td><td class=r><b class=price>2억 7,000</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
-</section><section class="apanel" data-a="3">
+<h4 class="tblh">매매 거래</h4><div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>21.02.02<td>3층<td><b>3억 1,000</b><td><span class="muted">-</span></tbody></table></div>
+<h4 class="tblh">전월세 계약 <span class="muted sm">9건 · 최근 1년 1건 · 전세 2건</span></h4><div class="tw"><table class="tt rt"><thead><tr><th>계약일<th>층<th>구분<th>보증금 / 월세<th>계약</thead><tbody><tr><td>26.04.11<td>4층<td>월세<td><b>2억 6,000 / 35만</b><td>갱신<tr><td>25.06.12<td>3층<td>전세<td><b>2억 9,000</b><td>신규<tr><td>25.04.28<td>3층<td>월세<td><b>1억 9,000 / 45만</b><td>갱신<tr><td>24.04.14<td>4층<td>월세<td><b>2억 6,000 / 25만</b><td>갱신<tr><td>23.03.28<td>2층<td>월세<td><b>1억 / 30만</b><td>신규<tr><td>23.03.28<td>2층<td>월세<td><b>1억 / 30만</b><td>신규<tr><td>23.02.21<td>3층<td>월세<td><b>1억 8,000 / 43만</b><td>신규<tr><td>22.03.17<td>4층<td>월세<td><b>2억 6,000 / 20만</b><td>신규<tr><td>21.04.23<td>3층<td>전세<td><b>2억 7,000</b><td><span class="muted">-</span></tbody></table></div>
+</section><section class="apanel" data-a="3" hidden>
 <h3>전용 79.39㎡ (24평)</h3>
 <div class="stats">
   <div><span>최근 거래</span><b>6억</b><small>21.10.14 · 6층</small></div>
@@ -111,8 +86,8 @@
 </div>
 
 
-<div class="tw"><table><thead><tr><th>계약일</th><th class=r>층</th><th class=r>거래가</th><th class=r>직전 대비</th></tr></thead>
-<tbody><tr><td>21.10.14</td><td class=r>6층</td><td class=r><b class=price>6억</b></td><td class=r><span class="muted">-</span></td></tr></tbody></table></div>
+<div class="tw"><table class="tt"><thead><tr><th>계약일<th>층<th>거래가<th>직전 대비</thead>
+<tbody><tr><td>21.10.14<td>6층<td><b>6억</b><td><span class="muted">-</span></tbody></table></div>
 
 </section>
 <p class="muted sm">같은 평형은 전용면적을 반올림해 묶었습니다. 직전 대비는 같은 평형의 바로 앞 거래와 비교한 값이며, 층·동 차이로도 크게 달라질 수 있습니다.
@@ -120,25 +95,12 @@
 <a href="/methodology/">계산 방법</a></p>
 <h2>휘경동의 다른 단지</h2><ul class="list sibs"><li><a href="/apt/11230-4330/">에드가휘경</a><span class="muted sm"> 2025년 · 349세대 · 313건</span></li><li><a href="/apt/11230-64/">휘경리오포레아파트(2단지)</a><span class="muted sm"> 2001년 · 2,042세대 · 213건</span></li><li><a href="/apt/11230-2908/">휘경SK뷰</a><span class="muted sm"> 2019년 · 900세대 · 173건</span></li><li><a href="/apt/11230-53/">휘경리오포레아파트(1단지)</a><span class="muted sm"> 2001년 · 2,042세대 · 170건</span></li><li><a href="/apt/11230-2072/">동일스위트리버</a><span class="muted sm"> 2007년 · 460세대 · 72건</span></li><li><a href="/apt/11230-52/">휘경미소지움</a><span class="muted sm"> 1999년 · 355세대 · 65건</span></li><li><a href="/apt/11230-2975/">휘경해모로프레스티지</a><span class="muted sm"> 2021년 · 299세대 · 65건</span></li><li><a href="/apt/11230-58/">휘경베스트빌현대</a><span class="muted sm"> 2000년 · 393세대 · 60건</span></li><li><a href="/apt/11230-2283/">브라운스톤휘경</a><span class="muted sm"> 2013년 · 451세대 · 51건</span></li><li><a href="/apt/11230-50/">롯데</a><span class="muted sm"> 2000년 · 265세대 · 42건</span></li><li><a href="/apt/11230-2232/">휘경센트레빌</a><span class="muted sm"> 2011년 · 297세대 · 41건</span></li><li><a href="/apt/11230-57/">동양1차</a><span class="muted sm"> 2000년 · 286세대 · 36건</span></li></ul>
 <p><a href="/region/11230/">서울 동대문구 실거래 전체 보기 →</a></p>
-<script>
-(function () {
-  const tabs = document.querySelectorAll(".atab"), panels = document.querySelectorAll(".apanel");
-  function show(i) {
-    tabs.forEach((t) => t.classList.toggle("on", t.dataset.a === i));
-    panels.forEach((p) => { p.hidden = p.dataset.a !== i; });
-  }
-  document.querySelectorAll(".morebtn").forEach((b) => b.addEventListener("click", () => {
-    b.closest("table").querySelector("tbody.more").hidden = false; b.closest("tfoot").remove(); }));
-  tabs.forEach((t) => t.addEventListener("click", () => { show(t.dataset.a); history.replaceState(null, "", "#a" + t.dataset.a); }));
-  const h = location.hash.match(/^#a(\d+)$/);
-  show(h && document.querySelector('.atab[data-a="' + h[1] + '"]') ? h[1] : document.querySelector(".atab.on").dataset.a);
-})();
-</script>
+<script src="/js/apt.js?v=dbefca54" defer></script>
 
 </main>
 <footer class="foot"><div class="wrap">
   <p><a href="/about/">소개</a> · <a href="/methodology/">데이터 출처와 계산 방법</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용안내·면책</a> · <a href="/contact/">문의</a></p>
-  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매·전월세 실거래가 공개 자료(공공데이터포털). 데이터 갱신 2026-12-22.<br>
+  <p class="muted">실거래 자료 출처: 국토교통부 아파트 매매·전월세 실거래가 공개 자료(공공데이터포털). 데이터 갱신 <span id="upd">매일 아침</span>.<br>
   이 사이트의 정보는 참고용이며 투자 권유가 아닙니다. © 2026 매수리</p>
 </div></footer>
 </body>
