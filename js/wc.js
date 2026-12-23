@@ -91,12 +91,13 @@
     return '<button type="button" class="wc-card" data-id="' + esc(id) + '">' +
       '<span class="wc-name">' + esc(a.n) + "</span>" +
       '<span class="wc-loc">' + esc(a.r) + " · " + esc(a.u) + "</span>" +
+      (a.py ? '<span class="wc-size">' + a.py + "평<small>전용 " + Math.round(a.a) + "㎡</small></span>" : "") +
       '<span class="wc-price">' + won(a.p) + "</span>" +
       '<span class="wc-sub">최근 1년 중위가 · ' + a.c + "건</span>" +
       spark(a.t, lo, hi) +
-      (chg == null ? "" : '<span class="wc-chg ' + (chg >= 0 ? "up" : "down") + '">' + D.y0 + "년 대비 " + (chg >= 0 ? "▲ " : "▼ ") + Math.abs(chg).toFixed(1) + "%</span>") +
+      (chg == null ? (a.py ? '<span class="wc-chg muted">새 아파트라 과거 가격이 없어요</span>' : "") : '<span class="wc-chg ' + (chg >= 0 ? "up" : "down") + '">' + D.y0 + "년 대비 " + (chg >= 0 ? "▲ " : "▼ ") + Math.abs(chg).toFixed(1) + "%</span>") +
       (meta ? '<span class="wc-meta">' + esc(meta) + "</span>" : "") +
-      '<span class="wc-meta wc-area">전용 ' + a.a + "㎡</span></button>";
+      (a.py ? "" : '<span class="wc-meta wc-area">전용 ' + a.a + "㎡</span>") + "</button>";
   }
 
   // ---------------------------------------------------------------- 진행
@@ -106,6 +107,12 @@
     game.hidden = false;
     show();
     game.scrollIntoView({ block: "start" });
+  }
+  // 직접 고른 주제는 대결마다 질문이 다르다. 16강은 정해 둔 질문(q), 그다음부터는 두 단지의 문구(k)를 이어 붙인다.
+  function question(A, B) {
+    if (S.t.q && S.size === 16) return S.t.q[S.i].split("|").map(esc).join("<br>");
+    if (S.t.q && A.k && B.k) return esc(A.k) + ",<br>" + esc(B.k) + "?";
+    return "어느 아파트를 고르시겠어요?";
   }
   function show() {
     var m = S.matches[S.i], A = D.apts[m[0]], B = D.apts[m[1]];
@@ -117,7 +124,7 @@
       "<b>" + esc(S.t.label) + " · " + S.t.c + "억 안팎</b>" +
       '<span class="wc-round">' + ROUND[S.size] + (S.size > 2 ? " " + (S.i + 1) + "/" + S.matches.length : "") + "</span></div>" +
       '<div class="wc-bar"><i style="width:' + (done / 15 * 100).toFixed(1) + '%"></i></div>' +
-      '<p class="wc-q">어느 아파트를 고르시겠어요?</p>' +
+      '<p class="wc-q">' + question(A, B) + "</p>" +
       '<div class="wc-vs">' + col(m[0], lo, hi) + '<span class="wc-x">VS</span>' + col(m[1], lo, hi) + "</div>" +
       '<p class="muted sm wc-help">그래프는 ' + D.y0 + "년부터 해마다의 중위 거래가입니다. 두 카드는 같은 눈금으로 그렸습니다.</p>";
     game.querySelectorAll(".wc-card").forEach(function (b) {
@@ -150,7 +157,7 @@
     game.innerHTML =
       '<div class="wc-head"><a href="#" class="wc-back">← 주제 목록</a><b>' + esc(S.t.label) + " · " + S.t.c + '억 안팎</b><span class="wc-round">결과</span></div>' +
       '<div class="wc-champ"><span class="wc-trophy">🏆</span><span class="muted">나의 우승 아파트</span>' +
-      "<b>" + esc(a.n) + "</b><span>" + esc(a.r) + " · " + esc(a.u) + " · " + a.a + "㎡ · " + won(a.p) + "</span>" +
+      "<b>" + esc(a.n) + "</b><span>" + esc(a.r) + " · " + esc(a.u) + " · " + (a.py ? a.py + "평" : a.a + "㎡") + " · " + won(a.p) + "</span>" +
       '<p id="wc-stat" class="wc-stat">다른 참가자들의 선택을 불러오는 중…</p>' +
       '<div class="wc-btns"><button type="button" class="btn" id="wc-again">다시 하기</button>' +
       '<a class="btn ghost" href="#">다른 주제</a><button type="button" class="btn ghost" id="wc-share">공유하기</button></div>' +
@@ -177,6 +184,8 @@
     if (!el) return;
     if (!st) {
       el.textContent = "아직 다른 참가자 집계를 불러올 수 없습니다. 잠시 후 다시 해 보세요.";
+    } else if (!st.plays) {  // 새 주제를 올린 직후 집계 서버가 아직 새 대진표를 읽지 못한 동안
+      el.textContent = "아직 참가자 집계가 없습니다. 잠시 후 다시 해 보세요.";
     } else {
       var m = (st.champs && st.champs[w]) || 0;
       el.innerHTML = "참가자 <b>" + st.plays.toLocaleString() + "명</b> 중 <b>" + m.toLocaleString() + "명(" + pctTxt(m, st.plays) + ")</b>이 이 아파트를 우승으로 골랐어요.";
