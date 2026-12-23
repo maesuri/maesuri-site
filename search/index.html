@@ -31,7 +31,7 @@
 <p>예산을 넣으면 최근 6개월 동안 그 금액 안팎(기본 ±1억)에 실제로 거래된 아파트를 단지·평형별로 보여줍니다.</p>
 <p>구·동·단지명으로도 찾을 수 있습니다. 금액과 함께 넣으면 그 지역에서 예산에 맞는 곳만 보여줍니다.</p>
 <p>기본으로 <b>200세대 이상</b> 단지만 보여줍니다. 세대수 칸에 원하는 숫자를 넣어 바꿀 수 있고, 비우면 전체가 나옵니다.</p>
-<p class="muted sm">※ 단지·평형마다 가장 최근 중개거래 1건이 기준입니다. 금액을 넣으면 가까운 순, 지역만 넣으면 최근 거래순으로 정렬합니다.<br>
+<p class="muted sm">※ 단지·평형마다 가장 최근 중개거래 1건이 기준입니다. 금액을 넣으면 가까운 순, 안 넣으면 최근 거래순으로 정렬합니다.<br>
 세대수를 확인할 수 없는 일부 단지(주상복합 등)는 세대수 칸을 비웠을 때만 보입니다.<br>
 평수는 흔히 부르는 공급면적 기준으로 어림한 값입니다.</p>
 </div>
@@ -40,9 +40,11 @@
   <label class="wide">단지명·지역·동 <span class="ac"><input id="s_q" class="kw" data-ac type="search" autocomplete="off" placeholder="예: 은마, 마포구, 상계동"><span class="ac-list" role="listbox" hidden></span></span></label>
   <label>범위 <select id="s_range"><option value="0.5">± 5천만</option><option value="1" selected>± 1억</option><option value="2">± 2억</option></select></label>
   <label>지역 <select id="s_region"><option value="">전체</option></select></label>
-  <label>전용면적 <select id="s_area"><option value="">전체</option><option value="0-50">~50㎡ (~21평)</option>
+  <label>전용면적 <select id="s_area"><option value="">전체</option>
+<optgroup label="많이 찾는 크기"><option value="58-61">59타입 (24평)</option><option value="83-86">84타입 (32평)</option></optgroup>
+<optgroup label="범위로 찾기"><option value="0-50">~50㎡ (~21평)</option>
 <option value="50-66">50~66㎡ (21~26평)</option><option value="66-86">66~86㎡ (26~32평)</option>
-<option value="86-120">86~120㎡ (33~45평)</option><option value="120-999">120㎡~ (45평~)</option></select></label>
+<option value="86-120">86~120㎡ (33~45평)</option><option value="120-999">120㎡~ (45평~)</option></optgroup></select></label>
   <label>세대수 <span class="hhin"><input id="s_hh" type="number" min="0" step="50" value="200" inputmode="numeric" placeholder="전체"><span>세대 이상</span></span></label>
   <button class="btn" type="submit">찾기</button>
 </form>
@@ -78,7 +80,7 @@
     const p = parseFloat($("s_price").value);
     const kw = $("s_q").value.trim();
     const toks = kw.split(/\s+/).filter(Boolean);
-    if (!p && !toks.length) { $("s_result").innerHTML = '<p class="muted s-empty">금액(억) 또는 지역·동·단지명을 입력하세요.<br>예: 15, 마포구, 상계동</p>'; $("s_count").textContent = ""; return; }
+    if (!p && !toks.length && !$("s_region").value && !$("s_area").value) { $("s_result").innerHTML = '<p class="muted s-empty">금액이나 지역·단지명을 넣거나, 전용면적을 골라 보세요.<br>예: 15, 마포구, 84타입</p>'; $("s_count").textContent = ""; return; }
     const range = parseFloat($("s_range").value), lo = p ? (p - range) * 10000 : 0, hi = p ? (p + range) * 10000 : 1e12;
     const reg = $("s_region").value, area = $("s_area").value;
     let [amin, amax] = area ? area.split("-").map(Number) : [0, 1e9];
@@ -95,6 +97,7 @@
     const lbl = [];
     if (p) lbl.push(`<b>${(p - range).toFixed(1).replace(/\.0$/, "")}억 ~ ${(p + range).toFixed(1).replace(/\.0$/, "")}억</b>`);
     if (toks.length) lbl.push(`<b>"${esc(kw)}"</b>`);
+    if (area) lbl.push(`<b>${esc($("s_area").selectedOptions[0].text)}</b>`);
     if (hh) lbl.push(`<b>${hh.toLocaleString()}세대 이상</b>`);
     const hit = Object.entries(data.regions).find(([c, n]) => toks.length === 1 && (rname(c) === kw || n === kw));
     $("s_count").innerHTML = lbl.join(" · ") + ` 최근 실거래 단지·평형 <b>${rows.length.toLocaleString()}</b>곳` +
