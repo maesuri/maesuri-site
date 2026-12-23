@@ -51,7 +51,7 @@
 <p>기본으로 <b>200세대 이상</b> 단지만 보여줍니다. 세대수 칸에 원하는 숫자를 넣어 바꿀 수 있고, 비우면 전체가 나옵니다.</p>
 <p class="muted sm">※ 단지·평형마다 가장 최근 중개거래 1건이 기준입니다. 금액을 넣으면 가까운 순, 안 넣으면 최근 거래순으로 정렬합니다.<br>
 세대수를 확인할 수 없는 일부 단지(주상복합 등)는 세대수 칸을 비웠을 때만 보입니다.<br>
-평수는 흔히 부르는 공급면적 기준으로 어림한 값입니다.</p>
+평수는 흔히 부르는 공급면적 기준으로 어림한 값입니다. 1990년 이전 아파트는 건축물대장으로 확인한 평수를 적습니다(확인하지 못한 곳은 어림값).</p>
 </div>
 <p class="muted sm">서울·경기 35개 시군구, 단지·평형 10,554곳 · 직거래 제외 · 매일 갱신</p>
 <p class="muted sm">최근 거래가는 층·향에 따라 같은 단지 안에서도 차이가 큽니다. <a href="/guide/floor-direction-price/">층·향에 따른 가격 차이 →</a></p>
@@ -111,7 +111,7 @@
     if (!rows.length) { $("s_result").innerHTML = '<p class="muted">조건에 맞는 거래가 없습니다. 범위를 넓히거나 검색어를 줄여 보세요.</p>'; return; }
     $("s_result").innerHTML = '<div class="tw"><table><thead><tr><th>단지 · 지역</th><th class=r>전용</th><th class=r>최근 거래</th><th class="r hm">6개월 거래</th></tr></thead><tbody>' +
       rows.slice(0, 300).map((r) => `<tr><td class=apt><b>${r[10] ? `<a href="/apt/${esc(r[10])}/">${esc(r[1])}</a>` : esc(r[1])}</b><div class="muted sm"><a href="/region/${r[0]}/">${esc(rname(r[0]))}</a> · ${esc(r[2])}${meta(r)}</div></td>
-        <td class=r>${r[3]}㎡<div class="muted sm">${pyeong(r[3])}평</div></td>
+        <td class=r>${r[3]}㎡<div class="muted sm">${r[11] || pyeong(r[3])}평</div></td>
         <td class=r><b class=price>${won(r[5])}</b><div class="muted sm">${r[6].slice(2).replace(/-/g, ".")} · ${r[4] ?? "-"}층</div></td><td class="r hm">${r[8]}건</td></tr>`).join("") +
       "</tbody></table></div>";
   }
