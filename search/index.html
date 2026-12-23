@@ -32,16 +32,17 @@
 <p>구·동·단지명으로도 찾을 수 있습니다. 금액과 함께 넣으면 그 지역에서 예산에 맞는 곳만 보여줍니다.</p>
 <p>기본으로 <b>200세대 이상</b> 단지만 보여줍니다. 세대수 칸에 원하는 숫자를 넣어 바꿀 수 있고, 비우면 전체가 나옵니다.</p>
 <p class="muted sm">※ 단지·평형마다 가장 최근 중개거래 1건이 기준입니다. 금액을 넣으면 가까운 순, 지역만 넣으면 최근 거래순으로 정렬합니다.<br>
-세대수를 확인할 수 없는 일부 단지(주상복합 등)는 세대수 칸을 비웠을 때만 보입니다.</p>
+세대수를 확인할 수 없는 일부 단지(주상복합 등)는 세대수 칸을 비웠을 때만 보입니다.<br>
+평수는 흔히 부르는 공급면적 기준으로 어림한 값입니다.</p>
 </div>
 <form id="s_form" class="sf">
   <label>금액(억) <input id="s_price" type="number" step="0.5" min="1" placeholder="예: 15"></label>
   <label class="wide">단지명·지역·동 <span class="ac"><input id="s_q" class="kw" data-ac type="search" autocomplete="off" placeholder="예: 은마, 마포구, 상계동"><span class="ac-list" role="listbox" hidden></span></span></label>
   <label>범위 <select id="s_range"><option value="0.5">± 5천만</option><option value="1" selected>± 1억</option><option value="2">± 2억</option></select></label>
   <label>지역 <select id="s_region"><option value="">전체</option></select></label>
-  <label>전용면적 <select id="s_area"><option value="">전체</option><option value="0-50">~50㎡ (~15평)</option>
-<option value="50-66">50~66㎡ (20평대 초)</option><option value="66-86">66~86㎡ (25~34평)</option>
-<option value="86-120">86~120㎡ (35~45평)</option><option value="120-999">120㎡~</option></select></label>
+  <label>전용면적 <select id="s_area"><option value="">전체</option><option value="0-50">~50㎡ (~21평)</option>
+<option value="50-66">50~66㎡ (21~26평)</option><option value="66-86">66~86㎡ (26~32평)</option>
+<option value="86-120">86~120㎡ (33~45평)</option><option value="120-999">120㎡~ (45평~)</option></select></label>
   <label>세대수 <span class="hhin"><input id="s_hh" type="number" min="0" step="50" value="200" inputmode="numeric" placeholder="전체"><span>세대 이상</span></span></label>
   <button class="btn" type="submit">찾기</button>
 </form>
@@ -58,6 +59,9 @@
   const won = (v) => { const eok = Math.floor(v / 10000), man = v % 10000;
     return eok ? eok + "억" + (man ? " " + man.toLocaleString() : "") : man.toLocaleString() + "만"; };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const PY = [[0, 0], [39.5, 17], [49.5, 21], [59.5, 24], [74.5, 29], [84.5, 32], [101.5, 38], [114.5, 43], [134.5, 50], [164.5, 61], [244.5, 89]];  // build.py 의 PYEONG 과 같은 표
+  const pyeong = (a) => { let k = PY.findIndex((p) => a <= p[0]); if (k < 1) k = k ? PY.length - 1 : 1;
+    const [x0, y0] = PY[k - 1], [x1, y1] = PY[k]; return Math.floor(y0 + (a - x0) * (y1 - y0) / (x1 - x0) + 0.5); };
   let data = null;
   const q = new URLSearchParams(location.search);
   if (q.get("price")) $("s_price").value = q.get("price");
@@ -103,7 +107,7 @@
     if (!rows.length) { $("s_result").innerHTML = '<p class="muted">조건에 맞는 거래가 없습니다. 범위를 넓히거나 검색어를 줄여 보세요.</p>'; return; }
     $("s_result").innerHTML = '<div class="tw"><table><thead><tr><th>단지 · 지역</th><th class=r>전용</th><th class=r>최근 거래</th><th class="r hm">6개월 거래</th></tr></thead><tbody>' +
       rows.slice(0, 300).map((r) => `<tr><td class=apt><b>${r[10] ? `<a href="/apt/${esc(r[10])}/">${esc(r[1])}</a>` : esc(r[1])}</b><div class="muted sm"><a href="/region/${r[0]}/">${esc(rname(r[0]))}</a> · ${esc(r[2])}${meta(r)}</div></td>
-        <td class=r>${r[3]}㎡<div class="muted sm">${Math.round(r[3] / 3.3058)}평</div></td>
+        <td class=r>${r[3]}㎡<div class="muted sm">${pyeong(r[3])}평</div></td>
         <td class=r><b class=price>${won(r[5])}</b><div class="muted sm">${r[6].slice(2).replace(/-/g, ".")} · ${r[4] ?? "-"}층</div></td><td class="r hm">${r[8]}건</td></tr>`).join("") +
       "</tbody></table></div>";
   }
