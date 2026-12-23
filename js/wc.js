@@ -108,11 +108,18 @@
     show();
     game.scrollIntoView({ block: "start" });
   }
-  // 직접 고른 주제는 대결마다 질문이 다르다. 16강은 정해 둔 질문(q), 그다음부터는 두 단지의 문구(k)를 이어 붙인다.
+  // 직접 고른 주제는 대결마다 멘트가 다르다. 16강은 정해 둔 멘트(q), 그다음부터는 두 단지의 공통점·차이로 만든다.
   function question(A, B) {
     if (S.t.q && S.size === 16) return S.t.q[S.i].split("|").map(esc).join("<br>");
-    if (S.t.q && A.k && B.k) return esc(A.k) + ",<br>" + esc(B.k) + "?";
-    return "어느 아파트를 고르시겠어요?";
+    if (!S.t.q || !A.k || !B.k) return "어느 아파트를 고르시겠어요?";
+    var hi = Math.max(A.py, B.py), lo = Math.min(A.py, B.py), t;
+    if (A.u === B.u) t = A.u + " 이웃 대결";
+    else if (hi <= 26) t = "20평대 소형 평수 대결";
+    else if (hi - lo >= 15) t = A.py + "평과 " + B.py + "평의 대결";
+    else if (A.rb && B.rb) t = "재건축 기다리는 집끼리 대결";
+    else if (!A.rb && !B.rb) t = "바로 들어가 사는 집끼리 대결";
+    else t = "재건축과 바로 사는 집의 대결";
+    return esc(t) + ",<br>" + esc(A.k) + " " + esc(B.k) + "?";
   }
   function show() {
     var m = S.matches[S.i], A = D.apts[m[0]], B = D.apts[m[1]];
