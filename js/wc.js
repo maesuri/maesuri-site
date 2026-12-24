@@ -145,21 +145,18 @@
     game.scrollIntoView({ block: "start" });
   }
   // 직접 고른 주제는 "어떤 대결" + "단지 VS 단지" 두 줄. 16강 첫 줄은 정해 둔 말(q), 그다음부터는 두 단지의 공통점·차이로 만든다.
+  function gwa(s) { var c = s.charCodeAt(s.length - 1) - 0xAC00; return s + (c >= 0 && c < 11172 && c % 28 ? "과 " : "와 "); }
   function question(A, B) {
     if (!S.t.q) return "어느 아파트를 고르시겠어요?";
-    var hi = Math.max(A.py, B.py), lo = Math.min(A.py, B.py), x = S.t.x, t;
+    var hi = Math.max(A.py, B.py), lo = Math.min(A.py, B.py), t;
     function fresh(a) { return !a.rb && a.y >= 2019; }
-    function seoul(a) { return a.s.slice(0, 2) === "11"; }
     if (S.size === 16) t = S.t.q[S.i];
-    else if (A.u === B.u) t = A.u + " 이웃 대결";
-    else if (hi <= (x ? 29 : 26) && lo >= 20) t = "20평대 소형 평수 대결";
+    else if (A.w && A.w === B.w || A.u === B.u) t = (A.w && A.w === B.w ? A.w : A.u) + " 이웃 대결";
     else if (hi - lo >= 15) t = A.py + "평과 " + B.py + "평의 대결";
     else if (A.rb && B.rb) t = "재건축 기다리는 집끼리 대결";
-    else if (x && fresh(A) && fresh(B)) t = "새 아파트끼리 대결";
-    else if (x && A.rb !== B.rb && (fresh(A) || fresh(B))) t = "재건축과 새 아파트의 대결";
-    else if (x && !A.rb && !B.rb && seoul(A) !== seoul(B)) t = "서울과 경기의 대결";
-    else if (!A.rb && !B.rb) t = "바로 들어가 사는 집끼리 대결";
-    else t = "재건축과 바로 사는 집의 대결";
+    else if (A.rb !== B.rb && (fresh(A) || fresh(B))) t = "재건축과 새 아파트의 대결";
+    else if (A.w && B.w) t = gwa(A.w) + B.w + "의 대결";  // w: 동네 이름
+    else t = "가격이 비슷한 집끼리 대결";
     return esc(t) + "<br>" + esc(A.n) + " VS " + esc(B.n);
   }
   function show() {
