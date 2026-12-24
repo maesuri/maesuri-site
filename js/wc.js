@@ -1,4 +1,4 @@
-/* 부동산 월드컵: /worldcup/data.json(대진표·단지 정보)으로 토너먼트를 진행하고, 끝나면 집계 서버(api)에 결과를 보낸다. */
+/* 아파트 월드컵: /worldcup/data.json(대진표·단지 정보)으로 토너먼트를 진행하고, 끝나면 집계 서버(api)에 결과를 보낸다. */
 (function () {
   "use strict";
   var intro = document.getElementById("wc-intro"), game = document.getElementById("wc-game");
@@ -264,9 +264,9 @@
   }
   function share() {
     var champ = S.log[S.log.length - 1].w, a = D.apts[champ];
-    var text = "부동산 월드컵 " + S.t.label + " " + S.t.c + "억 안팎, 나의 우승은 " + a.n + "!";
+    var text = "아파트 월드컵 " + S.t.label + " " + S.t.c + "억 안팎, 나의 우승은 " + a.n + "!";
     var url = location.origin + "/worldcup/#t=" + S.t.id;
-    if (navigator.share) return navigator.share({ title: "부동산 월드컵", text: text, url: url }).catch(function () {});
+    if (navigator.share) return navigator.share({ title: "아파트 월드컵", text: text, url: url }).catch(function () {});
     (navigator.clipboard ? navigator.clipboard.writeText(text + " " + url) : Promise.reject()).then(function () {
       document.getElementById("wc-share").textContent = "링크를 복사했어요";
     }).catch(function () { prompt("아래 링크를 복사하세요", url); });
