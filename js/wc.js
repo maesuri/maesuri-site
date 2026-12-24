@@ -26,18 +26,50 @@
   }
 
   // ---------------------------------------------------------------- 카드
-  function spark(t, lo, hi) {
-    var W = 200, H = 54, px = 10, top = 6, bot = 16, n = t.length, pts = [];
-    t.forEach(function (v, i) {
-      if (v == null) return;
-      var x = px + (W - 2 * px) * i / (n - 1), y = top + (H - top - bot) * (hi === lo ? 0.5 : (hi - v) / (hi - lo));
-      pts.push([x, y]);
+  // 두 단지의 해마다 가격을 한 그래프에 겹쳐 그리고, 바로 아래에 같은 자리로 숫자를 적는다.
+  var DOT = ["a", "b"];
+  function dot(k) { return '<i class="wc-dot ' + DOT[k] + '"></i>'; }
+  function ticks(lo, hi) {
+    var ST = [2500, 5000, 10000, 20000, 50000, 100000, 200000], k, s, a, b;
+    for (k = 0; k < ST.length; k++) {
+      s = ST[k]; a = Math.floor(lo / s) * s; b = Math.ceil(hi / s) * s;
+      if ((b - a) / s <= 4) break;
+    }
+    while ((b - a) / s < 2) b += s;
+    return { a: a, b: b, s: s };
+  }
+  function eok(v) { return (Math.round(v / 1000) / 10).toFixed(1); }
+  function chart(A, B) {
+    var two = [A, B], n = Math.max(A.t.length, B.t.length), W = Math.max(280, Math.min(game.clientWidth, 760) - 24), PH = W > 500 ? 150 : 118, T = 10, H = T + PH + 26;
+    var vals = A.t.concat(B.t).filter(function (v) { return v != null; });
+    var k = ticks(Math.min.apply(null, vals), Math.max.apply(null, vals)), g, len = 0, o = "", lab = [];
+    for (g = k.a; g <= k.b; g += k.s) { lab.push([g, g / 10000 + "억"]); len = Math.max(len, lab[lab.length - 1][1].length); }
+    var L = 44 + Math.max(0, len - 3) * 6, R = W > 500 ? 34 : 20;
+    function X(i) { return (L + (W - L - R) * i / (n - 1)).toFixed(1); }
+    function Y(v) { return (T + PH * (k.b - v) / (k.b - k.a)).toFixed(1); }
+    lab.forEach(function (x) {
+      o += '<line x1="' + (L - 14) + '" x2="' + (W - 4) + '" y1="' + Y(x[0]) + '" y2="' + Y(x[0]) + '"/>' +
+        '<text x="' + (L - 19) + '" y="' + (+Y(x[0]) + 4) + '" text-anchor="end">' + x[1] + "</text>";
     });
-    var line = pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
-    var dots = pts.map(function (p) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.4"/>'; }).join("");
-    var y0 = String(D.y0).slice(2), y1 = String(D.y0 + n - 1).slice(2);
-    return '<svg class="wc-spark" viewBox="0 0 ' + W + " " + H + '" aria-hidden="true"><polyline points="' + line + '"/>' + dots +
-      '<text x="' + px + '" y="' + (H - 3) + '">’' + y0 + '</text><text x="' + (W - px) + '" y="' + (H - 3) + '" text-anchor="end">’' + y1 + "</text></svg>";
+    for (g = 0; g < n; g++) o += '<text x="' + X(g) + '" y="' + (T + PH + 18) + '" text-anchor="middle">’' + String(D.y0 + g).slice(2) + "</text>";
+    o += '<line x1="4" x2="' + (W - 4) + '" y1="' + H + '" y2="' + H + '"/>';
+    two.forEach(function (a, z) {
+      var pts = [], y = H + 19 + z * 21, row = "";
+      for (var i = 0; i < n; i++) {
+        var v = a.t[i];
+        if (v != null) pts.push([X(i), Y(v)]);
+        row += '<text class="v" x="' + X(i) + '" y="' + y + '" text-anchor="middle">' + (v == null ? "-" : eok(v)) + "</text>";
+      }
+      o += '<g class="' + DOT[z] + '"><polyline points="' + pts.map(function (p) { return p.join(","); }).join(" ") + '"/>' +
+        pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4"/>'; }).join("") +
+        '<circle cx="14" cy="' + (y - 4) + '" r="4.5"/></g>' + row;
+    });
+    var say = two.map(function (a) {
+      return a.n + " " + a.t.map(function (v, i) { return v == null ? "" : (D.y0 + i) + "년 " + eok(v) + "억"; }).filter(Boolean).join(", ");
+    }).join(" / ");
+    return '<div class="wc-one"><div class="wc-ot"><b>가격 흐름</b><small>해마다 중위 거래가 · 단위 억</small></div>' +
+      '<div class="wc-lg">' + two.map(function (a, z) { return "<span>" + dot(z) + esc(a.n) + "</span>"; }).join("") + "</div>" +
+      '<svg viewBox="0 0 ' + W + " " + (H + 48) + '" role="img" aria-label="' + esc(say) + '">' + o + "</svg></div>";
   }
   // 카카오맵: 게임을 처음 시작할 때 한 번만 SDK를 불러오고, 카드마다 작은 지도를 그린다.
   var kakaoReady = null;
@@ -78,24 +110,28 @@
       });
     }).catch(function () { els.forEach(function (el) { el.parentNode.hidden = true; }); });
   }
-  function col(id, lo, hi) {
+  function row(cls, a, b) {
+    return '<div class="wc-vs ' + cls + '">' + a + '<span class="wc-x">VS</span>' + b + "</div>";
+  }
+  function col(id, html) { return '<div class="wc-col" data-id="' + esc(id) + '">' + html + "</div>"; }
+  function kmap(id) {
     var g = D.apts[id].g;
-    return '<div class="wc-col">' + card(id, lo, hi) +
-      (g ? '<div class="wc-kwrap"><div class="wc-kmap" data-lat="' + g[0] + '" data-lng="' + g[1] + '" aria-label="' + esc(D.apts[id].n) + ' 위치 지도"></div>' +
-        '<span class="wc-zoom"><button type="button" data-z="-1" aria-label="확대">+</button><button type="button" data-z="1" aria-label="축소">−</button></span></div>' : "") + "</div>";
+    return (g ? '<div class="wc-kwrap"><div class="wc-kmap" data-lat="' + g[0] + '" data-lng="' + g[1] + '" aria-label="' + esc(D.apts[id].n) + ' 위치 지도"></div>' +
+        '<span class="wc-zoom"><button type="button" data-z="-1" aria-label="확대">+</button><button type="button" data-z="1" aria-label="축소">−</button></span></div>' : "");
   }
 
-  function card(id, lo, hi) {
-    var a = D.apts[id], first = a.t[0], chg = first ? (a.p / first - 1) * 100 : null;
+  function card(id, z) {
+    var a = D.apts[id], ys = [];
+    a.t.forEach(function (v, i) { if (v != null) ys.push(i); });
+    var y1 = ys[0], chg = ys.length > 1 ? (a.p / a.t[y1] - 1) * 100 : null;  // 2021년 거래가 없으면 가격이 있는 첫해와 비교
     var meta = [a.y ? a.y + "년" : "", a.h ? a.h.toLocaleString() + "세대" : ""].filter(Boolean).join(" · ");
     return '<button type="button" class="wc-card" data-id="' + esc(id) + '">' +
-      '<span class="wc-name">' + esc(a.n) + "</span>" +
+      '<span class="wc-name' + (a.n.length > 10 ? " l xl" : a.n.length > 8 ? " l" : "") + '">' + dot(z) + esc(a.n) + "</span>" +
       '<span class="wc-loc">' + esc(a.r) + " · " + esc(a.u) + "</span>" +
       (a.py ? '<span class="wc-size">' + a.py + "평<small>전용 " + Math.round(a.a) + "㎡</small></span>" : "") +
       '<span class="wc-price">' + won(a.p) + "</span>" +
       '<span class="wc-sub">최근 1년 중위가 · ' + a.c + "건</span>" +
-      spark(a.t, lo, hi) +
-      (chg == null ? (a.py ? '<span class="wc-chg muted">새 아파트라 과거 가격이 없어요</span>' : "") : '<span class="wc-chg ' + (chg >= 0 ? "up" : "down") + '">' + D.y0 + "년 대비 " + (chg >= 0 ? "▲ " : "▼ ") + Math.abs(chg).toFixed(1) + "%</span>") +
+      (chg == null ? (a.py ? '<span class="wc-chg muted">새 아파트라 과거 가격이 없어요</span>' : "") : '<span class="wc-chg ' + (chg >= 0 ? "up" : "down") + '">' + (D.y0 + y1) + "년 대비 " + (chg >= 0 ? "▲ " : "▼ ") + Math.abs(chg).toFixed(1) + "%</span>") +
       (meta ? '<span class="wc-meta">' + esc(meta) + "</span>" : "") +
       (a.py ? "" : '<span class="wc-meta wc-area">전용 ' + a.a + "㎡</span>") + "</button>";
   }
@@ -128,8 +164,7 @@
   }
   function show() {
     var m = S.matches[S.i], A = D.apts[m[0]], B = D.apts[m[1]];
-    var vals = A.t.concat(B.t).filter(function (v) { return v != null; });
-    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);  // 두 카드 그래프는 같은 눈금
+    var gap = A.t.concat(B.t).some(function (v) { return v == null; });
     var done = S.log.length;
     game.innerHTML =
       '<div class="wc-head"><a href="#" class="wc-back">← 주제 목록</a>' +
@@ -137,17 +172,19 @@
       '<span class="wc-round">' + ROUND[S.size] + (S.size > 2 ? " " + (S.i + 1) + "/" + S.matches.length : "") + "</span></div>" +
       '<div class="wc-bar"><i style="width:' + (done / 15 * 100).toFixed(1) + '%"></i></div>' +
       '<p class="wc-q">' + question(A, B) + "</p>" +
-      '<div class="wc-vs">' + col(m[0], lo, hi) + '<span class="wc-x">VS</span>' + col(m[1], lo, hi) + "</div>" +
-      '<p class="muted sm wc-help">그래프는 ' + D.y0 + "년부터 해마다의 중위 거래가입니다. 두 카드는 같은 눈금으로 그렸습니다.</p>";
+      row("", col(m[0], card(m[0], 0)), col(m[1], card(m[1], 1))) + chart(A, B) +
+      (A.g || B.g ? row("wc-maps", col(m[0], kmap(m[0])), col(m[1], kmap(m[1]))) : "") +
+      '<p class="muted sm wc-help">' + (gap ? "‘-’는 중개거래가 없던 해입니다.<br>" : "") +
+      "카드 가격은 최근 1년 기준이라 올해 숫자와 조금 다를 수 있습니다.</p>";
     game.querySelectorAll(".wc-card").forEach(function (b) {
-      b.addEventListener("click", function () { pick(b.dataset.id, b); });
+      b.addEventListener("click", function () { pick(b.dataset.id); });
     });
     drawMaps();
   }
-  function pick(w, btn) {
+  function pick(w) {
     if (S.busy) return;
     S.busy = true;
-    game.querySelectorAll(".wc-col").forEach(function (c) { c.classList.add(c.contains(btn) ? "on" : "off"); });
+    game.querySelectorAll(".wc-col").forEach(function (c) { c.classList.add(c.dataset.id === w ? "on" : "off"); });
     setTimeout(function () {
       S.busy = false;
       var m = S.matches[S.i];
@@ -250,6 +287,14 @@
     ev.preventDefault();
     history.pushState(null, "", location.pathname);
     route();
+  });
+  var lastW = innerWidth;
+  window.addEventListener("resize", function () {  // 휴대폰을 돌리거나 창 크기를 바꾸면 그래프만 다시 그린다
+    var old = game.querySelector(".wc-one");
+    if (!old || innerWidth === lastW) return;
+    lastW = innerWidth;
+    var m = S.matches[S.i];
+    old.outerHTML = chart(D.apts[m[0]], D.apts[m[1]]);
   });
   fetch("/worldcup/data.json").then(function (r) { return r.json(); }).then(function (d) {
     D = d;
