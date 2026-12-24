@@ -1,4 +1,4 @@
-const UPDATED = "2026-12-24";
+const UPDATED = "2026-12-25";
 (function () {
   // 지도 칸이 화면 가까이 오면 그때 카카오맵 SDK를 불러온다(페이지 첫 로딩에는 영향 없음).
   const el = document.getElementById("amap");

@@ -10,7 +10,7 @@
     if (!loading) loading = fetch("/data/apts.json").then((r) => r.json()).then((d) => {
       regions = Object.entries(d.r).map(([c, n]) => ({c, n, nn: norm(n)}));
       data = d.a.map((a) => ({s: a[0], n: a[1], r: d.r[a[2]] || "", u: a[3], y: a[4], c: a[5],
-                              nn: norm(a[1]), hay: norm((d.r[a[2]] || "") + a[3] + a[1])}));
+                              nn: norm(a[1]), hay: norm((d.r[a[2]] || "") + a[3] + a[1] + (a[6] ? "|" + a[6] : ""))}));  // a[6]: 실거래 자료의 옛 이름으로도 찾기
       waiting.forEach((f) => f());
     });
     return loading;
