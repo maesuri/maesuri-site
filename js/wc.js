@@ -138,25 +138,31 @@
 
   // ---------------------------------------------------------------- 진행
   function start(t) {
-    S = { t: t, size: 16, matches: t.r1.map(function (p) { return p.slice(); }), i: 0, next: [], log: [] };
+    var me = S = { t: t, size: 16, matches: t.r1.map(function (p) { return p.slice(); }), i: 0, next: [], log: [], said: [] };
+    fetch("/worldcup/say/" + t.id + ".json").then(function (r) { return r.json(); }).then(function (d) { me.say = d; }).catch(function () {});  // 8강부터 쓸 멘트
     intro.hidden = true;
     game.hidden = false;
     show();
     game.scrollIntoView({ block: "start" });
   }
-  // 직접 고른 주제는 "어떤 대결" + "단지 VS 단지" 두 줄. 16강 첫 줄은 정해 둔 말(q), 그다음부터는 두 단지의 공통점·차이로 만든다.
+  // "어떤 대결" + "단지 VS 단지" 두 줄. 첫 줄은 16강이면 정해 둔 말(q), 8강부터는 say 파일의 후보 중 이번 판에 나온 말과 덜 겹치는 것.
   function gwa(s) { var c = s.charCodeAt(s.length - 1) - 0xAC00; return s + (c >= 0 && c < 11172 && c % 28 ? "과 " : "와 "); }
-  function question(A, B) {
-    if (!S.t.q) return "어느 아파트를 고르시겠어요?";
-    var hi = Math.max(A.py, B.py), lo = Math.min(A.py, B.py), t;
-    function fresh(a) { return !a.rb && a.y >= 2019; }
-    if (S.size === 16) t = S.t.q[S.i];
-    else if (A.w && A.w === B.w || A.u === B.u) t = (A.w && A.w === B.w ? A.w : A.u) + " 이웃 대결";
-    else if (hi - lo >= 15) t = A.py + "평과 " + B.py + "평의 대결";
-    else if (A.rb && B.rb) t = "재건축 기다리는 집끼리 대결";
-    else if (A.rb !== B.rb && (fresh(A) || fresh(B))) t = "재건축과 새 아파트의 대결";
-    else if (A.w && B.w) t = gwa(A.w) + B.w + "의 대결";  // w: 동네 이름
-    else t = "가격이 비슷한 집끼리 대결";
+  function pickSay(list) {  // 후보: [문구, 되풀이하면 심심한 낱말…]. '#'은 "○○ △△와 ○○ △△의 대결" 꼴이라는 표시
+    var said = S.said.join("\n"), best = 1e9, out;
+    list.forEach(function (c, n) {
+      c.forEach(function (w, i) {
+        n += (said.split(w).length - 1) * (w === "#" ? .6 : i ? 4 : 30);
+      });
+      if (n < best) { best = n; out = c; }
+    });
+    if (out[1] === "#") S.said.push("#");
+    return out[0];
+  }
+  function question(A, B, id) {
+    var list = S.size < 16 && S.say && S.say[id], t = S.size === 16 && S.t.q && S.t.q[S.i];
+    if (list) t = pickSay(list);
+    if (!t) t = A.u === B.u ? A.u + " 이웃 대결" : A.w && B.w ? gwa(A.w) + B.w + "의 대결" : "가격이 비슷한 집끼리 대결";  // 멘트 파일을 못 받았을 때
+    S.said.push(t);
     return esc(t) + "<br>" + esc(A.n) + " VS " + esc(B.n);
   }
   function show() {
@@ -168,7 +174,7 @@
       "<b>" + esc(S.t.label) + " · " + S.t.c + "억 안팎</b>" +
       '<span class="wc-round">' + ROUND[S.size] + (S.size > 2 ? " " + (S.i + 1) + "/" + S.matches.length : "") + "</span></div>" +
       '<div class="wc-bar"><i style="width:' + (done / 15 * 100).toFixed(1) + '%"></i></div>' +
-      '<p class="wc-q">' + question(A, B) + "</p>" +
+      '<p class="wc-q">' + question(A, B, pairKey(m[0], m[1])) + "</p>" +
       row("", col(m[0], card(m[0], 0)), col(m[1], card(m[1], 1))) + chart(A, B) +
       (A.g || B.g ? row("wc-maps", col(m[0], kmap(m[0])), col(m[1], kmap(m[1]))) : "") +
       '<p class="muted sm wc-help">' + (gap ? "‘-’는 중개거래가 없던 해입니다.<br>" : "") +
