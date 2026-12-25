@@ -50,9 +50,10 @@ const UPDATED = "2026-12-25";
     function load() {
       const [d0, span] = wide.dataset.s.split(","), t0 = Date.parse(d0), W = wide.viewBox.baseVal.width, pts = xy(wide);
       info = [...wide.querySelectorAll(".pt")].map((p, g) => p.dataset.v.split(" ").map((v, i) => {
-        const [fl, price] = v.split(","), dj = p.classList.contains("dj");
+        const [fl, price, k] = v.split(","), dj = p.classList.contains("dj");  // k: 입(주권) | 분(양권)
+        const kind = [k && {"입": "입주권", "분": "분양권"}[k], dj && "직거래"].filter(Boolean).join(" ");
         const day = new Date(t0 + Math.round((pts[g][i][0] - 50) * span / (W - 60)) * 864e5).toISOString().slice(2, 10).replace(/-/g, ".");
-        return {dj, t: day + (fl ? " · " + fl + "층" : "") + " · " + won(+price) + (dj ? " (직거래)" : "")};
+        return {c: p.getAttribute("class").slice(2), t: day + (fl ? " · " + fl + "층" : "") + " · " + won(+price) + (kind ? " (" + kind + ")" : "")};
       }));
       tip = document.createElement("div"); tip.className = "ptip"; tip.hidden = true; box.appendChild(tip);
       ring = document.createElementNS("http://www.w3.org/2000/svg", "circle"); ring.setAttribute("r", 6);
@@ -70,7 +71,7 @@ const UPDATED = "2026-12-25";
         if (q <= bd) { bd = q; best = {x, y, d}; }
       }));
       if (!best) return hide();
-      ring.setAttribute("class", "dt" + (best.d.dj ? " dj" : "")); ring.setAttribute("cx", best.x); ring.setAttribute("cy", best.y); svg.appendChild(ring);
+      ring.setAttribute("class", "dt" + best.d.c); ring.setAttribute("cx", best.x); ring.setAttribute("cy", best.y); svg.appendChild(ring);
       tip.textContent = best.d.t; tip.hidden = false;
       const b = box.getBoundingClientRect();
       tip.style.left = Math.max(4, Math.min(b.width - tip.offsetWidth - 4, r.left - b.left + best.x / k - tip.offsetWidth / 2)) + "px";
