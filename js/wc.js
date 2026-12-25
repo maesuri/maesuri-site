@@ -230,24 +230,26 @@
           .catch(function () { stats(null, w, log, t); });
       });
   }
+  function num(v) { v = Math.floor(+v); return v > 0 ? v : 0; }  // 집계 서버가 보낸 값은 숫자만 믿는다(글자가 섞여 와도 화면에 코드로 들어가지 않게)
   function pctTxt(m, n) { return n ? Math.round(m / n * 100) + "%" : "-"; }
   function stats(st, w, log, t) {
     var el = document.getElementById("wc-stat"), more = document.getElementById("wc-more");
     if (!el) return;
+    var plays = num(st && st.plays);
     if (!st) {
       el.textContent = "아직 다른 참가자 집계를 불러올 수 없습니다. 잠시 후 다시 해 보세요.";
-    } else if (!st.plays) {  // 새 주제를 올린 직후 집계 서버가 아직 새 대진표를 읽지 못한 동안
+    } else if (!plays) {  // 새 주제를 올린 직후 집계 서버가 아직 새 대진표를 읽지 못한 동안
       el.textContent = "아직 참가자 집계가 없습니다. 잠시 후 다시 해 보세요.";
     } else {
-      var m = (st.champs && st.champs[w]) || 0;
-      el.innerHTML = "참가자 <b>" + st.plays.toLocaleString() + "명</b> 중 <b>" + m.toLocaleString() + "명(" + pctTxt(m, st.plays) + ")</b>이 이 아파트를 우승으로 골랐어요.";
+      var m = num(st.champs && st.champs[w]);
+      el.innerHTML = "참가자 <b>" + plays.toLocaleString() + "명</b> 중 <b>" + m.toLocaleString() + "명(" + pctTxt(m, plays) + ")</b>이 이 아파트를 우승으로 골랐어요.";
     }
     var html = "";
-    if (st && st.plays) {
-      var top = Object.keys(st.champs).map(function (k) { return [k, st.champs[k]]; })
+    if (plays) {
+      var top = Object.keys(st.champs || {}).map(function (k) { return [k, num(st.champs[k])]; })
         .sort(function (x, y) { return y[1] - x[1]; }).slice(0, 5);
       html += '<h2>다른 참가자들이 고른 우승 아파트</h2><ol class="wc-rank">' + top.map(function (x) {
-        var a = D.apts[x[0]] || { n: x[0], r: "" }, p = x[1] / st.plays * 100;
+        var a = D.apts[x[0]] || { n: x[0], r: "" }, p = x[1] / plays * 100;
         return '<li class="' + (x[0] === w ? "me" : "") + '"><span class="wc-rn">' + esc(a.n) + ' <small class="muted">' + esc(a.r) + "</small></span>" +
           '<span class="wc-rb"><i style="width:' + p.toFixed(1) + '%"></i></span><span class="wc-rp">' + Math.round(p) + "%</span></li>";
       }).join("") + "</ol>";
@@ -255,7 +257,7 @@
     var rows = function (size) {
       return log.filter(function (x) { return x.size === size; }).map(function (x) {
         var o = x.w === x.a ? x.b : x.a, s = st && st.pairs && st.pairs[pairKey(x.a, x.b)], same = 0, tot = 0;
-        if (s) { tot = s[0] + s[1]; same = x.w < o ? s[0] : s[1]; }
+        if (s) { tot = num(s[0]) + num(s[1]); same = num(x.w < o ? s[0] : s[1]); }
         return '<li><span><b>' + esc(D.apts[x.w].n) + '</b> <span class="muted">vs ' + esc(D.apts[o].n) + "</span></span>" +
           (tot ? '<span class="wc-agree">같은 선택 ' + pctTxt(same, tot) + ' <small class="muted">(' + tot.toLocaleString() + "명 중 " + same.toLocaleString() + "명)</small></span>" : "") + "</li>";
       }).join("");
@@ -305,7 +307,7 @@
     route();
     if (D.api) api("/summary?v=" + D.v).then(function (s) {
       document.querySelectorAll(".wc-theme").forEach(function (el) {
-        var n = s.plays && s.plays[el.dataset.t];
+        var n = num(s.plays && s.plays[el.dataset.t]);
         if (n) el.querySelector(".wc-plays").textContent = "참가 " + n.toLocaleString() + "명";
       });
     }).catch(function () {});
