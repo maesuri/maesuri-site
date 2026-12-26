@@ -203,6 +203,62 @@
     }, 260);
   }
 
+  // ---------------------------------------------------------------- 집BTI(집 고르는 성향)
+  // 고른 집과 떨어뜨린 집을 기준마다 견줘, 가장 한쪽으로 쏠린 기준을 유형으로 보여준다. 두 집이 비슷한 대결은 그 기준에서 세지 않는다.
+  // 단지의 f: [동네 평당 시세, 역까지 거리, 1km 안 학원 수, 한강까지 거리]
+  function ratio(a, b, m) {
+    if (a == null || b == null) return 0;
+    var r = Math.log(Math.max(a, 1) / Math.max(b, 1));
+    return Math.abs(r) < Math.log(m) ? 0 : r;
+  }
+  function diff(a, b, m) { return a == null || b == null || Math.abs(a - b) < m ? 0 : a - b; }
+  function rise(a) { var v = a.t.filter(function (x) { return x != null; }); return v.length > 1 ? (a.p / v[0] - 1) * 100 : null; }
+  function seoul(a) { return a.s.slice(0, 2) === "11" ? 1 : 0; }
+  // 값이 같으면 비싼 동네 집은 대개 오래됐다. 그래서 구축형을 따로 두지 않고, 비싼 동네의 오래된 집과 덜 비싼 동네의 새 아파트가 붙은 대결만 세어 앞이면 입지형, 뒤면 신축형으로 본다.
+  function swap(a, b) { var x = ratio(a.f[0], b.f[0], 1.05); return x * diff(a.y, b.y, 3) < 0 ? x : 0; }
+  var AXES = [  // [높은 쪽 유형, 설명, 낮은 쪽 유형, 설명, 비교]
+    ["IPJI", "새 아파트보다 비싼 동네", "SINC", "비싼 동네보다 새 아파트", swap],
+    ["DANJ", "세대수가 더 많은 단지", "ADAM", "세대수가 더 적은 단지", function (a, b) { return a.h && b.h ? ratio(a.h, b.h, 1.2) : 0; }],
+    ["TUJA", "그동안 더 많이 오른 집", "JUPJ", "그동안 덜 오른 집", function (a, b) { return diff(rise(a), rise(b), 3); }],
+    ["YEOK", "역이 더 가까운 집", "JOYO", "역에서 더 먼 집", function (a, b) { return -diff(a.f[1], b.f[1], 100); }],
+    ["HAKG", "학원이 더 많은 동네", "", "", function (a, b) { return ratio(a.f[2], b.f[2], 1.25); }],
+    ["IPJI", "한강이 더 가까운 집", "", "", function (a, b) { return Math.min(a.f[3], b.f[3]) > 1500 ? 0 : -diff(a.f[3], b.f[3], 300); }],
+    ["IPJI", "경기·인천보다 서울", "", "", function (a, b) { return seoul(a) - seoul(b); }],
+    ["KEUN", "더 넓은 집", "", "", function (a, b) { return a.py && b.py ? diff(a.a, b.a, 5) : 0; }]
+  ];
+  function lean(log) {  // [{c: 유형, say: 설명, k: 그쪽을 고른 수, n: 견줄 수 있던 대결 수, z: 쏠린 정도(한 번도 어긋나지 않으면 덤)}] 많이 쏠린 순
+    var out = [];
+    AXES.forEach(function (x) {
+      var n = 0, up = 0, sum = 0, all = 0;
+      log.forEach(function (m) {
+        var d = x[4](D.apts[m.w], D.apts[m.w === m.a ? m.b : m.a]);
+        if (d) { n++; if (d > 0) up++; sum += d; all += Math.abs(d); }
+      });
+      if (n < 3) return;
+      var hi = (2 * up - n || sum) > 0, k = hi ? up : n - up, c = x[hi ? 0 : 2];
+      if (c && (n > 3 || k === 3)) out.push({ c: c, say: x[hi ? 1 : 3], k: k, n: n, z: (2 * k - n) / Math.sqrt(n) + (hi ? sum : -sum) / all * 0.3 + (k === n ? 0.8 : 0) });
+    });
+    return out.sort(function (a, b) { return b.z - a.z; });
+  }
+  function typeOf(r) {
+    var c = r.length && r[0].z >= 1.1 ? r[0].c : "GALD";  // 뚜렷한 기준이 없으면 갈대형
+    return D.types.filter(function (t) { return t.c === c; })[0];
+  }
+  function clan(t) { var g = []; D.types.forEach(function (x) { if (g.indexOf(x.g) < 0) g.push(x.g); }); return "wt" + (g.indexOf(t.g) + 1); }
+  function mate(label, c) {
+    var t = D.types.filter(function (x) { return x.c === c; })[0];
+    return '<div class="' + clan(t) + '"><small>' + label + "</small><b>" + t.c + "</b> <span>" + esc(t.n) + "</span></div>";
+  }
+  function typeCard(log) {
+    if (!D.types) return "";  // 새 화면에 예전 data.json이 잠깐 남아 있는 경우
+    var r = lean(log), t = typeOf(r);
+    return '<section class="wt ' + clan(t) + '"><div class="wt-top"><small>당신의 집BTI는</small><div class="wt-c" role="img" aria-label="' + t.c + '">' +
+      t.c.split("").map(function (x) { return "<i>" + x + "</i>"; }).join("") + "</div><b>" + esc(t.n) + "이군요!</b><p>" + esc(t.s) + '</p><p class="wt-q">“' + esc(t.q) + "”</p></div>" +
+      '<div class="wt-in"><h3>이렇게 골랐어요</h3><ul class="wt-bars">' + r.slice(0, 3).map(function (x) {
+        return "<li>" + x.say + "<span>" + x.n + "번 중 " + x.k + '번</span><em><i style="width:' + (x.k / x.n * 100).toFixed(1) + '%"></i></em></li>';
+      }).join("") + '</ul><p class="muted sm wt-n">견주기 어려운 대결은 빼고 셌어요.</p><h3>같이 집 보러 가면</h3><div class="wt-m">' + mate("찰떡궁합", t.good) + mate("티격태격", t.bad) + '</div><div id="wt-all"></div></div></section>';
+  }
+
   // ---------------------------------------------------------------- 결과
   function finish(w) {
     var a = D.apts[w];
@@ -214,7 +270,14 @@
       '<div class="wc-btns"><button type="button" class="btn" id="wc-again">다시 하기</button>' +
       '<a class="btn ghost" href="#">다른 주제</a><button type="button" class="btn ghost" id="wc-share">공유하기</button></div>' +
       '<p class="sm"><a href="/apt/' + esc(a.s) + '/">' + esc(a.n) + " 실거래가 자세히 보기 →</a></p></div>" +
-      '<div id="wc-more"></div>';
+      typeCard(S.log) + '<div id="wc-more"></div>';
+    if (D.types) {  // 유형 목록은 첫 화면 것을 그대로 쓰고 내 유형만 진하게
+      var all = document.getElementById("wc-types").cloneNode(true);
+      all.removeAttribute("id");
+      all.querySelector("details").open = false;
+      all.querySelector('[data-c="' + typeOf(lean(S.log)).c + '"]').className = "me";
+      document.getElementById("wt-all").appendChild(all);
+    }
     document.getElementById("wc-again").addEventListener("click", function () { start(S.t); });
     document.getElementById("wc-share").addEventListener("click", share);
     game.scrollIntoView({ block: "start" });
@@ -269,7 +332,8 @@
   }
   function share() {
     var champ = S.log[S.log.length - 1].w, a = D.apts[champ];
-    var text = "아파트 월드컵 " + S.t.label + " " + S.t.c + "억 안팎, 나의 우승은 " + a.n + "!";
+    var y = D.types && typeOf(lean(S.log));
+    var text = (y ? "나의 집BTI는 " + y.c + "(" + y.n + ")! " : "") + "아파트 월드컵 " + S.t.c + "억 우승은 " + a.n;
     var url = location.origin + "/worldcup/#t=" + S.t.id;
     if (navigator.share) return navigator.share({ title: "아파트 월드컵", text: text, url: url }).catch(function () {});
     (navigator.clipboard ? navigator.clipboard.writeText(text + " " + url) : Promise.reject()).then(function () {
