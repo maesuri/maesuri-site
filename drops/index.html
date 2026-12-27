@@ -117,7 +117,7 @@
   async function peaks() {
     const want = $("d_reg").value, all = Object.keys(N).reduce((s, c) => s + (inR(c, want) ? N[c] : 0), 0);
     if (want && !data) {
-      try { data = await fetch("/drops/peaks.json?v=d4f55b40").then((r) => r.json()); }
+      try { data = await fetch("/drops/peaks.json?v=67c8d7d9").then((r) => r.json()); }
       catch (err) { $("p_box").hidden = $("p_more").hidden = true; $("p_none").hidden = false; $("p_none").textContent = "자료를 불러오지 못했습니다. 잠시 후 지역을 다시 골라 보세요."; return; }
       if (want !== $("d_reg").value) return;  // 불러오는 사이 다른 지역을 골랐으면 그쪽에서 그린다
     }
