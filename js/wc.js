@@ -212,14 +212,17 @@
     return Math.abs(r) < Math.log(m) ? 0 : r;
   }
   function diff(a, b, m) { return a == null || b == null || Math.abs(a - b) < m ? 0 : a - b; }
-  function rise(a) { var v = a.t.filter(function (x) { return x != null; }); return v.length > 1 ? (a.p / v[0] - 1) * 100 : null; }
+  function rose(a, b) {  // 어느 집이 더 올랐나(%p). 두 집 다 거래가 있던 첫해부터 견준다(시작한 해가 다르면 내렸던 때부터 센 집이 더 오른 것처럼 나온다)
+    for (var i = 0; i < a.t.length - 1; i++) if (a.t[i] != null && b.t[i] != null) return diff(a.p / a.t[i] * 100, b.p / b.t[i] * 100, 3);
+    return 0;
+  }
   function seoul(a) { return a.s.slice(0, 2) === "11" ? 1 : 0; }
   // 값이 같으면 비싼 동네 집은 대개 오래됐다. 그래서 구축형을 따로 두지 않고, 비싼 동네의 오래된 집과 덜 비싼 동네의 새 아파트가 붙은 대결만 세어 앞이면 상급지형, 뒤면 신축형으로 본다.
   function swap(a, b) { var x = ratio(a.f[0], b.f[0], 1.05); return x * diff(a.y, b.y, 3) < 0 ? x : 0; }
   var AXES = [  // [높은 쪽 유형, 설명, 낮은 쪽 유형, 설명, 비교]
     ["SANG", "새 아파트보다 비싼 동네", "SINC", "비싼 동네보다 새 아파트", swap],
     ["DANJ", "세대수가 더 많은 단지", "ADAM", "세대수가 더 적은 단지", function (a, b) { return a.h && b.h ? ratio(a.h, b.h, 1.2) : 0; }],
-    ["TUJA", "그동안 더 많이 오른 집", "JUPJ", "그동안 덜 오른 집", function (a, b) { return diff(rise(a), rise(b), 3); }],
+    ["TUJA", "그동안 더 많이 오른 집", "JUPJ", "그동안 덜 오른 집", rose],
     ["YEOK", "역이 더 가까운 집", "JOYO", "역에서 더 먼 집", function (a, b) { return -diff(a.f[1], b.f[1], 100); }],
     ["HAKG", "학원이 더 많은 동네", "", "", function (a, b) { return ratio(a.f[2], b.f[2], 1.25); }],
     ["SANG", "한강이 더 가까운 집", "", "", function (a, b) { return Math.min(a.f[3], b.f[3]) > 1500 ? 0 : -diff(a.f[3], b.f[3], 300); }],
