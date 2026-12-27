@@ -86,8 +86,9 @@ tbody tr:hover { background:#fafbfc; }
   .sf label { min-width:0; } .sf input, .sf input.kw, .sf select { width:100%; }
   .sf .wide { grid-column:1 / -1; order:-1; } .sf .btn { grid-column:1 / -1; }
   .hm { display:none; } span.mo { display:inline; } div.mo { display:block; margin-top:2px; }
-  .menu a { padding:4px 8px; font-size:14px; }
 }
+/* 메뉴가 아홉 개라 좁은 화면에서는 촘촘하게(휴대폰 350px 부터 두 줄, 태블릿은 로고 옆 한 줄). .mx = 좁을 때 감추는 글자 */
+@media (max-width:860px) { .menu { gap:2px; } .menu a { padding:4px 6px; font-size:14px; } .menu .mx { display:none; } }
 .nw, span.mo { white-space:nowrap; }
 .note-check { margin:6px 2px 0; line-height:1.6; }
 .meta { font-size:12px; color:var(--sub); font-weight:400; white-space:nowrap; }
