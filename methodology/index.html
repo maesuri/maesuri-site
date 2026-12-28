@@ -21,7 +21,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/">매수리</a>
-  <nav class="menu"><a href="/">홈</a><a href="/#search">🔍 검색</a><a href="/search/">금액대별 찾기</a><a href="/region/">지역별 실거래</a><a href="/rank/">지역 순위</a><a href="/drops/">하락 거래</a><a href="/worldcup/" class="hot">아파트 월드컵</a><a href="/guide/"><span class="mx">부동산 </span>가이드</a><a href="/column/">칼럼</a></nav>
+  <nav class="menu"><a href="/">홈</a><a href="/#search">🔍 검색</a><a href="/search/">금액대별 찾기</a><a href="/region/">지역별 실거래</a><a href="/drops/">하락 거래</a><a href="/worldcup/" class="hot">아파트 월드컵</a><a href="/guide/"><span class="mx">부동산 </span>가이드</a><a href="/column/">칼럼</a></nav>
 </div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="경로"><a href="/">홈</a> › <span>데이터 출처와 계산 방법</span></nav>
@@ -100,12 +100,17 @@
 <li>2021년 이후 매매가 한 번도 없는 단지(공공임대·장기전세 같은 임대 전용 단지, 아직 매매가 없는 새 단지)도 뺍니다. 보증금이 주변 시세와 다르게 정해지는 경우가 많기 때문입니다.</li>
 <li>2021년 5월까지는 표시가 거의 없어, 2022년 변동률은 대부분 2021년 6월 이후 계약과 비교한 값입니다.</li>
 <li>뺀 갱신 계약의 건수와 비율은 지도 위에 따로 적습니다. 신규와의 가격 차이는 같은 기간, 같은 단지·평형의 갱신과 신규 중위 환산보증금을 비교한 가운데 값입니다.</li>
+<li>매매에서 <strong>거래량</strong>을 고르면 신고된 매매 건수가 앞 기간보다 얼마나 늘거나 줄었는지 보여줍니다.</li>
+<li>길이가 같은 두 기간을 비교합니다. '최근 3개월'은 바로 앞 3개월과, 아직 끝나지 않은 해는 지난해 같은 기간과 비교합니다.</li>
+<li>신고 기한이 계약 후 30일이라 최근 30일은 세지 않습니다. 해제된 거래도 뺍니다. 직거래는 넣습니다.</li>
+<li>앞 기간 거래가 30건보다 적으면 표시하지 않습니다.</li>
+<li>전월세는 거래량을 보여주지 않습니다. 계약하고 몇 달 뒤에 신고되는 계약이 많아 최근 건수가 실제보다 적게 잡히기 때문입니다.</li>
 <li>연도별 값은 한 해 거래 전체를 앞 해 거래 전체와 비교하므로, 연말 대 연말로 비교하는 한국부동산원 가격지수보다 변화가 작고 늦게 나타납니다. 순위와 흐름을 보는 용도로 참고하세요.</li>
 </ol>
 <div id="rank" style="scroll-margin-top:140px"></div>
 
 <h2 id="_8">지역 순위</h2>
-<p><a href="/rank/">지역 순위</a>는 아파트 <strong>평당 가격</strong>이 비싼 순서입니다.</p>
+<p><a href="/region/#rank">지역 순위</a>는 아파트 <strong>평당 가격</strong>이 비싼 순서입니다.</p>
 <ol>
 <li>단지마다 최근 6개월 실거래로 평형별 평당 가격(거래가 ÷ 공급면적 평수)의 중위값을 구하고, 평형 비율로 평균을 냅니다. 6개월 안에 거래가 없는 평형은 1년 안의 거래를 씁니다.</li>
 <li>지역의 평당 가격은 그 지역 모든 단지의 값을 <strong>세대수만큼 반영한 평균</strong>입니다. 총액이 아니라 평균이라, 아파트가 많다고 순위가 올라가지 않습니다.</li>
