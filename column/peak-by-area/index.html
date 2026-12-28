@@ -26,11 +26,11 @@
 <main class="wrap">
 <nav class="crumbs" aria-label="경로"><a href="/">홈</a> › <a href="/column/">칼럼</a> › <span>전고점을 넘은 동네, 아직 남은 동네</span></nav>
 <style>
-.cw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start;margin-bottom:44px}.cl{display:grid;gap:14px}
-.cd{display:block;border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;color:var(--text)}.cd:hover{border-color:var(--brand);text-decoration:none}
-.cd time{font-size:13px;color:var(--sub)}.cd .nw{background:#edf3fd;color:var(--brand);font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin-right:8px}
-.cd h2{font-size:20px;line-height:1.42;margin:7px 0 6px;letter-spacing:-.4px;word-break:keep-all;text-wrap:balance}.cd p{margin:0;font-size:15px;line-height:1.6;color:#4b5563;word-break:keep-all}
-.fbs{max-width:460px}.cd .fbs{margin:12px 0 2px}.fb{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}.fl{width:var(--fl);color:#374151;white-space:nowrap}.ft{flex:1}
+.cw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start;margin-bottom:44px}
+.bd{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.bd a{display:flex;align-items:center;gap:18px;padding:15px 4px;border-bottom:1px solid var(--line);color:var(--text)}.bd a:hover{text-decoration:none;background:var(--soft)}
+.th{flex:none;width:136px;border-radius:10px;overflow:hidden}.th svg{display:block;width:100%;height:auto}.tx{display:block;min-width:0}.bd h2{font-size:18.5px;line-height:1.45;margin:0 0 7px;letter-spacing:-.3px;word-break:keep-all;text-wrap:pretty}
+.bd time{font-size:13px;color:var(--sub)}.bd .nw{background:#edf3fd;color:var(--brand);font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin-right:8px}
+.fbs{max-width:460px}.fb{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}.fl{width:var(--fl);color:#374151;white-space:nowrap}.ft{flex:1}
 .ft i{display:block;height:12px;background:#257de0;border-radius:0 4px 4px 0}.fb b{width:52px;text-align:right;font-variant-numeric:tabular-nums}
 .fw{width:92px;text-align:right;color:var(--sub);font-size:13.5px;font-variant-numeric:tabular-nums}.fx .fb{padding:6px 0}.fx .fh{padding:0;font-size:12.5px}
 .fd .ft{position:relative;height:12px}.fd .ft i{position:absolute;top:0}.fd .ft i.p{background:#de6f82}.fd .ft i.m{background:#5b86c4;border-radius:4px 0 0 4px}
@@ -44,13 +44,13 @@
 .sx{display:flex;justify-content:space-between;padding:5px 13px 0;font-size:12px;color:var(--sub)}.sx span{width:0;display:flex;justify-content:center;white-space:nowrap}.sx .on{color:var(--text);font-weight:700;font-size:13.5px;margin-top:-1px}
 .prs{max-width:520px}.pl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);margin:4px 0 6px}.pl i{width:11px;height:11px;border-radius:3px;background:#257de0;margin-left:10px}.pl i.g{background:#b3bdc9;margin-left:0}
 .pr{display:grid;grid-template-columns:102px minmax(0,1fr);gap:3px 8px;align-items:center;padding:7px 0;font-size:14px}.pr>span{grid-row:1/3;color:#374151;white-space:nowrap}.pb{grid-column:2;display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
-.pb i{flex:none;height:12px;background:#257de0;border-radius:0 4px 4px 0}.pb b{font-size:13.5px;line-height:1.2}.pb.g i{background:#b3bdc9}.pb.g b{font-weight:500;color:var(--sub)}.cd .prs{margin:12px 0 0}.col .ex.nar{max-width:460px}@media (max-width:374px){.sb em{font-size:14px}}
+.pb i{flex:none;height:12px;background:#257de0;border-radius:0 4px 4px 0}.pb b{font-size:13.5px;line-height:1.2}.pb.g i{background:#b3bdc9}.pb.g b{font-weight:500;color:var(--sub)}.col .ex.nar{max-width:460px}@media (max-width:374px){.sb em{font-size:14px}}
 .ab{background:var(--soft);border-radius:14px;padding:18px 20px}.ab h2{font-size:17px;margin:0 0 6px}.ab p{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:#374151;word-break:keep-all}.ab p:last-child{margin:0}
 .clead{margin:-6px 0 18px;font-size:16px;color:#4b5563;word-break:keep-all}.col .clead{margin-bottom:14px}
 .col{margin-bottom:44px}.col p,.col li{line-height:1.85;word-break:keep-all}.col h2{font-size:19px;margin:30px 0 8px}.col .big{font-size:18px;line-height:1.6;font-weight:700;margin:16px 0 6px}
 .col .bx{border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;margin:16px 0 8px}.col .bx .t{font-size:14px;font-weight:600;margin-bottom:4px}
 .col .src{font-size:12.5px;color:var(--sub);line-height:1.65;border-top:1px solid var(--line);padding-top:12px;margin-top:26px}
-@media (max-width:860px){.cw{grid-template-columns:minmax(0,1fr);gap:22px}.cd{padding:16px 16px 14px}.cd h2{font-size:18.5px}.ab{padding-left:16px;padding-right:16px}}
+@media (max-width:860px){.cw{grid-template-columns:minmax(0,1fr);gap:22px}.bd a{gap:14px;padding:13px 0}.th{width:112px}.bd h2{font-size:16.5px;margin-bottom:5px}.ab{padding-left:16px;padding-right:16px}}
 </style><article class="post col"><h1>전고점을 넘은 동네, 아직 남은 동네</h1><p class="clead">서울·경기·인천 55곳의 2021~22년 고점과 지금 가격</p><p class="meta">2026년 12월 28일 · 매수리</p><p>집값이 다시 올랐다고 하지만 동네마다 사정이 다릅니다. 2021~22년에 가장 비쌌던 때와 지금 가격을 동네별로 비교했습니다.</p>
 <p class="big">55곳 가운데 32곳이 전고점을 넘었습니다.</p>
 
