@@ -380,3 +380,4 @@ p.rlead { line-height:1.65; word-break:keep-all; }
 .tt i { display:inline-block; padding:1px 7px; border-radius:6px; font-size:13px; font-style:normal; font-variant-numeric:tabular-nums; }
 .tt i.u { background:#fdecea; color:var(--up); font-weight:600; } .tt i.d { background:#e8f0fe; color:var(--down); font-weight:600; }
 .tt s { display:inline-block; font-size:11px; padding:0 6px; border-radius:4px; background:#eef0f3; color:#6b7280; text-decoration:none; }
+@media (max-width:350px) { .menu { gap:0; } .menu a { padding:4px; font-size:13px; letter-spacing:-.3px; } }
