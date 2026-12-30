@@ -3,7 +3,7 @@
   const S = 0, N = 1, GU = 2, DONG = 3, YEAR = 4, HH = 5, Y1 = 6, AC = 7, NB = 8, ST = 10, TY = 11, TW = 12, OLD = 13;  // 단지 한 줄의 칸
   const PY = 0, M2 = 1, V = 2, C1 = 3, PEAK = 5, JN = 6;  // 평형 한 줄의 칸
   const TIE = .025, BONUS = .06;  // 이보다 작은 차이는 '비슷', 고른 기준이 뚜렷하게 앞설 때 더 쳐주는 폭
-  const NEW = new Date().getFullYear() - 10, OLDY = NEW - 20, ENOUGH = 30, LOW = 2;  // 입주 10년 안쪽은 모두 새 아파트, 30년 넘으면 재건축 안내, 1년 거래가 이만큼이면 모두 팔기 쉬움, 저층
+  const NEW = new Date().getFullYear() - 10, OLDY = NEW - 20, ENOUGH = 30, LOW = 2, HARDSELL = .6;  // 입주 10년 안쪽은 모두 새 아파트, 30년 넘으면 재건축 안내, 1년 거래가 이만큼이면 모두 팔기 쉬움, 저층
   const LOC = .1, FARLOC = .2, HOME = .1;  // 입지·집 차이가 이보다 작으면 비슷.
   const CA = "#257de0", CB = "#f47230", FROM = 2023;
   const clamp = (x) => Math.max(-1, Math.min(1, x));
@@ -47,13 +47,18 @@
     const l = place1(A, B), h = home1(A, B), side = (v, t) => (Math.abs(v) < t ? 0 : v > 0 ? 1 : 2);
     return {none: l === null, loc: side(l || 0, LOC), big: Math.abs(l || 0) >= FARLOC, home: side(h, HOME), byAge: Math.abs(age(A) - age(B)) >= Math.abs(size(A) - size(B)), price: j.byPrice};
   }
+  const trade = (A, B) => (A.a[Y1] >= ENOUGH && B.a[Y1] >= ENOUGH ? 0 : Math.log((A.a[Y1] + 1) / (B.a[Y1] + 1)) / Math.log(2.5));  // 1년 거래 수만 견준 값
+  function resale(A, B) {  // 가까이에 다른 큰 단지가 없거나 적은 쪽은 팔기 어려운 편. 거래가 훨씬 많아도 비슷한 데까지만 본다
+    const a = few(A) ? 1 : 0, b = few(B) ? 1 : 0, v = trade(A, B) + HARDSELL * (b - a);
+    return a === b ? v : a ? Math.min(v, 0) : Math.max(v, 0);
+  }
   const WANT = {  // 기준마다 첫 번째 매물이 앞서는 정도(-1~1)와 '차이가 있다'고 볼 최소 폭
     school: {n: "학군", d: (A, B) => Math.log((A.a[AC] + 1) / (B.a[AC] + 1)) / Math.log(2.5), min: .15},
     commute: {n: "출퇴근", d: (A, B) => (st0(B) - st0(A)) / 800, min: .25},
     fresh: {n: "새 아파트", d: (A, B) => (A.a[YEAR] >= NEW && B.a[YEAR] >= NEW ? 0 : (A.a[YEAR] - B.a[YEAR]) / 12), min: .25},
     wide: {n: "넓이", d: (A, B) => (A.t[PY] - B.t[PY]) / 8, min: .25},
     long: {n: "오래 살 집", d: (A, B) => (place1(A, B) || 0) / .34, min: LOC / .34},
-    sell: {n: "나중에 팔기 쉬운 집", d: (A, B) => (A.a[Y1] >= ENOUGH && B.a[Y1] >= ENOUGH ? 0 : Math.log((A.a[Y1] + 1) / (B.a[Y1] + 1)) / Math.log(2.5)), min: .24},
+    sell: {n: "나중에 팔기 쉬운 집", d: resale, min: .24},
   };
   function lead(w, A, B) {
     const v = clamp(WANT[w].d(A, B));
@@ -77,7 +82,7 @@
     const seoul = [A, B].map((x) => x.a[S].slice(0, 2) === "11"), wide = w === "wide";
     const pool = [];
     for (const a of all) {
-      if (a[S] === A.a[S] || a[S] === B.a[S] || !seoul.includes(a[S].slice(0, 2) === "11") || a[Y1] < 12) continue;
+      if (a[S] === A.a[S] || a[S] === B.a[S] || !seoul.includes(a[S].slice(0, 2) === "11") || a[Y1] < 12 || (w === "sell" && few({a}))) continue;
       for (const t of a[TY]) {
         if (t[C1] < 4 || Math.abs(t[V] / mid - 1) > .03 || (wide ? t[PY] < py + 3 : Math.abs(t[PY] - py) > 1)) continue;
         pool.push({a, t});
@@ -293,7 +298,9 @@
       add("fresh", "새 아파트가 좋다면", (i, k) => `${yr[i]}년 입주, ${esc(nm[k])}보다 ${yr[i] - yr[k]}년 새 집`, `${yr[0] >= NEW && yr[1] >= NEW ? "둘 다 10년 안 된 새 아파트예요" : "입주 시기가 비슷해요"} (${yr[0]}년, ${yr[1]}년)`);
       add("school", "아이 학원이 중요하다면", (i, k) => `1km 안 학원 ${num(ac[i])}곳, ${o(k)} ${num(ac[k])}곳`, `1km 안 학원 수가 비슷해요 (${num(ac[0])}곳, ${num(ac[1])}곳)`);
       add("commute", "출퇴근이 중요하다면", (i, k) => `${st(X[i])}, ${o(k)} ${st(X[k])}`, !A.a[ST][0] && !B.a[ST][0] ? "둘 다 걸어갈 만한 역이 없어요" : sl(A) !== sl(B) && Math.abs(min(A.a[ST][0][1]) - min(B.a[ST][0][1])) > 1 ? `경사까지 따지면 비슷해요. ${o(0)} ${st(A)}, ${o(1)} ${st(B)}` : `역까지 걷는 시간은 비슷해요. ${o(0)} ${ln(A)}, ${o(1)} ${ln(B)}`, A.a[ST][0] || B.a[ST][0] ? "노선 보고 결정" : "비슷해요");
-      add("sell", "나중에 팔기 쉬운 집이라면", (i, k) => `1년 동안 ${num(y1[i])}건 거래, ${o(k)} ${num(y1[k])}건`, `${y1[0] >= ENOUGH && y1[1] >= ENOUGH ? "둘 다 거래가 충분해요" : "1년 거래가 비슷해요"} (${num(y1[0])}건, ${num(y1[1])}건)`);
+      const hard = a(few), why = (f) => `가까이에 다른 큰 단지가 ${f === 2 ? "없어서" : "적어서"}<br>나중에 팔기 어려운 편이에요.`, one = hard[0] ? 0 : 1, both = hard[0] && hard[1] ? `둘 다 ${why(Math.min(...hard))}<br>` : "";
+      add("sell", "나중에 팔기 쉬운 집이라면", (i, k) => `${both || (hard[k] ? `${o(k)} ${why(hard[k])}<br>` : "")}1년 동안 ${num(y1[i])}건 거래, ${o(k)} ${num(y1[k])}건`,
+        !both && (hard[0] || hard[1]) ? `${o(one)} 거래가 더 많지만 (${num(y1[one])}건, ${num(y1[1 - one])}건)<br>${why(hard[one])}` : `${both}${y1[0] >= ENOUGH && y1[1] >= ENOUGH ? "둘 다 거래가 충분해요" : "1년 거래가 비슷해요"} (${num(y1[0])}건, ${num(y1[1])}건)`);
       if (want === "long" && nb[0] && nb[1]) add("long", "오래 살 집이라면", () => "주변 아파트값과 역까지 거리를 함께 봤어요", `입지가 비슷해요 (${nw[0]} 평당 ${num(nb[0])}만 원, ${nw[1]} 평당 ${num(nb[1])}만 원)`);
     }
     if (py[0] !== py[1]) add("wide", "넓은 집이 좋다면", (i, k) => `${py[i]}평, ${o(k)} ${py[k]}평`, `넓이가 비슷해요 (${py[0]}평, ${py[1]}평)`);
@@ -306,7 +313,7 @@
     return `<h2>한눈에 비교</h2><table class="cp-tb"><thead><tr><td></td><th scope="col">${esc(nm[0])}</th><th scope="col">${esc(nm[1])}</th></tr></thead><tbody>` +
       row("평형", `${A.t[PY]}평`, `${B.t[PY]}평`, 0) + row("입주", `${A.a[YEAR]}년`, `${B.a[YEAR]}년`, lead("fresh", A, B)) + row("세대수", num(A.a[HH]), num(B.a[HH]), Math.abs(h) > .4 ? h : 0) +
       row("가까운 역", s(A), s(B), Math.abs(far(A) - far(B)) < 200 ? 0 : far(A) < far(B) ? 1 : -1) + row("역에서 집까지", A.a[ST][0] ? SLOPE[sl(A)] : "-", B.a[ST][0] ? SLOPE[sl(B)] : "-", A.a[ST][0] && B.a[ST][0] && !sl(A) !== !sl(B) ? (sl(A) ? -1 : 1) : 0) + row("1km 안 학원", `${num(A.a[AC])}곳`, `${num(B.a[AC])}곳`, lead("school", A, B)) +
-      row("1년 거래", `${num(A.a[Y1])}건`, `${num(B.a[Y1])}건`, lead("sell", A, B)) + row("최고가", won(A.t[PEAK]), won(B.t[PEAK]), 0) + row("전세", j(A), j(B), 0) +
+      row("1년 거래", `${num(A.a[Y1])}건`, `${num(B.a[Y1])}건`, Math.abs(trade(A, B)) < WANT.sell.min ? 0 : trade(A, B)) + row("최고가", won(A.t[PEAK]), won(B.t[PEAK]), 0) + row("전세", j(A), j(B), 0) +
       `</tbody></table><p class="cp-s">최고가(2021년 이후)와 전세(최근 6개월 새 계약의 중간값)는 고른 평형의 값이에요.</p>`;
   }
   function also(A, B, j) {
