@@ -1,11 +1,11 @@
 // 아파트 비교평가(/compare/): 매물 두 개의 가격을 지금 시세와 견준다. 시세와 단지 자료는 site/compare.py 가 매일 만든다.
 (function () {
   const S = 0, N = 1, GU = 2, DONG = 3, YEAR = 4, HH = 5, Y1 = 6, AC = 7, NB = 8, ST = 10, TY = 11, TW = 12, OWN = 13, OLD = 14;  // 단지 한 줄의 칸
-  const PY = 0, M2 = 1, V = 2, C1 = 3, PEAK = 5, JN = 6;  // 평형 한 줄의 칸
+  const PY = 0, M2 = 1, V = 2, C1 = 3, PEAK = 5, JN = 6, UP = 7, UPM = 8;  // 평형 한 줄의 칸
   const TIE = .025, BONUS = .06;  // 이보다 작은 차이는 '비슷', 고른 기준이 뚜렷하게 앞설 때 더 쳐주는 폭
   const NEW = new Date().getFullYear() - 10, OLDY = NEW - 20, ENOUGH = 30, LOW = 2, HARDSELL = .6, PART = .6;  // 입주 10년 안쪽은 모두 새 아파트, 30년 넘으면 재건축 안내, 1년 거래가 이만큼이면 모두 팔기 쉬움, 저층
-  const LOC = .1, FARLOC = .2, HOME = .1;  // 입지·집 차이가 이보다 작으면 비슷.
-  const CA = "#257de0", CB = "#f47230", FROM = 2023;
+  const LOC = .1, FARLOC = .2, HOME = .1, HIGH = .05;  // 입지·집·전고점 차이가 이보다 작으면 비슷.
+  const CA = "#257de0", CB = "#f47230", FROM = 2021;
   const clamp = (x) => Math.max(-1, Math.min(1, x));
   const band = (f) => (f <= 1 ? 0 : f === 2 ? 1 : f <= 5 ? 2 : f <= 20 ? 3 : 4);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -44,9 +44,19 @@
   const pp = (x) => (x.a[NB] && x.a[OWN] ? PART * x.a[OWN] + (1 - PART) * x.a[NB] : x.a[NB] || 0);  // 평당가: 이 단지 60%, 주변 40%. 주변만 보면 비싼 단지 옆의 싼 단지가 더 높게 나온다
   const place1 = (A, B) => (pp(A) && pp(B) ? .9 * Math.log(pp(A) / pp(B)) + .1 * (stk(B) - stk(A)) + thin(B) - thin(A) : null);
   const home1 = (A, B) => age(A) - age(B) + size(A) - size(B);
-  function steps(A, B, j) {  // 입지 → 집 → 매물 순서로 앞서는 쪽(0 비슷, 1 첫 번째, 2 두 번째)
-    const l = place1(A, B), h = home1(A, B), side = (v, t) => (Math.abs(v) < t ? 0 : v > 0 ? 1 : 2);
-    return {none: l === null, loc: side(l || 0, LOC), big: Math.abs(l || 0) >= FARLOC, home: side(h, HOME), byAge: Math.abs(age(A) - age(B)) >= Math.abs(size(A) - size(B)), price: j.byPrice};
+  function peaks(A, B) {  // 전고점(2021~2022년 가장 비싼 거래) 견주기. 평형이 다르면 두 단지에 모두 있는 평형끼리, 없으면 평당으로. py: 견준 평형(0 평당)
+    const near = (x, y) => Math.abs(x[PY] - y[PY]) <= 1, has = (t) => t[UP] > 0, r = (a, b, py) => ({a, b, py, d: py ? Math.log(a[UP] / b[UP]) : Math.log(a[UP] / a[PY] / (b[UP] / b[PY]))});
+    if (near(A.t, B.t)) return has(A.t) && has(B.t) ? r(A.t, B.t, A.t[PY]) : null;
+    let best = null, far = 99;
+    for (const a of A.a[TY]) for (const b of B.a[TY]) {
+      const g = Math.min(Math.abs(a[PY] - A.t[PY]) + Math.abs(b[PY] - A.t[PY]), Math.abs(a[PY] - B.t[PY]) + Math.abs(b[PY] - B.t[PY])) + (a[PY] === b[PY] ? 0 : .5);
+      if (near(a, b) && has(a) && has(b) && g < far) { best = [a, b]; far = g; }
+    }
+    return best && far <= 6 ? r(best[0], best[1], best[0][PY]) : has(A.t) && has(B.t) ? r(A.t, B.t, 0) : null;
+  }
+  function steps(A, B, j) {  // 입지 → 전고점 → 집 → 매물 순서로 앞서는 쪽(0 비슷, 1 첫 번째, 2 두 번째)
+    const l = place1(A, B), h = home1(A, B), pk = peaks(A, B), side = (v, t) => (Math.abs(v) < t ? 0 : v > 0 ? 1 : 2);
+    return {none: l === null, loc: side(l || 0, LOC), big: Math.abs(l || 0) >= FARLOC, pk, high: side(pk ? pk.d : 0, HIGH), home: side(h, HOME), byAge: Math.abs(age(A) - age(B)) >= Math.abs(size(A) - size(B)), price: j.byPrice};
   }
   const trade = (A, B) => (A.a[Y1] >= ENOUGH && B.a[Y1] >= ENOUGH ? 0 : Math.log((A.a[Y1] + 1) / (B.a[Y1] + 1)) / Math.log(2.5));  // 1년 거래 수만 견준 값
   function resale(A, B) {  // 가까이에 다른 큰 단지가 없거나 적은 쪽은 팔기 어려운 편. 거래가 훨씬 많아도 비슷한 데까지만 본다
@@ -99,7 +109,7 @@
     const what = {school: "가까운 학원이 많은", fresh: "입주한 지 얼마 안 된", sell: "거래가 많은", long: "평당 가격이 높은", wide: "더 넓은"}[w] || `역까지 걸어서 ${lim}분 안인`;
     return {list: out, what: `비슷한 값에 ${what} ${wide ? "집" : py + "평"}`};
   }
-  const API = {judge, steps, place1, home1, usual, others, parsePrice, won, josa, lead, WANT, fairOf};
+  const API = {judge, steps, peaks, place1, home1, usual, others, parsePrice, won, josa, lead, WANT, fairOf};
   if (typeof document === "undefined") { globalThis.CMP = API; return; }
 
   // ---------------------------------------------------------------- 화면
@@ -110,7 +120,7 @@
   let data = null, by = {}, want = "", loading = null;
   const pick = [null, null], hist = {};
   const el = (i, k) => box.querySelector(`[data-i="${i}"] [data-k="${k}"]`);
-  const load = () => (loading = loading || fetch("/data/compare/apts.json?v=7").then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
+  const load = () => (loading = loading || fetch("/data/compare/apts.json?v=8").then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
     data = d;
     d.a.forEach((a) => { by[a[S]] = a; a.nn = norm(a[N]); a.hay = norm((d.r[a[GU]] || "") + a[DONG] + a[N] + (a[OLD] ? "|" + a[OLD] : "")); });
   }).catch(() => { loading = null; msg("자료를 불러오지 못했어요. 잠시 뒤 다시 해 주세요."); throw 0; }));
@@ -202,29 +212,37 @@
         line.push(`고르신 ‘${n}’ 기준은 ${esc(josa(nm[b], "이", "가"))} 앞서요.` + (j.win && W !== b ? " 하지만 가격 차이가 더 커요." : j.byPrice && j.win !== j.byPrice ? " 그래서 가격만 볼 때와 결과가 달라졌어요." : j.win && !j.byPrice ? " 가격은 비슷해서 이 기준으로 갈렸어요." : ""));
       }
     }
-    const L = 1 - W, dn = j.even && nm[L], q = steps(A, B, j), T = !want && A.a !== B.a && (q.loc || q.home);
-    return `<div class="cp-win${j.win || T ? ((j.win || T) === 2 ? " b" : " a") : ""}"><b class="cp-t">${T && !j.win ? "가격으로는 비슷하지만<br>" : "이 가격이면<br>"}${j.win ? `${esc(josa(nm[W], "이", "가"))} 유리해요` : T ? `${q.loc ? "입지는" : q.byAge ? "더 새 집은" : "세대수는"} ${q.loc || !q.byAge ? esc(josa(nm[T - 1], "이", "가")) + (q.loc ? (q.big ? " 앞서요" : " 조금 앞서요") : " 많아요") : `${esc(nm[T - 1])}${batchim(nm[T - 1]) ? "이에요" : "예요"}`}` : "둘이 비슷해요"}</b><p>${line.join("<br>")}</p>` +
+    const L = 1 - W, dn = j.even && nm[L], q = steps(A, B, j), T = !want && A.a !== B.a && (q.loc || q.high || q.home);
+    return `<div class="cp-win${j.win || T ? ((j.win || T) === 2 ? " b" : " a") : ""}"><b class="cp-t">${T && !j.win ? "가격으로는 비슷하지만<br>" : "이 가격이면<br>"}${j.win ? `${esc(josa(nm[W], "이", "가"))} 유리해요` : T && !q.loc && q.high ? `전고점은 ${esc(josa(nm[T - 1], "이", "가"))} 더 높았어요` : T ? `${q.loc ? "입지는" : q.byAge ? "더 새 집은" : "세대수는"} ${q.loc || !q.byAge ? esc(josa(nm[T - 1], "이", "가")) + (q.loc ? (q.big ? " 앞서요" : " 조금 앞서요") : " 많아요") : `${esc(nm[T - 1])}${batchim(nm[T - 1]) ? "이에요" : "예요"}`}` : "둘이 비슷해요"}</b><p>${line.join("<br>")}</p>` +
       `<div class="cp-e">${j.win ? `${esc(dn)} 매물이 <b>${wonk(Math.round(j.even / 500) * 500)}</b>쯤이면<br>둘이 비슷해져요.` : T ? "아래에서 입지부터 차례로 보세요." : "가격으로는 가리기 어려워요.<br>아래에서 나에게 맞는 집을 골라 보세요."}</div></div>`;
   }
   function order(A, B, j, nm) {
-    const X = [A, B], q = steps(A, B, j), n = (k) => esc(nm[k - 1]), J = (k, a, b) => esc(josa(nm[k - 1], a, b)), say = [], P = q.price, L = q.loc, H = q.home;
+    const X = [A, B], q = steps(A, B, j), n = (k) => esc(nm[k - 1]), J = (k, a, b) => esc(josa(nm[k - 1], a, b)), say = [], P = q.price, L = q.loc, K = q.high, H = q.home;
     const good = q.byAge ? (H && X[H - 1].a[YEAR] >= NEW ? "새 아파트인" : "더 나중에 지은") : "세대수가 많은";
     if (A.a === B.a) return `<h2>어떤 집을 고를까</h2><div class="cp-box cp-ord"><p>같은 단지라 입지는 같아요.<br>동, 층, 수리 상태가 좋은 쪽을 고르세요.</p></div>`;
     if (q.none) say.push("평당 가격으로는 입지를 가리지 못했어요.<br>직접 가 보고 정하세요.");
     else if (L && P && L !== P) say.push(`오래 살 집이면 <b>${n(L)}</b>,<br>몇 년 뒤 옮길 집이면 <b>${n(P)}</b>.`);
     else if (L) say.push(P ? `입지와 가격 모두 <b>${J(L, "이", "가")}</b> 앞서요.` : `시세와 비교한 가격은 비슷하니<br>입지가 ${q.big ? "" : "조금 "}앞서는 <b>${J(L, "을", "를")}</b> 먼저 보세요.`);
-    else if (H) say.push(`입지는 비슷해요.<br>그럴 때는 ${good} <b>${J(H, "이", "가")}</b> 앞서요.` + (P && P !== H ? `<br>다만 가격은 ${J(P, "이", "가")} 유리해요.` : ""));
+    else if (K) say.push(`입지는 비슷해요.<br>그럴 때는 전고점이 더 높았던 <b>${J(K, "을", "를")}</b> 먼저 보세요.` + (P && P !== K ? `<br>다만 가격은 ${J(P, "이", "가")} 유리해요.` : ""));
+    else if (H) say.push(`${q.pk ? "입지와 전고점이" : "입지는"} 비슷해요.<br>그럴 때는 ${good} <b>${J(H, "이", "가")}</b> 앞서요.` + (P && P !== H ? `<br>다만 가격은 ${J(P, "이", "가")} 유리해요.` : ""));
     else say.push("단지끼리는 비슷해요.<br>이럴 때는 단지보다 <b>동, 층, 수리 상태</b>가 좋은 매물을 고르세요.");
+    if (K && (L || q.none)) say.push(K === L ? `전고점도 ${J(K, "이", "가")} 더 높았어요.` : `${q.none ? "" : "다만 "}전고점은 <b>${J(K, "이", "가")}</b> 더 높았어요.`);
     const low = A.f <= LOW && B.f > 4 ? 1 : B.f <= LOW && A.f > 4 ? 2 : 0;
     if (low && !q.none && L === low && q.big) say.push(`${n(low)} 매물은 ${X[low - 1].f}층이지만, 입지 차이가 커서 볼 만해요.`);
     else if (low && !q.none && !q.big) say.push(`입지 차이가 크지 않으니 ${X[low - 1].f}층보다 ${X[2 - low].f}층 집이 나중에 팔기 쉬워요.`);
     const who = (k, t) => (k ? `${dot(k - 1)}<em>${n(k)}</em>${t ? `<i>${t}</i>` : ""}` : "비슷해요"), row = (i, t, w, s) => `<li><b>${i}</b><strong>${t}</strong><span>${w}</span><small>${s}</small></li>`;
     const st = (x) => (x.a[ST][0] ? `역까지 ${walk(x.a[ST][0][1])}` : "걸어갈 역 없음"), one = (f) => X.map((x, i) => `${dot(i)}${f(x, i)}`).join("<br>");
     const gap = (x, f) => { const d = x.p - f; return Math.abs(d) / f < .01 ? "시세와 비슷한 값" : `시세보다 ${wonk(Math.abs(d))} ${d > 0 ? "비쌈" : "쌈"}`; };
+    const pk = q.pk, up = (x, i) => {
+      const t = pk ? [pk.a, pk.b][i] : x.t, r = t[UP] ? t[V] / t[UP] - 1 : 0;
+      return t[UP] ? `<b>${won(t[UP])}</b>${pk && !pk.py ? ` (평당 ${num(t[UP] / t[PY])}만)` : ""}, 지금은 ${Math.abs(r) < .01 ? "비슷함" : `${Math.round(Math.abs(r) * 100)}% ${r > 0 ? "더 높음" : "낮음"}`}` : x.a[YEAR] >= 2022 ? "그때는 입주 전이라 없음" : "그때 거래가 적어 알 수 없음";
+    };
+    const sz = pk && pk.py && Math.abs(A.t[PY] - B.t[PY]) > 1 ? `${pk.py}평끼리 비교<br>` : "";
     return `<h2>입지부터 차례로 보면</h2><div class="cp-box cp-ord"><p>${say.join("</p><p class=cp-lo>")}</p><ol>` +
       row(1, "입지", q.none ? "알 수 없음" : who(L, L && !q.big ? "조금 앞섬" : ""), one((x) => `${pp(x) ? `평당 ${num(Math.round(pp(x)))}만 원` : "평당 가격 알 수 없음"}, ${st(x)}${few(x) ? `<br><span class="cp-fw">가까이에 다른 큰 단지 ${few(x) === 2 ? "없음" : "적음"}</span>` : ""}`)) +
-      row(2, "집", who(H), one((x) => `${x.a[YEAR]}년 입주${x.a[YEAR] >= NEW ? "(새 아파트)" : ""}, ${num(x.a[HH])}세대`)) +
-      row(3, "매물", who(P), one((x, i) => `${gap(x, i ? j.fb : j.fa)}, ${x.f}층`)) + `</ol></div>`;
+      row(2, "전고점", pk ? who(K, K ? "더 높았음" : "") : "비교 못 함", sz + one(up)) +
+      row(3, "집", who(H), one((x) => `${x.a[YEAR]}년 입주${x.a[YEAR] >= NEW ? "(새 아파트)" : ""}, ${num(x.a[HH])}세대`)) +
+      row(4, "매물", who(P), one((x, i) => `${gap(x, i ? j.fb : j.fa)}, ${x.f}층`)) + `</ol></div>`;
   }
   function cautions(A, B, j, nm) {
     const out = [], X = [A, B], r = [A.p / j.fa - 1, B.p / j.fb - 1], d = Math.abs(A.p - B.p);
@@ -255,22 +273,27 @@
     return `<h2>매물가격 평가</h2><div class="cp-two">${c(A, 0, j.fa)}${c(B, 1, j.fb)}</div>`;
   }
   function chart(A, B, ha, hb, nm) {
-    const n = ha.length, W = 366, H = 158, x0 = 32, x1 = 356, yb = 130, yt = 10, all = ha.concat(hb).filter(Boolean).map((v) => v / 100);
+    const n = ha.length, W = 366, H = 172, x0 = 32, x1 = 356, yb = 144, yt = 24, tops = [A.t, B.t].map((t) => (t[UP] ? [(Math.floor(t[UPM] / 100) - FROM) * 4 + Math.floor(((t[UPM] % 100) - 1) / 3), t[UP] / 10000] : null)), all = ha.concat(hb).filter(Boolean).map((v) => v / 100).concat(tops.filter(Boolean).map((t) => t[1]));
     if (all.length < 4) return "";
     let lo = Math.min(...all), hi = Math.max(...all), step = [.5, 1, 2, 5, 10, 20].find((s) => (hi - lo) / s <= 4.5) || 40;
     lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step; if (hi === lo) hi += step;
     const X = (i) => x0 + (i * (x1 - x0)) / (n - 1), Y = (v) => yb - ((v - lo) * (yb - yt)) / (hi - lo);
     let g = "";
     for (let v = lo; v <= hi + 1e-9; v += step) g += `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eceef1"/><text x="${x0 - 5}" y="${Y(v) + 4}" text-anchor="end">${+v.toFixed(1)}억</text>`;
-    for (let i = 0; i < n; i += 4) g += `<text x="${X(i)}" y="149" text-anchor="${i ? "middle" : "start"}">${FROM + i / 4}</text>`;
+    for (let i = 0; i < n; i += 4) g += `<text x="${X(i)}" y="163" text-anchor="${i ? "middle" : "start"}">${FROM + i / 4}</text>`;
     [[ha, CA], [hb, CB]].forEach(([h, c]) => {
       const p = h.map((v, i) => (v ? [X(i), Y(v / 100)] : null)).filter(Boolean);
       g += `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${p.map((q) => q.map((z) => z.toFixed(1)).join(",")).join(" ")}"/>`;
       if (p.length) g += `<circle cx="${p[p.length - 1][0]}" cy="${p[p.length - 1][1]}" r="4" fill="${c}" stroke="#fff" stroke-width="2"/>`;
     });
+    tops.forEach((t, i) => {  // 전고점: 흰 동그라미와 값. 둘이 가까우면 낮은 쪽 값은 옆에 적는다
+      if (!t) return;
+      const o = tops[1 - i], x = X(t[0]), y = Y(t[1]), low = o && Math.abs(X(o[0]) - x) < 44 && (t[1] < o[1] || (t[1] === o[1] && i)), apart = low && Math.abs(Y(o[1]) - y) >= 30, left = low && !apart && t[0] < o[0] && x > 80, under = low && (apart || (t[0] < o[0] && !left));
+      g += `<circle cx="${x}" cy="${y}" r="4.5" fill="#fff" stroke="${i ? CB : CA}" stroke-width="2.5"/><text class="cp-pk" x="${under || !low ? x : left ? x - 8 : x + 8}" y="${under ? y + 18 : low ? y + 4 : y - 9}" text-anchor="${under || !low ? "middle" : left ? "end" : "start"}">${+t[1].toFixed(t[1] < 10 ? 2 : 1)}억</text>`;
+    });
     const u = usual(ha, hb), now = A.p / B.p - 1, pr = (v) => (Math.abs(v) < .01 ? "거의 같았어요" : `${esc(josa(nm[0], "이", "가"))} <b>${Math.round(Math.abs(v) * 100)}% ${v > 0 ? "비쌌어요" : "쌌어요"}</b>`);
     const same = Math.abs(now) < .01 ? "거의 같아요" : `${esc(josa(nm[0], "이", "가"))} <b>${Math.round(Math.abs(now) * 100)}% ${now > 0 ? "비싸요" : "싸요"}</b>`;
-    return `<h2>두 집의 평소 가격 차이</h2><div class="cp-box"><div class="cp-lg"><span>${dot(0)}${esc(nm[0])}</span><span>${dot(1)}${esc(nm[1])}</span></div>` +
+    return `<h2>두 집의 가격 흐름</h2><div class="cp-box"><div class="cp-lg"><span>${dot(0)}${esc(nm[0])}</span><span>${dot(1)}${esc(nm[1])}</span>${tops.some(Boolean) ? '<span><i class="cp-dot cp-o"></i>전고점</span>' : ""}</div>` +
       `<svg id="cp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${FROM}년부터 두 단지의 분기별 실거래 중간값">${g}<line id="cp-x" y1="${yt}" y2="${yb}" stroke="#9ca3af" stroke-dasharray="3 3" visibility="hidden"/></svg>` +
       `<p class="cp-tip" id="cp-tip">그래프를 누르면 그때 가격이 나와요.</p>` +
       `<p class="cp-u">${u === null ? "거래가 적어 평소 차이는 구하지 못했어요." : `최근 3년 평균: ${pr(u)}`}<br>지금 이 매물: ${same}</p><p class="cp-s">벌어진 차이가 꼭 예전으로 돌아가지는 않으니 참고로만 보세요.</p></div>`;
@@ -314,8 +337,8 @@
     return `<h2>한눈에 비교</h2><table class="cp-tb"><thead><tr><td></td><th scope="col">${esc(nm[0])}</th><th scope="col">${esc(nm[1])}</th></tr></thead><tbody>` +
       row("평형", `${A.t[PY]}평`, `${B.t[PY]}평`, 0) + row("입주", `${A.a[YEAR]}년`, `${B.a[YEAR]}년`, lead("fresh", A, B)) + row("세대수", num(A.a[HH]), num(B.a[HH]), Math.abs(h) > .4 ? h : 0) +
       row("가까운 역", s(A), s(B), Math.abs(far(A) - far(B)) < 200 ? 0 : far(A) < far(B) ? 1 : -1) + row("역에서 집까지", A.a[ST][0] ? SLOPE[sl(A)] : "-", B.a[ST][0] ? SLOPE[sl(B)] : "-", A.a[ST][0] && B.a[ST][0] && !sl(A) !== !sl(B) ? (sl(A) ? -1 : 1) : 0) + row("1km 안 학원", `${num(A.a[AC])}곳`, `${num(B.a[AC])}곳`, lead("school", A, B)) +
-      row("1년 거래", `${num(A.a[Y1])}건`, `${num(B.a[Y1])}건`, Math.abs(trade(A, B)) < WANT.sell.min ? 0 : trade(A, B)) + row("최고가", won(A.t[PEAK]), won(B.t[PEAK]), 0) + row("전세", j(A), j(B), 0) +
-      `</tbody></table><p class="cp-s">최고가(2021년 이후)와 전세(최근 6개월 새 계약의 중간값)는 고른 평형의 값이에요.</p>`;
+      row("1년 거래", `${num(A.a[Y1])}건`, `${num(B.a[Y1])}건`, Math.abs(trade(A, B)) < WANT.sell.min ? 0 : trade(A, B)) + row("전고점", A.t[UP] ? won(A.t[UP]) : "-", B.t[UP] ? won(B.t[UP]) : "-", (q => (q === 1 ? 1 : q === 2 ? -1 : 0))(Math.abs(A.t[PY] - B.t[PY]) <= 1 ? steps(A, B, {}).high : 0)) + row("최고가", won(A.t[PEAK]), won(B.t[PEAK]), 0) + row("전세", j(A), j(B), 0) +
+      `</tbody></table><p class="cp-s">고른 평형의 값이에요. 전고점은 2021~2022년, 최고가는 2021년 이후 가장 비싼 거래, 전세는 최근 6개월 새 계약의 중간값이에요.</p>`;
   }
   function also(A, B, j) {
     const o = others(data.a, A, B, j, want);
@@ -327,7 +350,7 @@
     if (A.a[S] !== B.a[S]) return [A.a[N], B.a[N]];
     return A.t === B.t ? (A.f === B.f ? ["첫 번째 집", "두 번째 집"] : [`${A.f}층 집`, `${B.f}층 집`]) : [`${A.t[PY]}평`, `${B.t[PY]}평`];
   }
-  const series = (a) => (hist[a[S].slice(0, 5)] = hist[a[S].slice(0, 5)] || fetch(`/data/compare/${a[S].slice(0, 5)}.json`).then((r) => r.json()));
+  const series = (a) => (hist[a[S].slice(0, 5)] = hist[a[S].slice(0, 5)] || fetch(`/data/compare/${a[S].slice(0, 5)}.json?v=8`).then((r) => r.json()));
   async function run(scroll) {
     msg("");
     try { await load(); } catch (e) { return; }
