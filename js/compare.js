@@ -208,16 +208,16 @@
       `<div class="cp-e">${j.win ? `${esc(dn)} 매물이 <b>${wonk(Math.round(j.even / 500) * 500)}</b>쯤이면<br>둘이 비슷해져요.` : T ? "아래에서 입지부터 차례로 보세요." : "가격으로는 가리기 어려워요.<br>아래에서 나에게 맞는 집을 골라 보세요."}</div></div>`;
   }
   function order(A, B, j, nm) {
-    const X = [A, B], q = steps(A, B, j), n = (k) => esc(nm[k - 1]), J = (k, a, b) => esc(josa(nm[k - 1], a, b)), say = [], P = q.price, L = q.loc, K = q.high, H = q.home;
+    const X = [A, B], q = steps(A, B, j), n = (k) => esc(nm[k - 1]), J = (k, a, b) => esc(josa(nm[k - 1], a, b)), say = [], P = q.price, L = q.loc, K = q.high, H = q.home, apart = L && P && L !== P;
     const good = q.byAge ? (H && X[H - 1].a[YEAR] >= NEW ? "새 아파트인" : "더 나중에 지은") : "세대수가 많은";
     if (A.a === B.a) return `<h2>어떤 집을 고를까</h2><div class="cp-box cp-ord"><p>같은 단지라 입지는 같아요.<br>동, 층, 수리 상태가 좋은 쪽을 고르세요.</p></div>`;
     if (q.none) say.push("평당 가격으로는 입지를 가리지 못했어요.<br>직접 가 보고 정하세요.");
-    else if (L && P && L !== P) say.push(`오래 살 집이면 <b>${n(L)}</b>,<br>몇 년 뒤 옮길 집이면 <b>${n(P)}</b>.`);
+    else if (apart) say.push(`입지는 <b>${n(L)}</b>,<br>매물 가격은 <b>${J(P, "이", "가")}</b> 유리해요.`);
     else if (L) say.push(P ? `입지와 가격 모두 <b>${J(L, "이", "가")}</b> 앞서요.` : `시세와 비교한 가격은 비슷하니<br>입지가 ${q.big ? "" : "조금 "}앞서는 <b>${J(L, "을", "를")}</b> 먼저 보세요.`);
     else if (K) say.push(`입지는 비슷해요.<br>그럴 때는 전고점이 더 높았던 <b>${J(K, "을", "를")}</b> 먼저 보세요.` + (P && P !== K ? `<br>다만 가격은 ${J(P, "이", "가")} 유리해요.` : ""));
     else if (H) say.push(`${q.pk ? "입지와 전고점이" : "입지는"} 비슷해요.<br>그럴 때는 ${good} <b>${J(H, "이", "가")}</b> 앞서요.` + (P && P !== H ? `<br>다만 가격은 ${J(P, "이", "가")} 유리해요.` : ""));
     else say.push("단지끼리는 비슷해요.<br>이럴 때는 단지보다 <b>동, 층, 수리 상태</b>가 좋은 매물을 고르세요.");
-    if (K && (L || q.none)) say.push(K === L ? `전고점도 ${J(K, "이", "가")} 더 높았어요.` : `${q.none ? "" : "다만 "}전고점은 <b>${J(K, "이", "가")}</b> 더 높았어요.`);
+    if (K && (L || q.none)) say.push(K === L && !apart ? `전고점도 ${J(K, "이", "가")} 더 높았어요.` : `${q.none || apart ? "" : "다만 "}전고점은 <b>${J(K, "이", "가")}</b> 더 높았어요.`);
     const low = A.f <= LOW && B.f > 4 ? 1 : B.f <= LOW && A.f > 4 ? 2 : 0;
     if (low && !q.none && L === low && q.big) say.push(`${n(low)} 매물은 ${X[low - 1].f}층이지만, 입지 차이가 커서 볼 만해요.`);
     else if (low && !q.none && !q.big) say.push(`입지 차이가 크지 않으니 ${X[low - 1].f}층보다 ${X[2 - low].f}층 집이 나중에 팔기 쉬워요.`);
