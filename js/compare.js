@@ -235,7 +235,7 @@
     const gap = (x, f) => { const d = x.p - f; return Math.abs(d) / f < .01 ? "시세와 비슷한 값" : `시세보다 ${wonk(Math.abs(d))} ${d > 0 ? "비쌈" : "쌈"}`; };
     const pk = q.pk, up = (x, i) => {
       const t = pk ? [pk.a, pk.b][i] : x.t, r = t[UP] ? t[V] / t[UP] - 1 : 0;
-      return t[UP] ? `<b>${won(t[UP])}</b>${pk && !pk.py ? ` (평당 ${num(t[UP] / t[PY])}만)` : ""}, 지금은 ${Math.abs(r) < .01 ? "비슷함" : `${Math.round(Math.abs(r) * 100)}% ${r > 0 ? "더 높음" : "낮음"}`}` : x.a[YEAR] >= 2024 ? "그때는 입주 전이라 없음" : "그때 거래가 적어 알 수 없음";
+      return t[UP] ? `<b>${won(t[UP])}</b>${pk && !pk.py ? ` (평당 ${num(t[UP] / t[PY])}만)` : ""}, 지금은 ${Math.abs(r) < .01 ? "비슷함" : `${Math.round(Math.abs(r) * 100)}% ${r > 0 ? "더 높음" : "낮음"}`}` : x.a[YEAR] >= 2024 ? "그때는 입주 전이라 없음" : "그때 거래가 없음";
     };
     const sz = pk && pk.py && Math.abs(A.t[PY] - B.t[PY]) > 1 ? `${pk.py}평끼리 비교<br>` : "";
     return `<h2>입지부터 차례로 보면</h2><div class="cp-box cp-ord"><p>${say.join("</p><p class=cp-lo>")}</p><ol>` +
