@@ -44,7 +44,7 @@
   const pp = (x) => (x.a[NB] && x.a[OWN] ? PART * x.a[OWN] + (1 - PART) * x.a[NB] : x.a[NB] || 0);  // 평당가: 이 단지 60%, 주변 40%. 주변만 보면 비싼 단지 옆의 싼 단지가 더 높게 나온다
   const place1 = (A, B) => (pp(A) && pp(B) ? .9 * Math.log(pp(A) / pp(B)) + .1 * (stk(B) - stk(A)) + thin(B) - thin(A) : null);
   const home1 = (A, B) => age(A) - age(B) + size(A) - size(B);
-  function peaks(A, B) {  // 전고점(2021~2022년 가장 비싼 거래) 견주기. 평형이 다르면 두 단지에 모두 있는 평형끼리, 없으면 평당으로. py: 견준 평형(0 평당)
+  function peaks(A, B) {  // 전고점(2021~2023년 가장 비싼 거래) 견주기. 평형이 다르면 두 단지에 모두 있는 평형끼리, 없으면 평당으로. py: 견준 평형(0 평당)
     const near = (x, y) => Math.abs(x[PY] - y[PY]) <= 1, has = (t) => t[UP] > 0, r = (a, b, py) => ({a, b, py, d: py ? Math.log(a[UP] / b[UP]) : Math.log(a[UP] / a[PY] / (b[UP] / b[PY]))});
     if (near(A.t, B.t)) return has(A.t) && has(B.t) ? r(A.t, B.t, A.t[PY]) : null;
     let best = null, far = 99;
@@ -235,7 +235,7 @@
     const gap = (x, f) => { const d = x.p - f; return Math.abs(d) / f < .01 ? "시세와 비슷한 값" : `시세보다 ${wonk(Math.abs(d))} ${d > 0 ? "비쌈" : "쌈"}`; };
     const pk = q.pk, up = (x, i) => {
       const t = pk ? [pk.a, pk.b][i] : x.t, r = t[UP] ? t[V] / t[UP] - 1 : 0;
-      return t[UP] ? `<b>${won(t[UP])}</b>${pk && !pk.py ? ` (평당 ${num(t[UP] / t[PY])}만)` : ""}, 지금은 ${Math.abs(r) < .01 ? "비슷함" : `${Math.round(Math.abs(r) * 100)}% ${r > 0 ? "더 높음" : "낮음"}`}` : x.a[YEAR] >= 2022 ? "그때는 입주 전이라 없음" : "그때 거래가 적어 알 수 없음";
+      return t[UP] ? `<b>${won(t[UP])}</b>${pk && !pk.py ? ` (평당 ${num(t[UP] / t[PY])}만)` : ""}, 지금은 ${Math.abs(r) < .01 ? "비슷함" : `${Math.round(Math.abs(r) * 100)}% ${r > 0 ? "더 높음" : "낮음"}`}` : x.a[YEAR] >= 2024 ? "그때는 입주 전이라 없음" : "그때 거래가 적어 알 수 없음";
     };
     const sz = pk && pk.py && Math.abs(A.t[PY] - B.t[PY]) > 1 ? `${pk.py}평끼리 비교<br>` : "";
     return `<h2>입지부터 차례로 보면</h2><div class="cp-box cp-ord"><p>${say.join("</p><p class=cp-lo>")}</p><ol>` +
@@ -338,7 +338,7 @@
       row("평형", `${A.t[PY]}평`, `${B.t[PY]}평`, 0) + row("입주", `${A.a[YEAR]}년`, `${B.a[YEAR]}년`, lead("fresh", A, B)) + row("세대수", num(A.a[HH]), num(B.a[HH]), Math.abs(h) > .4 ? h : 0) +
       row("가까운 역", s(A), s(B), Math.abs(far(A) - far(B)) < 200 ? 0 : far(A) < far(B) ? 1 : -1) + row("역에서 집까지", A.a[ST][0] ? SLOPE[sl(A)] : "-", B.a[ST][0] ? SLOPE[sl(B)] : "-", A.a[ST][0] && B.a[ST][0] && !sl(A) !== !sl(B) ? (sl(A) ? -1 : 1) : 0) + row("1km 안 학원", `${num(A.a[AC])}곳`, `${num(B.a[AC])}곳`, lead("school", A, B)) +
       row("1년 거래", `${num(A.a[Y1])}건`, `${num(B.a[Y1])}건`, Math.abs(trade(A, B)) < WANT.sell.min ? 0 : trade(A, B)) + row("전고점", A.t[UP] ? won(A.t[UP]) : "-", B.t[UP] ? won(B.t[UP]) : "-", (q => (q === 1 ? 1 : q === 2 ? -1 : 0))(Math.abs(A.t[PY] - B.t[PY]) <= 1 ? steps(A, B, {}).high : 0)) + row("최고가", won(A.t[PEAK]), won(B.t[PEAK]), 0) + row("전세", j(A), j(B), 0) +
-      `</tbody></table><p class="cp-s">고른 평형의 값이에요. 전고점은 2021~2022년, 최고가는 2021년 이후 가장 비싼 거래, 전세는 최근 6개월 새 계약의 중간값이에요.</p>`;
+      `</tbody></table><p class="cp-s">고른 평형의 값이에요. 전고점은 2021~2023년, 최고가는 2021년 이후 가장 비싼 거래, 전세는 최근 6개월 새 계약의 중간값이에요.</p>`;
   }
   function also(A, B, j) {
     const o = others(data.a, A, B, j, want);
