@@ -122,7 +122,7 @@
   let data = null, by = {}, want = "", loading = null;
   const pick = [null, null], hist = {};
   const el = (i, k) => box.querySelector(`[data-i="${i}"] [data-k="${k}"]`);
-  const load = () => (loading = loading || fetch("/data/compare/apts.json?v=9").then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
+  const load = () => (loading = loading || fetch("/data/compare/apts.json?v=10").then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
     data = d;
     d.a.forEach((a) => { by[a[S]] = a; a.nn = norm(a[N]); a.hay = norm((d.r[a[GU]] || "") + a[DONG] + a[N] + (a[OLD] ? "|" + a[OLD] : "")); });
   }).catch(() => { loading = null; msg("자료를 불러오지 못했어요. 잠시 뒤 다시 해 주세요."); throw 0; }));
@@ -134,7 +134,7 @@
     el(i, "q").value = a ? a[N] : "";
     el(i, "where").textContent = a ? place(a) + (a[YEAR] ? ` · ${a[YEAR]}년` : "") : "";
     const s = el(i, "py");
-    s.innerHTML = a ? a[TY].map((t) => `<option value="${t[PY]}">${t[PY]}평 (${t[M2]}㎡)</option>`).join("") : '<option value="">단지 먼저</option>';
+    s.innerHTML = a ? a[TY].map((t) => `<option value="${t[PY]}">${t[PY]}평 (${Math.floor(t[M2])}㎡)</option>`).join("") : '<option value="">단지 먼저</option>';
     s.disabled = !a;
     if (a) {
       const t = a[TY].find((x) => x[PY] === py) || a[TY].slice().sort((x, y) => y[C1] - x[C1])[0];
@@ -353,7 +353,7 @@
     const o = others(data.a, A, B, j, want);
     if (!o.list.length) return "";
     const sub = (x) => ({school: `입시 학원 ${num(x.a[AC])}곳`, fresh: `${x.a[YEAR]}년 입주`, sell: `1년 거래 ${num(x.a[Y1])}건`, long: `평당 ${num(Math.round(pp(x)))}만 원`, wide: `${x.t[PY]}평`}[want] || (x.a[ST][0] ? `${x.a[ST][0][0]} ${walk(x.a[ST][0][1])}${sl(x) ? `, ${SLOPE[sl(x)]}` : ""}` : ""));
-    return `<h2>이 가격이면 이곳도</h2><p class="cp-sub">${o.what}</p>` + o.list.map((x) => `<a class="cp-al" href="/apt/${esc(x.a[S])}/"><span><b>${esc(x.a[N])}</b><small>${esc(place(x.a))} · ${esc(sub(x))}</small></span><strong>${won(x.t[V])}</strong></a>`).join("");
+    return `<h2>이 가격이면 이곳도</h2><p class="cp-sub">${o.what}</p>` + o.list.map((x) => `<a class="cp-al" href="/apt/${esc(x.a[S])}/#m${x.t[M2]}"><span><b>${esc(x.a[N])}</b><small>${esc(place(x.a))} · ${esc(sub(x))}</small></span><strong>${won(x.t[V])}</strong></a>`).join("");
   }
   function labels(A, B) {
     if (A.a[S] !== B.a[S]) return [A.a[N], B.a[N]];

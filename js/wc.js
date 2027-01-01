@@ -272,7 +272,7 @@
       '<p id="wc-stat" class="wc-stat">다른 참가자들의 선택을 불러오는 중…</p>' +
       '<div class="wc-btns"><button type="button" class="btn" id="wc-again">다시 하기</button>' +
       '<a class="btn ghost" href="#">다른 주제</a><button type="button" class="btn ghost" id="wc-share">공유하기</button></div>' +
-      '<p class="sm"><a href="/apt/' + esc(a.s) + '/">' + esc(a.n) + " 실거래가 자세히 보기 →</a></p></div>" +
+      '<p class="sm"><a href="/apt/' + esc(a.s) + '/#m' + a.a + '">' + esc(a.n) + " 실거래가 자세히 보기 →</a></p></div>" +
       typeCard(S.log) + '<div id="wc-more"></div>';
     var y = typeOf(lean(S.log));
     if (y) {  // 유형 목록은 첫 화면 것을 그대로 쓰고 내 유형만 진하게

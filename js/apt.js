@@ -43,8 +43,11 @@ const UPDATED = "2027-01-01";
   document.querySelectorAll(".morebtn").forEach((b) => b.addEventListener("click", () => {
     b.closest("table").querySelector("tbody.more").hidden = false; b.closest("tfoot").remove(); }));
   tabs.forEach((t) => t.addEventListener("click", () => { show(t.dataset.a); history.replaceState(null, "", "#a" + t.dataset.a); }));
-  const h = location.hash.match(/^#a(\d+)$/);
-  show(h && document.querySelector('.atab[data-a="' + h[1] + '"]') ? h[1] : document.querySelector(".atab.on").dataset.a);
+  // 처음 열 평형: #a순번(평형을 누른 뒤의 주소, 관심 단지) 또는 #m전용면적(검색·순위 같은 목록에서 온 링크). 없으면 가장 많이 거래된 평형
+  const h = location.hash.match(/^#([am])(\d+(?:\.\d+)?)$/);
+  const size = (v) => { const f = Math.floor(v), d = v - f; return d > .5 || (d === .5 && f % 2) ? f + 1 : f; };  // 평형을 묶은 build.py 의 round() 와 같은 반올림
+  const first = h && [...tabs].find((t) => (h[1] === "a" ? t.dataset.a === h[2] : size(parseFloat(t.textContent)) === size(+h[2])));
+  show((first || document.querySelector(".atab.on")).dataset.a);
   document.querySelectorAll(".tt div s").forEach((x) => { x.title = "층·동·특수 사정 차이일 수 있음"; });
   const upd = document.getElementById("upd");
   if (upd) upd.textContent = UPDATED;
