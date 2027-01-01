@@ -7,7 +7,17 @@ const UPDATED = "2027-01-01";
     const p = new kakao.maps.LatLng(+el.dataset.lat, +el.dataset.lng);
     const map = new kakao.maps.Map(el, {center: p, level: 4});
     map.setZoomable(false);  // 페이지 스크롤이 지도 확대로 바뀌지 않게
-    if (matchMedia("(pointer: coarse)").matches) map.setDraggable(false);  // 터치 화면: 손가락 스크롤이 지도에 갇히지 않게
+    if (matchMedia("(pointer: coarse)").matches) {
+      // 터치 화면: 처음엔 손가락 스크롤이 지도에 갇히지 않게 고정. 한 번 누르면 끌기·두 손가락 확대가 켜진다(아파트 월드컵 지도와 같은 방식).
+      map.setDraggable(false);
+      const cover = document.createElement("button");
+      cover.type = "button";
+      cover.className = "wc-kcover";
+      cover.style.right = "48px";  // 오른쪽 확대·축소 버튼은 가리지 않게
+      cover.innerHTML = '<span style="font-size:13px;padding:5px 11px">눌러서 지도 움직이기</span>';
+      cover.addEventListener("click", () => { map.setDraggable(true); map.setZoomable(true); cover.remove(); });
+      el.appendChild(cover);
+    }
     map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
     new kakao.maps.Marker({map: map, position: p});
     const tag = document.createElement("div");
