@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.maesuri.app",
+      "sha256_cert_fingerprints": [
+        "16:9F:C6:FD:C3:F9:D3:AB:3F:B0:E9:2E:E1:6A:7A:03:BF:62:56:0C:D9:D2:0B:A3:AE:8C:74:16:87:7D:B5:A4"
+      ]
+    }
+  }
+]
