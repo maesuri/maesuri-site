@@ -109,9 +109,9 @@ const UPDATED = "2027-01-01";
 })();
 // 관심 단지. 단지 페이지(☆ 버튼)와 홈(목록)이 함께 쓴다.
 // 담은 목록은 이 브라우저(localStorage)에만 저장하고 어디로도 보내지 않는다.
-//   fav     = [[단지 번호, 이름], …]
+//   fav     = [[단지 번호, 이름, 평형(전용면적을 반올림한 수)], …]
 //   favSeen = {d: 마지막으로 홈을 본 자료 날짜, a: {단지: 그 전에 본 거래}, b: {단지: 이번에 본 거래}}
-// 목록 링크는 /#f=단지번호,단지번호 (# 뒤의 글자는 서버로 가지 않는다).
+// 목록 링크는 /#f=단지번호.평형,단지번호.평형 (# 뒤의 글자는 서버로 가지 않는다).
 (function () {
   const MAX = 50, SHOW = 10, SEQ = /^\d{5}-\d+$/;
   const box = document.getElementById("fav"), h1 = document.querySelector("main > h1");
@@ -122,6 +122,9 @@ const UPDATED = "2027-01-01";
   const list = () => { const v = read("fav", []); return Array.isArray(v) ? v.filter((x) => Array.isArray(x) && SEQ.test(x[0])) : []; };
   const won = (v) => { const a = Math.floor(v / 1e4), b = v % 1e4; return a ? a + "억" + (b ? " " + b.toLocaleString() : "") : b.toLocaleString() + "만"; };
   const keys = (s) => s.match(/.{4}/g) || [];
+  const size = (a) => { const n = Math.round(a); return a % 1 === 0.5 && n % 2 ? n - 1 : n; };  // 단지 페이지의 평형 묶음과 같은 반올림(0.5는 짝수 쪽)
+  const pick = (v, k) => { const i = v[2].findIndex((g) => size(g[0]) === k); return i < 0 ? v[1] : i; };  // 고른 평형이 없으면 가장 많이 거래된 평형
+  const marks = (v) => v[2].map((g) => g[6]).join("");
 
   const css = document.createElement("style");
   css.textContent = `
@@ -130,9 +133,10 @@ const UPDATED = "2027-01-01";
 .favb i{font-style:normal;font-size:18px;line-height:1;margin-right:4px;vertical-align:-1px;color:#9ca3af}.favb.on{border-color:#f5b93a;background:#fff8e6;color:#8a5a00}.favb.on i{color:#f5a70a}
 @media(max-width:700px){.h1r h1{flex:1}}
 .fav{border:1px solid #cfdef7;background:#f5f9ff;border-radius:14px;padding:14px 14px 6px;margin:16px 0}.fav h2{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;font-size:18px}.fav h2 small{font-size:14px;font-weight:500;color:var(--sub)}
-.fav ul{list-style:none;margin:0;padding:0}.fav li{display:flex;align-items:center;gap:8px;margin:0;padding:9px 0;border-top:1px solid #e1eafa}.fav li[hidden]{display:none}.fav li a{flex:1;min-width:0;color:inherit;line-height:1.45}
+.fav ul{list-style:none;margin:0;padding:0}.fav li{display:flex;align-items:center;gap:8px;margin:0;padding:9px 0;border-top:1px solid #e1eafa}.fav li[hidden]{display:none}.fav li a{color:inherit}.fav .w{flex:1;min-width:0;line-height:1.45}
 .fav .st{border:0;background:none;color:#f5a70a;font-size:22px;line-height:1;padding:8px 4px;margin:-6px 0;cursor:pointer}
 .fav .n{display:flex;align-items:center;gap:2px 6px;flex-wrap:wrap}.fav .n b{font-size:16px;letter-spacing:-.3px}.fav .n i{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#d9480f;border-radius:20px;padding:1px 8px;white-space:nowrap}.fav .m{display:block;min-height:1.45em;font-size:13.5px;color:var(--sub)}
+.fav label{position:relative;display:inline-block;color:#374151;font-weight:600}.fav label::after{content:"";display:inline-block;margin:0 1px 2px 4px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.fav select{position:absolute;top:-4px;left:-8px;width:calc(100% + 16px);height:calc(100% + 14px);opacity:0;font-size:16px;cursor:pointer}.fav label:focus-within{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
 .fav .p{text-align:right;line-height:1.45;white-space:nowrap}.fav .p b{display:block;min-height:1.45em;font-size:16px}.fav .p span{display:block;min-height:1.45em;font-size:13px}.fav .p .ze{color:var(--sub)}
 .fav .favl{display:block;width:100%;border:0;border-top:1px solid #e1eafa;background:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--brand);padding:11px 0 9px;cursor:pointer}
 .fav.ask{padding:16px}.fav.ask h2{font-size:19px;margin-bottom:8px}.fav.ask p{margin:0 0 12px;font-size:15px;line-height:1.7}.fav.ask p span{display:inline-block}.fav.ask div{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;max-width:420px}
@@ -161,9 +165,10 @@ const UPDATED = "2027-01-01";
     timer = setTimeout(() => t.remove(), 5000);
   }
 
-  // 구별 자료: {단지 번호: [이름, 평, 층, 가격, 계약일, 직전 대비 금액, 최근 거래 표시, 종류] | 합쳐진 단지의 새 번호}
+  // 구별 자료: {단지 번호: [이름, 가장 많이 거래된 평형의 순서, [[전용면적, 평, 층, 가격, 계약일, 직전 대비 금액, 최근 거래 표시, 종류], …]] | 합쳐진 단지의 새 번호}
+  // 평형 순서는 단지 페이지의 평형 단추(#a0, #a1 …)와 같다.
   const files = {};
-  const load = (c) => files[c] = files[c] || fetch(`/data/fav/${c}.json?d=${date}`).then((r) => r.ok ? r.json() : {}).catch(() => { delete files[c]; return null; });
+  const load = (c) => files[c] = files[c] || fetch(`/data/fav/${c}.json?d=${date}&v=2`).then((r) => r.ok ? r.json() : {}).catch(() => { delete files[c]; return null; });
   async function info(seqs) {  // → {물어본 번호: {s: 지금 번호, v: 자료 | null}}
     const out = {};
     await Promise.all(seqs.map(async (q) => {
@@ -195,30 +200,38 @@ const UPDATED = "2027-01-01";
     b.onclick = () => {
       const l = list(), on = has();
       if (!on && l.length >= MAX) return toast(`관심 단지는 ${MAX}곳까지 담을 수 있습니다`, "홈에서 보기", "/");
-      if (!save("fav", on ? l.filter((x) => x[0] !== here) : l.concat([[here, name]]))) return toast("이 브라우저에서는 저장할 수 없습니다");
+      const tab = document.querySelector(".atab.on");  // 보고 있던 평형으로 담는다
+      if (!save("fav", on ? l.filter((x) => x[0] !== here) : l.concat([[here, name].concat(tab ? size(parseFloat(tab.textContent)) : [])]))) return toast("이 브라우저에서는 저장할 수 없습니다");
       draw();
-      toast(on ? "관심 단지에서 뺐습니다" : "관심 단지에 담았습니다", on ? "" : "홈에서 보기", "/");
+      toast(on ? "관심 단지에서 뺐습니다" : "관심 단지에 담았습니다" + (tab ? " · " + tab.querySelector("span").textContent.split(" · ")[0] : ""), on ? "" : "홈에서 보기", "/");
       if (!on) info([here]).then((r) => {  // 지금 있는 거래는 이미 본 것으로 적어 둔다
         const v = r[here].v, s = read("favSeen", {});
-        if (v) save("favSeen", {d: s.d, a: {...s.a, [here]: v[6]}, b: {...s.b, [here]: v[6]}});
+        if (v) save("favSeen", {d: s.d, a: {...s.a, [here]: marks(v)}, b: {...s.b, [here]: marks(v)}});
       });
     };
   }
   if (!box) return;
 
   // ---------------------------------------------------------------- 홈: 목록
-  let got = {}, fresh = {}, open = false;
+  let got = {}, seen = {}, open = false;
+  const now = (x) => { const v = (got[x[0]] || {}).v; return v ? v[2][pick(v, x[2])] : null; };  // 고른 평형의 자료
+  const fresh = (x) => {  // 고른 평형의 새 거래 수
+    const g = now(x), was = new Set(keys(seen[x[0]] || ""));
+    return g && seen[x[0]] !== undefined ? keys(g[6]).filter((k) => !was.has(k)).length : 0;
+  };
   const rowHtml = (x, i) => {
-    const v = (got[x[0]] || {}).v, n = fresh[x[0]];
-    const diff = !v || v[5] === null ? "" : v[5] ? `<span class="${v[5] > 0 ? "up" : "down"}">${v[5] > 0 ? "▲" : "▼"} ${won(Math.abs(v[5]))}</span>` : '<span class="ze">직전과 같음</span>';
-    const old = v && v[4] < date.slice(0, 4) - 1 + date.slice(4);  // 1년 넘은 거래는 연도까지 적는다
-    const sub = !v ? [] : [v[1] + "평", v[2] === null ? "" : v[2] + "층", old ? v[4].slice(2).replace(/-/g, ".") : +v[4].slice(5, 7) + "." + +v[4].slice(8), v[7]].filter(Boolean);
+    const v = (got[x[0]] || {}).v, g = now(x), n = fresh(x), href = `/apt/${esc(x[0])}/${g ? "#a" + pick(v, x[2]) : ""}`;
+    const diff = !g || g[5] === null ? "<span></span>" : g[5] ? `<span class="${g[5] > 0 ? "up" : "down"}">${g[5] > 0 ? "▲" : "▼"} ${won(Math.abs(g[5]))}</span>` : '<span class="ze">직전과 같음</span>';
+    const old = g && g[4] < date.slice(0, 4) - 1 + date.slice(4);  // 1년 넘은 거래는 연도까지 적는다
+    const sub = !g ? [] : [g[2] === null ? "" : g[2] + "층", old ? g[4].slice(2).replace(/-/g, ".") : +g[4].slice(5, 7) + "." + +g[4].slice(8), g[7]].filter(Boolean);
+    const py = !g ? "" : v[2].length < 2 ? g[1] + "평" : `<label>${g[1]}평<select data-p="${esc(x[0])}" aria-label="${esc(x[1])} 평형 고르기">` +
+      v[2].map((y) => `<option value="${size(y[0])}"${y === g ? " selected" : ""}>${y[1]}평 (전용 ${y[0]}㎡)</option>`).join("") + "</select></label>";
     return `<li${!open && i >= SHOW ? " hidden" : ""}><button type="button" class="st" data-s="${esc(x[0])}" aria-label="${esc(x[1])} 관심 단지에서 빼기">★</button>` +
-      `<a href="/apt/${esc(x[0])}/"><span class="n"><b>${esc(x[1])}</b>${n ? `<i>새 거래 ${n}</i>` : ""}</span><span class="m">${esc(sub.join(" · "))}</span></a>` +
-      `<span class="p"><b>${v ? won(v[3]) : ""}</b>${diff || "<span></span>"}</span></li>`;
+      `<div class="w"><a class="n" href="${href}"><b>${esc(x[1])}</b>${n ? `<i>새 거래 ${n}</i>` : ""}</a><span class="m">${[py].concat(sub.map(esc)).join(" · ")}</span></div>` +
+      `<a class="p" href="${href}"><b>${g ? won(g[3]) : ""}</b>${diff}</a></li>`;
   };
   function draw() {
-    const l = list(), rest = open ? [] : l.slice(SHOW), n = rest.reduce((a, x) => a + (fresh[x[0]] || 0), 0);
+    const l = list(), rest = open ? [] : l.slice(SHOW), n = rest.reduce((a, x) => a + fresh(x), 0);
     box.innerHTML = l.length ? `<section class="fav" aria-label="관심 단지"><h2>⭐ 관심 단지 <small>${l.length}곳</small></h2><ul>${l.map(rowHtml).join("")}</ul>` +
       (rest.length ? `<button type="button" class="favl" data-a="more">나머지 ${rest.length}곳 보기${n ? ` (새 거래 ${n})` : ""}</button>` : "") +
       '<button type="button" class="favl" data-a="keep">🔗 목록 보관·공유하기</button></section>' : "";
@@ -226,10 +239,10 @@ const UPDATED = "2027-01-01";
   async function update() {
     const r = await info(list().map((x) => x[0]));
     Object.assign(got, r);
-    // 이름이 바뀌었거나 다른 단지와 합쳐진 곳은 지금 이름·번호로 고친다
+    // 이름이 바뀌었거나 다른 단지와 합쳐진 곳은 지금 이름·번호로 고치고, 평형이 없던 곳은 가장 많이 거래된 평형으로 채운다
     const l = [], old = JSON.stringify(list());
     list().forEach((x) => {
-      const g = got[x[0]], y = g && g.v ? [g.s, g.v[0]] : x;
+      const g = got[x[0]], y = g && g.v ? [g.s, g.v[0], size(g.v[2][pick(g.v, x[2])][0])] : x;
       if (g && g.v) got[y[0]] = {s: g.s, v: g.v};
       if (!l.some((z) => z[0] === y[0])) l.push(y);
     });
@@ -239,11 +252,10 @@ const UPDATED = "2027-01-01";
     l.forEach(([q]) => {
       const v = (got[q] || {}).v;
       if (!v) { if (a[q] !== undefined) na[q] = nb[q] = a[q]; return; }
-      na[q] = a[q] === undefined ? v[6] : a[q];
-      nb[q] = v[6];
-      const was = new Set(keys(na[q]));
-      fresh[q] = keys(v[6]).filter((k) => !was.has(k)).length;
+      nb[q] = marks(v);
+      na[q] = a[q] === undefined ? nb[q] : a[q];
     });
+    seen = na;
     save("favSeen", {d: date, a: na, b: nb});
     draw();
   }
@@ -251,7 +263,7 @@ const UPDATED = "2027-01-01";
   const copy = (url) => (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
     .then(() => toast("링크를 복사했습니다"), () => prompt("아래 링크를 복사하세요", url));
   function sheet() {
-    const url = location.origin + "/#f=" + list().map((x) => x[0]).join(","), d = document.createElement("div");
+    const url = location.origin + "/#f=" + list().map((x) => x[0] + (x[2] ? "." + x[2] : "")).join(","), d = document.createElement("div");
     const key = (ev) => { if (ev.key === "Escape") close(); }, close = () => { d.remove(); removeEventListener("keydown", key); };
     d.className = "favd";
     d.innerHTML = '<div role="dialog" aria-modal="true" aria-label="관심 단지 목록 보관하기"><h3>관심 단지 목록 보관하기</h3><p>목록이 담긴 링크를 보관해 두면, 휴대폰을 바꾸거나 기록을 지워도 되살릴 수 있습니다.</p>' +
@@ -281,20 +293,31 @@ const UPDATED = "2027-01-01";
     }
   });
 
+  box.addEventListener("change", (ev) => {
+    const q = ev.target.dataset.p;
+    if (!q) return;
+    save("fav", list().map((x) => x[0] === q ? [q, x[1], +ev.target.value] : x));
+    draw();
+    if (matchMedia("(hover: hover)").matches) box.querySelector(`[data-p="${q}"]`).focus();  // 키보드로 고를 때 자리를 잃지 않게
+  });
+
   // 목록 링크로 들어왔을 때: 내 목록을 바로 바꾸지 않고 먼저 묻는다
-  async function ask(seqs) {
-    const r = await info(seqs), mine = new Set(list().map((x) => x[0])), add = [];
-    seqs.forEach((q) => { const g = r[q]; if (g.v && !mine.has(g.s)) { mine.add(g.s); add.push([g.s, g.v[0]]); } });
+  async function ask(want) {  // want: [[단지 번호, 평형 | NaN], …]
+    const seqs = want.map((x) => x[0]), r = await info(seqs), mine = new Set(list().map((x) => x[0])), add = [];
+    want.forEach(([q, k]) => {
+      const {s, v} = r[q], g = v && v[2][pick(v, k)];
+      if (v && !mine.has(s)) { mine.add(s); add.push([s, v[0], size(g[0]), g[1]]); }
+    });
     const done = () => { history.replaceState(null, "", "/"); draw(); update(); };
     if (!add.length) {
       done();
       return toast(seqs.some((q) => r[q].v) ? "이미 모두 담겨 있습니다" : "목록을 불러오지 못했습니다");
     }
-    box.innerHTML = `<section class="fav ask"><h2>⭐ 관심 단지 ${add.length}곳을 담을까요?</h2><p>${add.map((x) => `<span>${esc(x[1])}</span>`).join(" · ")}</p>` +
+    box.innerHTML = `<section class="fav ask"><h2>⭐ 관심 단지 ${add.length}곳을 담을까요?</h2><p>${add.map((x) => `<span>${esc(x[1])} ${x[3]}평</span>`).join(" · ")}</p>` +
       '<div><button type="button" class="btn">모두 담기</button><button type="button" class="btn fg">안 담기</button></div></section>';
     const [yes, no] = box.querySelectorAll("button");
     yes.onclick = () => {
-      const l = list().concat(add);
+      const l = list().concat(add.map((x) => x.slice(0, 3)));
       if (!save("fav", l.slice(0, MAX))) toast("이 브라우저에서는 저장할 수 없습니다");
       else toast(l.length > MAX ? `${MAX}곳까지만 담았습니다` : "관심 단지에 담았습니다");
       done();
@@ -302,7 +325,8 @@ const UPDATED = "2027-01-01";
     no.onclick = done;
   }
 
-  const m = location.hash.match(/^#f=([\d,-]+)/), seqs = m ? [...new Set(m[1].split(",").filter((x) => SEQ.test(x)))].slice(0, MAX) : [];
-  if (seqs.length) ask(seqs);
+  const m = location.hash.match(/^#f=([\d.,-]+)/), want = new Map();
+  (m ? m[1].split(",") : []).forEach((x) => { const [q, k] = x.split("."); if (SEQ.test(q) && want.size < MAX) want.set(q, parseInt(k, 10)); });
+  if (want.size) ask([...want]);
   else if (list().length) { draw(); update(); }
 })();
